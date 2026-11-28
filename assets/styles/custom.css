@@ -1,18 +1,31 @@
-/* Mise en page de livre : texte à empattements, colonne de lecture étroite. */
+/* Mise en page de livre : texte à empattements, colonne de lecture étroite.
+   Le code, les tableaux et les schémas gardent toute la largeur du contenu. */
 :root {
   --book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+  --book-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  --book-measure: 42rem;
 }
 
 .markdown {
   font-family: var(--book-serif);
   font-size: 1.125rem;
   line-height: 1.7;
-  max-width: 42rem;
-  hyphens: auto;
 }
 
-.markdown p {
+/* Colonne de lecture : seulement pour la prose */
+.markdown > p,
+.markdown > ul,
+.markdown > ol,
+.markdown > blockquote,
+.markdown > h1,
+.markdown > h2,
+.markdown > h3 {
+  max-width: var(--book-measure);
+}
+
+.markdown > p {
   text-align: justify;
+  hyphens: auto;
 }
 
 .markdown h1,
@@ -30,11 +43,42 @@
   border-bottom: 1px solid var(--gray-200);
 }
 
+/* Code : taille fixe, indépendante du corps de texte agrandi */
 .markdown code,
-.markdown pre {
-  font-size: 0.9em;
+.markdown pre,
+.markdown pre code {
+  font-family: var(--book-mono);
+}
+
+.markdown code {
+  font-size: 0.85em;
+}
+
+.markdown pre,
+.markdown pre code {
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  text-align: left;
+  hyphens: none;
+}
+
+/* Tableaux : police sans empattements, plus compacte */
+.markdown table {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
 .book-menu {
   font-family: var(--book-serif);
+}
+
+/* Les schémas seuls dans un paragraphe prennent toute la largeur */
+.markdown > p:has(> img:only-child) {
+  max-width: none;
+}
+
+/* Une route ou un identifiant ne se coupe pas dans un tableau */
+.markdown table code {
+  white-space: nowrap;
 }

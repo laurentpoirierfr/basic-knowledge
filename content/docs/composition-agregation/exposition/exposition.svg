@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" width="900" height="410" role="img" aria-labelledby="titre">
+  <title id="titre">Lecture d'une commande en REST, GraphQL et gRPC : les parties composées arrivent avec la commande, le produit demande une étape de plus</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .h{font-weight:600;font-size:15px}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .part{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.part{fill:#0c4a6e;stroke:#7dd3fc}.ln{stroke:#9ca3af}
+    }
+  </style>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- ===== REST ===== -->
+  <text x="20" y="28" class="h">REST</text>
+  <text x="20" y="52" class="m">GET /commandes/c42</text>
+  <rect x="20" y="64" width="260" height="176" class="box"/>
+  <text x="32" y="86" class="b">Commande c42</text>
+  <rect x="32" y="98" width="236" height="36" class="part"/>
+  <text x="44" y="121">adresseLivraison</text>
+  <rect x="32" y="144" width="236" height="84" class="part"/>
+  <text x="44" y="164" class="b">lignes</text>
+  <text x="44" y="186" class="m">quantite, prixUnitaire</text>
+  <text x="44" y="206" class="m">produit: { id, href }</text>
+  <line x1="150" y1="240" x2="150" y2="288" class="ln ref" marker-end="url(#fleche)"/>
+  <text x="160" y="270" class="s">2e requête</text>
+  <rect x="20" y="290" width="260" height="60" class="box"/>
+  <text x="32" y="314" class="b">Produit p3</text>
+  <text x="32" y="336" class="m">GET /produits/p3</text>
+  <text x="20" y="378" class="s">Lignes et adresse dans la réponse.</text>
+  <text x="20" y="396" class="s">Produit : lien vers sa propre ressource.</text>
+
+  <!-- ===== GraphQL ===== -->
+  <text x="320" y="28" class="h">GraphQL</text>
+  <text x="320" y="52" class="m">{ commande(id: "c42") { … } }</text>
+  <rect x="320" y="64" width="260" height="176" class="box"/>
+  <text x="332" y="86" class="b">Commande c42</text>
+  <rect x="332" y="98" width="236" height="36" class="part"/>
+  <text x="344" y="121">adresseLivraison</text>
+  <rect x="332" y="144" width="236" height="84" class="part"/>
+  <text x="344" y="164" class="b">lignes</text>
+  <text x="344" y="186" class="m">quantite, prixUnitaire</text>
+  <text x="344" y="206" class="m">produit { libelle }</text>
+  <line x1="450" y1="240" x2="450" y2="288" class="ln ref" marker-end="url(#fleche)"/>
+  <text x="460" y="270" class="s">resolver + DataLoader</text>
+  <rect x="320" y="290" width="260" height="60" class="box"/>
+  <text x="332" y="314" class="b">Produit p3</text>
+  <text x="332" y="336" class="m">même requête HTTP</text>
+  <text x="320" y="378" class="s">Le client choisit les champs.</text>
+  <text x="320" y="396" class="s">Risque de N+1 lectures sans regroupement.</text>
+
+  <!-- ===== gRPC ===== -->
+  <text x="620" y="28" class="h">gRPC</text>
+  <text x="620" y="52" class="m">CommandeService.GetCommande</text>
+  <rect x="620" y="64" width="260" height="176" class="box"/>
+  <text x="632" y="86" class="b">message Commande</text>
+  <rect x="632" y="98" width="236" height="36" class="part"/>
+  <text x="644" y="121">adresse_livraison</text>
+  <rect x="632" y="144" width="236" height="84" class="part"/>
+  <text x="644" y="164" class="b">repeated lignes</text>
+  <text x="644" y="186" class="m">quantite, prix_unitaire</text>
+  <text x="644" y="206" class="m">produit_id: "p3"</text>
+  <line x1="750" y1="240" x2="750" y2="288" class="ln ref" marker-end="url(#fleche)"/>
+  <text x="760" y="270" class="s">2e appel, groupé</text>
+  <rect x="620" y="290" width="260" height="60" class="box"/>
+  <text x="632" y="314" class="b">Produit p3</text>
+  <text x="632" y="336" class="m">BatchGetProduits(["p3","p8"])</text>
+  <text x="620" y="378" class="s">Messages imbriqués et typés.</text>
+  <text x="620" y="396" class="s">Produit servi par un autre service.</text>
+</svg>
