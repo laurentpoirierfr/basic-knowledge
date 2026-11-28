@@ -1,10 +1,10 @@
 ---
-title: "5. Normalisation et dénormalisation"
+title: "I.5 Normalisation et dénormalisation"
 bookCollapseSection: true
 weight: 5
 ---
 
-# Chapitre 5 — Normalisation et dénormalisation
+# Chapitre I.5 — Normalisation et dénormalisation
 
 Normaliser, c'est ranger chaque fait à un seul endroit, pour qu'il ne puisse jamais se contredire. Dénormaliser, c'est en faire volontairement des copies, pour lire plus vite. Les deux ne s'opposent pas : un bon modèle commence normalisé, puis ajoute des copies là où une mesure les justifie, en sachant comment chacune reste à jour.
 

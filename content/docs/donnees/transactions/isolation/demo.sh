@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rejoue les anomalies de concurrence du chapitre 3 sur PostgreSQL 18.
+# Rejoue les anomalies de concurrence du chapitre I.3 sur PostgreSQL 18.
 #   ./demo.sh
 # Nécessite docker (ou podman). Le conteneur est supprimé à la fin.
 set -euo pipefail

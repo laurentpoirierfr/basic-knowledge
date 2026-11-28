@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rejoue les rejeux de paiement du chapitre 6 sur PostgreSQL 18.
+# Rejoue les rejeux de paiement du chapitre II.1 sur PostgreSQL 18.
 #   ./demo.sh
 # Nécessite docker (ou podman). Le conteneur est supprimé à la fin.
 set -euo pipefail

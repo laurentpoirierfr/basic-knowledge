@@ -8,8 +8,8 @@ weight: 1
 
 Comment modéliser les données, les identifier, et les garder justes quand plusieurs utilisateurs les modifient en même temps.
 
-1. [Composition et agrégation](composition-agregation/) : du modèle UML au stockage SQL ou document, puis aux API REST, GraphQL et gRPC.
-2. [Choisir une clé](choix-cle/) : clé technique ou fonctionnelle, séquence ou UUID, et ce que cela coûte à la lecture et à la recherche.
-3. [Transactions et isolation](transactions/) : ce que garantit vraiment une transaction, les anomalies de concurrence et leurs remèdes.
-4. [Verrouillage optimiste ou pessimiste](verrouillage/) : éviter qu'une modification en écrase une autre entre deux requêtes.
-5. [Normalisation et dénormalisation](normalisation/) : ranger chaque fait à un seul endroit, puis ajouter des copies mesurées.
+- **I.1** [Composition et agrégation](composition-agregation/) : du modèle UML au stockage SQL ou document, puis aux API REST, GraphQL et gRPC.
+- **I.2** [Choisir une clé](choix-cle/) : clé technique ou fonctionnelle, séquence ou UUID, et ce que cela coûte à la lecture et à la recherche.
+- **I.3** [Transactions et isolation](transactions/) : ce que garantit vraiment une transaction, les anomalies de concurrence et leurs remèdes.
+- **I.4** [Verrouillage optimiste ou pessimiste](verrouillage/) : éviter qu'une modification en écrase une autre entre deux requêtes.
+- **I.5** [Normalisation et dénormalisation](normalisation/) : ranger chaque fait à un seul endroit, puis ajouter des copies mesurées.

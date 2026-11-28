@@ -1,18 +1,18 @@
 ---
-title: "2. Choisir une clé"
+title: "I.2 Choisir une clé"
 bookCollapseSection: true
 weight: 2
 aliases:
   - /docs/choix-cle/
 ---
 
-# Chapitre 2 — Choisir une clé
+# Chapitre I.2 — Choisir une clé
 
 La clé primaire se décide en une ligne, au début d'un projet, et se paie pendant toute sa vie. Elle est recopiée dans chaque clé étrangère, dans chaque index, dans chaque URL et dans chaque message échangé avec d'autres systèmes. En changer plus tard revient à migrer tout cela à la fois.
 
 Ce chapitre pose deux questions. Faut-il une clé tirée du métier ou une clé sans signification ? Et si la clé est technique, quel format choisir : un compteur, un UUID aléatoire, un UUID ordonné dans le temps ? La dernière page mesure ce que ces choix coûtent à la lecture et à la recherche.
 
-## Le fil rouge : la boutique du chapitre 1
+## Le fil rouge : la boutique du chapitre I.1
 
 On reprend la [commande en ligne](../composition-agregation/). Elle contient déjà toutes les sortes de clés.
 

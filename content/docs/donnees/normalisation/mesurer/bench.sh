@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rejoue le banc d'essai du chapitre 5 (normalisation) sur PostgreSQL 18.
+# Rejoue le banc d'essai du chapitre I.5 (normalisation) sur PostgreSQL 18.
 #   ./bench.sh
 # Nécessite docker (ou podman). Le conteneur est supprimé à la fin.
 set -euo pipefail

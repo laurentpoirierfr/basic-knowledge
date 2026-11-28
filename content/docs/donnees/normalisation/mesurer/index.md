@@ -1,9 +1,9 @@
 ---
-title: "5.3 Mesurer avant de dénormaliser"
+title: "I.5.3 Mesurer avant de dénormaliser"
 weight: 3
 ---
 
-# 5.3 Mesurer avant de dénormaliser
+# I.5.3 Mesurer avant de dénormaliser
 
 Une dénormalisation se paie à chaque écriture, ou en fraîcheur, et toujours en complexité. Elle ne se justifie que si la lecture est réellement trop lente. Cette page mesure les trois variantes du tableau de bord des ventes, puis donne une démarche pour décider.
 

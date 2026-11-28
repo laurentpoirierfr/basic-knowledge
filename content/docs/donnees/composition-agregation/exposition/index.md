@@ -1,11 +1,11 @@
 ---
-title: "1.3 Exposition : REST, GraphQL, gRPC"
+title: "I.1.3 Exposition : REST, GraphQL, gRPC"
 weight: 3
 aliases:
   - /docs/composition-agregation/exposition/
 ---
 
-# 1.3 Exposition : REST, GraphQL et gRPC
+# I.1.3 Exposition : REST, GraphQL et gRPC
 
 Une API présente le modèle à des clients qui ne voient ni les tables ni les documents. Une question domine : qu'est-ce qui voyage dans la même réponse, et qu'est-ce qui demande une étape de plus ? La composition et l'agrégation y répondent par défaut. Les parties composées voyagent avec leur tout, et les objets partagés sont désignés par référence.
 

@@ -1,11 +1,11 @@
 ---
-title: "3.2 Les anomalies"
+title: "I.3.2 Les anomalies"
 weight: 2
 aliases:
   - /docs/transactions/anomalies/
 ---
 
-# 3.2 Les anomalies de concurrence
+# I.3.2 Les anomalies de concurrence
 
 Une anomalie est un résultat qu'aucune exécution l'une après l'autre des mêmes transactions n'aurait pu produire. Si A puis B, ou B puis A, vend un seul moulin, mais que A et B en même temps en vendent deux, il y a anomalie.
 

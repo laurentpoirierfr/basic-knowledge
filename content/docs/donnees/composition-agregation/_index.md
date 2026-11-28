@@ -1,12 +1,12 @@
 ---
-title: "1. Composition et agrégation"
+title: "I.1 Composition et agrégation"
 bookCollapseSection: true
 weight: 1
 aliases:
   - /docs/composition-agregation/
 ---
 
-# Chapitre 1 — Composition et agrégation
+# Chapitre I.1 — Composition et agrégation
 
 Sur un diagramme UML, la composition et l'agrégation se ressemblent : un trait terminé par un losange. Elles disent pourtant des choses très différentes sur la vie des objets. Ces différences se retrouvent jusque dans la base de données et dans les API. Ce chapitre suit un même modèle de la conception jusqu'à l'exposition.
 

@@ -1,14 +1,14 @@
 ---
-title: "4. Verrouillage optimiste ou pessimiste"
+title: "I.4 Verrouillage optimiste ou pessimiste"
 bookCollapseSection: true
 weight: 4
 aliases:
   - /docs/verrouillage/
 ---
 
-# Chapitre 4 — Verrouillage optimiste ou pessimiste
+# Chapitre I.4 — Verrouillage optimiste ou pessimiste
 
-Le [chapitre 3](../transactions/) a traité les conflits entre transactions qui durent quelques millisecondes. Mais une modification humaine dure des minutes : on ouvre une fiche, on la lit, on la corrige, puis on enregistre. Entre la lecture et l'écriture, il y a deux requêtes HTTP distinctes, et aucune transaction ne peut couvrir l'intervalle.
+Le [chapitre I.3](../transactions/) a traité les conflits entre transactions qui durent quelques millisecondes. Mais une modification humaine dure des minutes : on ouvre une fiche, on la lit, on la corrige, puis on enregistre. Entre la lecture et l'écriture, il y a deux requêtes HTTP distinctes, et aucune transaction ne peut couvrir l'intervalle.
 
 Ce chapitre présente les deux familles de réponses. Le **verrouillage optimiste** laisse chacun travailler et détecte le conflit au moment d'enregistrer. Le **verrouillage pessimiste** réserve la donnée avant de la modifier, et fait attendre les autres.
 
@@ -20,6 +20,6 @@ Une démonstration en Go accompagne le chapitre : une petite API HTTP adossée �
 
 ## Plan du chapitre
 
-1. [La mise à jour perdue entre deux requêtes](probleme/) : pourquoi les remèdes du chapitre 3 ne suffisent plus.
+1. [La mise à jour perdue entre deux requêtes](probleme/) : pourquoi les remèdes du chapitre I.3 ne suffisent plus.
 2. [Le verrouillage optimiste](optimiste/) : une colonne `version`, et sa traduction HTTP avec `ETag` et `If-Match`.
 3. [Le verrouillage pessimiste, et que choisir](pessimiste/) : `FOR UPDATE`, le verrou d'édition avec expiration, et un tableau de décision.

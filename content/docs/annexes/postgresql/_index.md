@@ -8,7 +8,7 @@ aliases:
 
 # Annexe A — PostgreSQL, l'outil de ce livre
 
-Toutes les démonstrations de ce livre tournent sur PostgreSQL : le banc d'essai des clés du chapitre 2, les anomalies de concurrence du chapitre 3. Ce n'est pas un hasard. PostgreSQL est devenu la base open source de référence, et il couvre aujourd'hui des usages qui demandaient autrefois chacun leur outil : le relationnel, bien sûr, mais aussi le document, la recherche plein texte, les files de tâches, le géospatial ou les vecteurs.
+Toutes les démonstrations de ce livre tournent sur PostgreSQL : le banc d'essai des clés du chapitre I.2, les anomalies de concurrence du chapitre I.3. Ce n'est pas un hasard. PostgreSQL est devenu la base open source de référence, et il couvre aujourd'hui des usages qui demandaient autrefois chacun leur outil : le relationnel, bien sûr, mais aussi le document, la recherche plein texte, les files de tâches, le géospatial ou les vecteurs.
 
 Cette annexe explique pourquoi l'équipe peut partir de PostgreSQL par défaut, ce qu'il sait faire au-delà des tables, et à quel moment il faut, malgré tout, choisir autre chose.
 

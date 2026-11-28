@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Lance PostgreSQL 18 dans un conteneur, puis la démonstration Go du chapitre 7.
+# Lance PostgreSQL 18 dans un conteneur, puis la démonstration Go du chapitre II.2.
 #   ./demo.sh
 # Nécessite docker (ou podman) et Go 1.24 ou plus. Le conteneur est supprimé à la fin.
 set -euo pipefail

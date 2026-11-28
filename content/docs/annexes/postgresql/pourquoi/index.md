@@ -11,7 +11,7 @@ aliases:
 
 PostgreSQL descend de POSTGRES, un projet de recherche lancé en 1986 à l'université de Berkeley par Michael Stonebraker. Le langage SQL y est ajouté en 1995, et le projet prend le nom de PostgreSQL en 1996. Depuis, une version majeure sort chaque année, et chacune est maintenue cinq ans. Ce livre utilise PostgreSQL 18, sorti en septembre 2025.
 
-Cette longévité a une conséquence pratique : les comportements de PostgreSQL sont documentés, discutés et éprouvés. Quand la démonstration du [chapitre 3](../../../donnees/transactions/isolation/) montre ce que garantit `REPEATABLE READ`, elle décrit un comportement stable depuis des années.
+Cette longévité a une conséquence pratique : les comportements de PostgreSQL sont documentés, discutés et éprouvés. Quand la démonstration du [chapitre I.3](../../../donnees/transactions/isolation/) montre ce que garantit `REPEATABLE READ`, elle décrit un comportement stable depuis des années.
 
 ## Une licence libre, sans propriétaire
 

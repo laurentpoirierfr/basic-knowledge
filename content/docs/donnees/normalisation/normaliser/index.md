@@ -1,9 +1,9 @@
 ---
-title: "5.1 Normaliser"
+title: "I.5.1 Normaliser"
 weight: 1
 ---
 
-# 5.1 Normaliser
+# I.5.1 Normaliser
 
 ## Une table plate et ses anomalies
 
@@ -36,7 +36,7 @@ La forme de Boyce-Codd (BCNF) et les formes suivantes traitent des cas plus rare
 
 ## Ce qui n'est pas une redondance
 
-Le prix unitaire de la ligne de commande ressemble au prix du produit, mais ce n'est pas le même fait. L'un dit « ce que le client a payé le 28 novembre », l'autre « ce que coûte le produit aujourd'hui ». Le [chapitre 1](../../composition-agregation/) l'appelle une **copie datée** : elle est normalisée, puisqu'elle dépend de la ligne et de rien d'autre. Il en va de même de l'adresse de livraison copiée dans la commande.
+Le prix unitaire de la ligne de commande ressemble au prix du produit, mais ce n'est pas le même fait. L'un dit « ce que le client a payé le 28 novembre », l'autre « ce que coûte le produit aujourd'hui ». Le [chapitre I.1](../../composition-agregation/) l'appelle une **copie datée** : elle est normalisée, puisqu'elle dépend de la ligne et de rien d'autre. Il en va de même de l'adresse de livraison copiée dans la commande.
 
 La question à poser devant chaque donnée qui semble répétée : **si la source change, la copie doit-elle changer ?** Si non, c'est un fait distinct, à garder. Si oui, c'est une redondance, et la [page suivante](../denormaliser/) dit comment la gérer.
 

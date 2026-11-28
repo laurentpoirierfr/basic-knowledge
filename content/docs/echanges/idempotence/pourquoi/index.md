@@ -1,11 +1,11 @@
 ---
-title: "6.1 Pourquoi on rejoue"
+title: "II.1.1 Pourquoi on rejoue"
 weight: 1
 aliases:
   - /docs/idempotence/pourquoi/
 ---
 
-# 6.1 Pourquoi on rejoue
+# II.1.1 Pourquoi on rejoue
 
 ## Trois façons d'échouer
 
@@ -29,7 +29,7 @@ On pense d'abord au client qui appuie deux fois sur « Payer ». Les rejeux vien
 - **le client HTTP** : beaucoup de bibliothèques et de SDK rejouent automatiquement après une coupure réseau ou une erreur 503 ;
 - **l'infrastructure** : un répartiteur de charge ou un maillage de services (*service mesh*) peut renvoyer une requête vers une autre instance ;
 - **les files de messages** : elles garantissent presque toutes une livraison « au moins une fois ». Un message dont l'accusé de réception s'est perdu est livré de nouveau ;
-- **le code lui-même** : la transaction `SERIALIZABLE` du [chapitre 3](../../../donnees/transactions/isolation/), qu'il faut rejouer après une erreur de sérialisation.
+- **le code lui-même** : la transaction `SERIALIZABLE` du [chapitre I.3](../../../donnees/transactions/isolation/), qu'il faut rejouer après une erreur de sérialisation.
 
 > [!WARNING]
 > Désactiver le bouton « Payer » après le premier clic améliore l'expérience, mais ne garantit rien. Le rejeu peut venir du réseau, du client HTTP ou d'un second onglet. La protection doit être côté serveur.

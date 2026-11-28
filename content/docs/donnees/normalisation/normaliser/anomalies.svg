@@ -84,6 +84,6 @@
   <line x1="630" y1="258" x2="658" y2="258" class="ln" marker-end="url(#fleche)"/>
   <line x1="750" y1="280" x2="750" y2="288" class="ln" marker-end="url(#fleche)"/>
 
-  <text x="20" y="362" class="s">Le prix unitaire reste dans la ligne : ce n'est pas une copie du prix du produit, c'est le prix payé ce jour-là (chapitre 1).</text>
+  <text x="20" y="362" class="s">Le prix unitaire reste dans la ligne : ce n'est pas une copie du prix du produit, c'est le prix payé ce jour-là (chapitre I.1).</text>
   <text x="20" y="380" class="s">Les flèches suivent les clés étrangères.</text>
 </svg>

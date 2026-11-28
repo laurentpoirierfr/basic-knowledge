@@ -1,11 +1,11 @@
 ---
-title: "3.1 Ce qu'est une transaction"
+title: "I.3.1 Ce qu'est une transaction"
 weight: 1
 aliases:
   - /docs/transactions/acid/
 ---
 
-# 3.1 Ce qu'est une transaction
+# I.3.1 Ce qu'est une transaction
 
 Une transaction regroupe plusieurs opérations qui doivent réussir ou échouer ensemble. Pour la boutique, payer une commande en est une :
 

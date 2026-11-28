@@ -1,11 +1,11 @@
 ---
-title: "3.3 Niveaux d'isolation et remèdes"
+title: "I.3.3 Niveaux d'isolation et remèdes"
 weight: 3
 aliases:
   - /docs/transactions/isolation/
 ---
 
-# 3.3 Niveaux d'isolation et remèdes
+# I.3.3 Niveaux d'isolation et remèdes
 
 ## Ce que dit la norme
 

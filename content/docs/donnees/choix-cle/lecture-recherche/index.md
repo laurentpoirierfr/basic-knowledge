@@ -1,11 +1,11 @@
 ---
-title: "2.3 Lecture et recherche"
+title: "I.2.3 Lecture et recherche"
 weight: 3
 aliases:
   - /docs/choix-cle/lecture-recherche/
 ---
 
-# 2.3 Conséquences sur la lecture et la recherche
+# I.2.3 Conséquences sur la lecture et la recherche
 
 Le format de la clé se voit peu sur une petite table. Il pèse quand la table grandit : la clé primaire est indexée, recopiée dans les clés étrangères, triée, comparée. Cette page mesure ce coût sur PostgreSQL, puis passe aux effets sur la pagination, la recherche par clé fonctionnelle et l'exposition des identifiants.
 
@@ -79,11 +79,11 @@ CREATE UNIQUE INDEX client_email_uq ON client (lower(email));
 CREATE INDEX commande_numero_prefixe ON commande (numero text_pattern_ops);
 ```
 
-Une clé technique ne dispense pas de ces index : elle s'y ajoute. C'est le prix du compromis vu en [2.1](../technique-fonctionnelle/), et il est faible face à ce qu'il évite.
+Une clé technique ne dispense pas de ces index : elle s'y ajoute. C'est le prix du compromis vu en [I.2.1](../technique-fonctionnelle/), et il est faible face à ce qu'il évite.
 
 ## Exposition des identifiants
 
-La clé finit souvent dans une URL : `/commandes/{id}`. Ce qu'elle révèle a été vu en [2.2](../formats/). Deux pratiques en découlent.
+La clé finit souvent dans une URL : `/commandes/{id}`. Ce qu'elle révèle a été vu en [I.2.2](../formats/). Deux pratiques en découlent.
 
 - **Ne jamais compter sur la clé pour protéger une ressource.** Une séquence permet d'essayer `/commandes/1041`, `/commandes/1042`… Si le serveur oublie de vérifier que la commande appartient à l'utilisateur, tout est lisible. C'est une faille classique (référence directe non sécurisée à un objet, *IDOR*). Elle se corrige par le contrôle d'accès, pas par le format de la clé.
 - **Séparer clé interne et identifiant public**, quand la clé interne est une séquence. La table garde son `bigint` pour les jointures et ajoute une colonne `uuid` unique, la seule à sortir du système. Le coût est un index de plus.

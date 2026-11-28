@@ -47,7 +47,7 @@ DECLARE
   v_reponse   jsonb;
 BEGIN
   -- Réserve la clé. Si une autre transaction l'a réservée sans avoir encore validé,
-  -- cette instruction attend son issue (comme au chapitre 3).
+  -- cette instruction attend son issue (comme au chapitre I.3).
   INSERT INTO cle_idempotence (client_id, cle, empreinte)
   VALUES (p_client, p_cle, v_empreinte)
   ON CONFLICT DO NOTHING;

@@ -1,12 +1,12 @@
 ---
-title: "3. Transactions et isolation"
+title: "I.3 Transactions et isolation"
 bookCollapseSection: true
 weight: 3
 aliases:
   - /docs/transactions/
 ---
 
-# Chapitre 3 — Transactions et isolation
+# Chapitre I.3 — Transactions et isolation
 
 Une base de données sert plusieurs utilisateurs à la fois. Tant qu'ils ne touchent pas aux mêmes données, tout va bien. Quand deux clients achètent le dernier moulin à café à la même seconde, la base doit décider qui l'obtient, et le code de l'application doit l'avoir prévu.
 

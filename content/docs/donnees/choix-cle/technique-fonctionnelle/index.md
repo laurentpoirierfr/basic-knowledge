@@ -1,11 +1,11 @@
 ---
-title: "2.1 Technique ou fonctionnelle"
+title: "I.2.1 Technique ou fonctionnelle"
 weight: 1
 aliases:
   - /docs/choix-cle/technique-fonctionnelle/
 ---
 
-# 2.1 Clé technique ou clé fonctionnelle
+# I.2.1 Clé technique ou clé fonctionnelle
 
 ## Deux familles
 
@@ -82,7 +82,7 @@ La règle a des exceptions, toutes dans des cas où la clé métier est réellem
 
 - **Les tables de référence normalisées.** Le code pays `FR` (ISO 3166) et le code devise `EUR` (ISO 4217) sont courts, stables et lisibles. Une clé technique n'y apporterait qu'une jointure de plus.
 - **Les tables de jointure.** `produit_categorie` a pour clé `(produit_id, categorie_id)`. Ajouter un identifiant propre ne sert à rien.
-- **Les parties composées.** La ligne de commande a pour clé `(commande_id, numero)`, comme au [chapitre 1](../../composition-agregation/stockage/). Son identité dépend de sa commande, et personne ne la référence de l'extérieur.
+- **Les parties composées.** La ligne de commande a pour clé `(commande_id, numero)`, comme au [chapitre I.1](../../composition-agregation/stockage/). Son identité dépend de sa commande, et personne ne la référence de l'extérieur.
 
 Dans les deux derniers cas, la clé est faite de clés techniques : elle en hérite la stabilité.
 
