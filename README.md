@@ -17,6 +17,24 @@ hugo server --buildDrafts
 
 Puis ouvrir http://localhost:1313/basic-knowledge/.
 
+## Livre PDF
+
+Le livre se télécharge en PDF, au rendu du site :
+https://laurentpoirierfr.github.io/basic-knowledge/basic-knowledge.pdf
+
+Le workflow de publication le construit à chaque mise à jour du site. Pour le
+construire localement (Docker ou Podman requis) :
+
+```bash
+pdf/construit.sh /tmp/basic-knowledge.pdf
+```
+
+Hugo, dans l'environnement `pdf` (`config/pdf/hugo.yaml`), met tout le livre sur
+une page (`layouts/home.livre.html`), que [Paged.js](https://pagedjs.org) pagine
+selon `assets/styles/livre.css` et que Chromium imprime (`pdf/imprime.js`). Le
+livre est composé en Source Serif 4, Source Sans 3 et Go Mono, avec DejaVu Sans
+pour quelques symboles ; les polices et leurs licences sont dans `pdf/polices/`.
+
 ## Ajouter du contenu
 
 ```bash

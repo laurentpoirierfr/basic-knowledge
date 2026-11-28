@@ -41,6 +41,9 @@ jobs:
         env:
           HUGO_ENVIRONMENT: production
         run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      # Le livre PDF, au rendu du site (voir pdf/construit.sh), publié avec lui.
+      - name: Construire le livre PDF
+        run: pdf/construit.sh public/basic-knowledge.pdf
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public

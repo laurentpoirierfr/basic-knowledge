@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-labelledby="titre">
   <title id="titre">Couverture : Basic Knowledge, les fondations de la conception de systèmes IT</title>
   <style>
-    .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
-    .sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    .serif{font-family:"Source Serif 4","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+    .sans{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
     .tr{fill:none;stroke:#7dd3fc;stroke-width:2}
     .bx{fill:#13314f;stroke:#7dd3fc;stroke-width:2}
     .bx2{fill:#0f1e33;stroke:#7dd3fc;stroke-width:2}
