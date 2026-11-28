@@ -25,9 +25,12 @@ markup:
 
 menu:
   after:
+    - name: Livre en PDF
+      url: https://laurentpoirierfr.github.io/basic-knowledge/basic-knowledge.pdf
+      weight: 10
     - name: Dépôt GitHub
       url: https://github.com/laurentpoirierfr/basic-knowledge
-      weight: 10
+      weight: 20
 
 params:
   description: Les connaissances de base, rassemblées comme un livre, un chapitre à la fois.
