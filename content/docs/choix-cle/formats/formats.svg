@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-labelledby="titre">
+  <title id="titre">Composition binaire des formats de clé : séquence, Snowflake, ObjectId, UUID v4, UUID v7 et ULID</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .s{font-size:11px;fill:#4b5563}
+    .hor{fill:#257de0}
+    .ale{fill:#f47230}
+    .cpt{fill:#00b894}
+    .fix{fill:#d1d5db}
+    .sep{stroke:#fff;stroke-width:2}
+    .reg{stroke:#9ca3af;stroke-width:1}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .hor{fill:#338ced}.ale{fill:#e76624}.cpt{fill:#00a888}.fix{fill:#4b5563}
+      .sep{stroke:#1f2937}.reg{stroke:#4b5563}
+    }
+  </style>
+
+  <!-- Règle : 5 px par bit, 128 bits = 640 px à partir de x = 200 -->
+  <line x1="200" y1="36" x2="840" y2="36" class="reg"/>
+  <line x1="200" y1="31" x2="200" y2="41" class="reg"/><text x="200" y="26" text-anchor="middle" class="s">0</text>
+  <line x1="360" y1="31" x2="360" y2="41" class="reg"/><text x="360" y="26" text-anchor="middle" class="s">32</text>
+  <line x1="520" y1="31" x2="520" y2="41" class="reg"/><text x="520" y="26" text-anchor="middle" class="s">64</text>
+  <line x1="680" y1="31" x2="680" y2="41" class="reg"/><text x="680" y="26" text-anchor="middle" class="s">96</text>
+  <line x1="840" y1="31" x2="840" y2="41" class="reg"/><text x="840" y="26" text-anchor="middle" class="s">128 bits</text>
+
+  <!-- bigint -->
+  <text x="20" y="72" class="b">Séquence (bigint)</text>
+  <rect x="200" y="56" width="320" height="24" class="cpt"/>
+  <text x="360" y="94" text-anchor="middle" class="s">compteur, 64</text>
+
+  <!-- Snowflake -->
+  <text x="20" y="126" class="b">Snowflake</text>
+  <rect x="200" y="110" width="5" height="24" class="fix"/>
+  <rect x="205" y="110" width="205" height="24" class="hor"/>
+  <rect x="410" y="110" width="50" height="24" class="cpt"/>
+  <rect x="460" y="110" width="60" height="24" class="cpt"/>
+  <path d="M205,110 v24 M410,110 v24 M460,110 v24" class="sep"/>
+  <text x="307" y="148" text-anchor="middle" class="s">horodatage ms, 41</text>
+  <text x="435" y="148" text-anchor="middle" class="s">machine, 10</text>
+  <text x="490" y="160" text-anchor="middle" class="s">séquence, 12</text>
+
+  <!-- ObjectId -->
+  <text x="20" y="190" class="b">ObjectId (MongoDB)</text>
+  <rect x="200" y="174" width="160" height="24" class="hor"/>
+  <rect x="360" y="174" width="200" height="24" class="ale"/>
+  <rect x="560" y="174" width="120" height="24" class="cpt"/>
+  <path d="M360,174 v24 M560,174 v24" class="sep"/>
+  <text x="280" y="212" text-anchor="middle" class="s">horodatage s, 32</text>
+  <text x="460" y="212" text-anchor="middle" class="s">aléatoire par processus, 40</text>
+  <text x="620" y="212" text-anchor="middle" class="s">compteur, 24</text>
+
+  <!-- UUID v4 -->
+  <text x="20" y="244" class="b">UUID v4</text>
+  <rect x="200" y="228" width="240" height="24" class="ale"/>
+  <rect x="440" y="228" width="20" height="24" class="fix"/>
+  <rect x="460" y="228" width="60" height="24" class="ale"/>
+  <rect x="520" y="228" width="10" height="24" class="fix"/>
+  <rect x="530" y="228" width="310" height="24" class="ale"/>
+  <path d="M440,228 v24 M460,228 v24 M520,228 v24 M530,228 v24" class="sep"/>
+  <text x="520" y="266" text-anchor="middle" class="s">aléatoire, 122 au total</text>
+
+  <!-- UUID v7 -->
+  <text x="20" y="298" class="b">UUID v7</text>
+  <rect x="200" y="282" width="240" height="24" class="hor"/>
+  <rect x="440" y="282" width="20" height="24" class="fix"/>
+  <rect x="460" y="282" width="60" height="24" class="ale"/>
+  <rect x="520" y="282" width="10" height="24" class="fix"/>
+  <rect x="530" y="282" width="310" height="24" class="ale"/>
+  <path d="M440,282 v24 M460,282 v24 M520,282 v24 M530,282 v24" class="sep"/>
+  <text x="320" y="320" text-anchor="middle" class="s">horodatage ms, 48</text>
+  <text x="685" y="320" text-anchor="middle" class="s">aléatoire, 74 au total</text>
+
+  <!-- ULID -->
+  <text x="20" y="352" class="b">ULID</text>
+  <rect x="200" y="336" width="240" height="24" class="hor"/>
+  <rect x="440" y="336" width="400" height="24" class="ale"/>
+  <path d="M440,336 v24" class="sep"/>
+  <text x="320" y="374" text-anchor="middle" class="s">horodatage ms, 48</text>
+  <text x="640" y="374" text-anchor="middle" class="s">aléatoire, 80</text>
+
+  <!-- Légende -->
+  <rect x="20" y="384" width="12" height="12" class="hor"/><text x="38" y="394" class="s">horodatage</text>
+  <rect x="120" y="384" width="12" height="12" class="ale"/><text x="138" y="394" class="s">aléatoire</text>
+  <rect x="215" y="384" width="12" height="12" class="cpt"/><text x="233" y="394" class="s">compteur ou machine</text>
+  <rect x="370" y="384" width="12" height="12" class="fix"/><text x="388" y="394" class="s">bits fixes : version, variante, signe</text>
+</svg>

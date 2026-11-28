@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410" role="img" aria-labelledby="titre">
+  <title id="titre">Diagramme de classes : Client, Commande, LigneDeCommande, AdresseDeLivraison, Produit, Catégorie</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ink{fill:#374151}
+    .hol{fill:#fff;stroke:#374151;stroke-width:1.4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box,.hol{fill:#1f2937;stroke:#9ca3af}.ln{stroke:#9ca3af}.ink{fill:#9ca3af}
+    }
+  </style>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- Client -->
+  <rect x="20" y="40" width="180" height="98" class="box"/>
+  <text x="110" y="60" text-anchor="middle" class="b">Client</text>
+  <line x1="20" y1="70" x2="200" y2="70" class="ln"/>
+  <text x="32" y="88">id</text><text x="32" y="108">nom</text><text x="32" y="128">email</text>
+
+  <!-- Commande -->
+  <rect x="330" y="40" width="200" height="98" class="box"/>
+  <text x="430" y="60" text-anchor="middle" class="b">Commande</text>
+  <line x1="330" y1="70" x2="530" y2="70" class="ln"/>
+  <text x="342" y="88">id</text><text x="342" y="108">passeeLe</text><text x="342" y="128">statut</text>
+
+  <!-- Catégorie -->
+  <rect x="640" y="40" width="200" height="78" class="box"/>
+  <text x="740" y="60" text-anchor="middle" class="b">Catégorie</text>
+  <line x1="640" y1="70" x2="840" y2="70" class="ln"/>
+  <text x="652" y="88">id</text><text x="652" y="108">nom</text>
+
+  <!-- AdresseDeLivraison -->
+  <rect x="20" y="250" width="200" height="98" class="box"/>
+  <text x="120" y="270" text-anchor="middle" class="b">AdresseDeLivraison</text>
+  <line x1="20" y1="280" x2="220" y2="280" class="ln"/>
+  <text x="32" y="298">rue</text><text x="32" y="318">codePostal</text><text x="32" y="338">ville</text>
+
+  <!-- LigneDeCommande -->
+  <rect x="330" y="250" width="200" height="98" class="box"/>
+  <text x="430" y="270" text-anchor="middle" class="b">LigneDeCommande</text>
+  <line x1="330" y1="280" x2="530" y2="280" class="ln"/>
+  <text x="342" y="298">numero</text><text x="342" y="318">quantite</text><text x="342" y="338">prixUnitaire</text>
+
+  <!-- Produit -->
+  <rect x="640" y="250" width="200" height="98" class="box"/>
+  <text x="740" y="270" text-anchor="middle" class="b">Produit</text>
+  <line x1="640" y1="280" x2="840" y2="280" class="ln"/>
+  <text x="652" y="298">id</text><text x="652" y="318">libelle</text><text x="652" y="338">prix</text>
+
+  <!-- Client — Commande : association -->
+  <line x1="200" y1="89" x2="330" y2="89" class="ln"/>
+  <text x="265" y="82" text-anchor="middle" class="s">passe</text>
+  <text x="206" y="104" class="s">1</text>
+  <text x="324" y="104" text-anchor="end" class="s">*</text>
+
+  <!-- Commande ◆ LigneDeCommande : composition -->
+  <polygon points="470,138 477,150 470,162 463,150" class="ink"/>
+  <line x1="470" y1="162" x2="470" y2="250" class="ln"/>
+  <text x="478" y="176" class="s">1</text>
+  <text x="478" y="244" class="s">1..*</text>
+
+  <!-- Commande ◆ AdresseDeLivraison : composition -->
+  <polygon points="380,138 387,150 380,162 373,150" class="ink"/>
+  <path d="M380,162 V195 H120 V250" class="ln"/>
+  <text x="388" y="176" class="s">1</text>
+  <text x="128" y="244" class="s">1</text>
+
+  <!-- LigneDeCommande → Produit : association navigable -->
+  <line x1="530" y1="299" x2="640" y2="299" class="ln" marker-end="url(#fleche)"/>
+  <text x="538" y="292" class="s">*</text>
+  <text x="630" y="292" text-anchor="end" class="s">1</text>
+
+  <!-- Catégorie ◇ Produit : agrégation -->
+  <polygon points="740,118 747,130 740,142 733,130" class="hol"/>
+  <line x1="740" y1="142" x2="740" y2="250" class="ln"/>
+  <text x="748" y="158" class="s">*</text>
+  <text x="748" y="244" class="s">*</text>
+
+  <!-- Légende -->
+  <polygon points="22,386 30,381 38,386 30,391" class="ink"/>
+  <text x="46" y="390" class="s">composition : le tout possède ses parties</text>
+  <polygon points="322,386 330,381 338,386 330,391" class="hol"/>
+  <text x="346" y="390" class="s">agrégation : parties partagées</text>
+  <line x1="580" y1="386" x2="612" y2="386" class="ln" marker-end="url(#fleche)"/>
+  <text x="622" y="390" class="s">association navigable</text>
+</svg>

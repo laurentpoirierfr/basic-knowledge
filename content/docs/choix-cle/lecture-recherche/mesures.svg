@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" role="img" aria-labelledby="titre">
+  <title id="titre">Mesures sur 5 millions de lignes : temps d'insertion, taille de l'index et pages lues pour les lignes récentes, par type de clé</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}.s{font-size:12px;fill:#4b5563}.v{font-size:12px;fill:#1f2937;font-variant-numeric:tabular-nums}
+    .bar{fill:#257de0}.axe{stroke:#9ca3af;stroke-width:1}
+    @media (prefers-color-scheme: dark){text,.v{fill:#e5e7eb}.s{fill:#9ca3af}.bar{fill:#338ced}.axe{stroke:#4b5563}}
+  </style>
+  <text x="20" y="94.0">bigint</text>
+  <text x="20" y="134.0">UUID v7</text>
+  <text x="20" y="174.0">UUID v4</text>
+  <text x="20" y="214.0">UUID texte</text>
+  <text x="130" y="34" class="b">Insertion de 5 M lignes</text>
+  <text x="130" y="52" class="s">en s, plus court = mieux</text>
+  <line x1="130" y1="70" x2="130" y2="228" class="axe"/>
+  <path d="M130,78 h25.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-25.0 z" class="bar"/>
+  <text x="165.0" y="93.0" class="v">10,3</text>
+  <path d="M130,118 h36.5 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-36.5 z" class="bar"/>
+  <text x="176.5" y="133.0" class="v">14,4</text>
+  <path d="M130,158 h64.4 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-64.4 z" class="bar"/>
+  <text x="204.4" y="173.0" class="v">24,3</text>
+  <path d="M130,198 h161.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-161.0 z" class="bar"/>
+  <text x="301.0" y="213.0" class="v">58,6</text>
+  <text x="380" y="34" class="b">Index de clé primaire</text>
+  <text x="380" y="52" class="s">en Mo, plus court = mieux</text>
+  <line x1="380" y1="70" x2="380" y2="228" class="axe"/>
+  <path d="M380,78 h44.4 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-44.4 z" class="bar"/>
+  <text x="434.4" y="93.0" class="v">107</text>
+  <path d="M380,118 h63.8 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-63.8 z" class="bar"/>
+  <text x="453.8" y="133.0" class="v">150</text>
+  <path d="M380,158 h84.2 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-84.2 z" class="bar"/>
+  <text x="474.2" y="173.0" class="v">195</text>
+  <path d="M380,198 h161.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-161.0 z" class="bar"/>
+  <text x="551.0" y="213.0" class="v">365</text>
+  <text x="630" y="34" class="b">Lecture des 10 000 lignes récentes</text>
+  <text x="630" y="52" class="s">en pages, plus court = mieux</text>
+  <line x1="630" y1="70" x2="630" y2="228" class="axe"/>
+  <rect x="630" y="78" width="3.1" height="22" class="bar"/>
+  <text x="639.1" y="93.0" class="v">180</text>
+  <rect x="630" y="118" width="3.4" height="22" class="bar"/>
+  <text x="639.4" y="133.0" class="v">199</text>
+  <path d="M630,158 h141.7 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-141.7 z" class="bar"/>
+  <text x="781.7" y="173.0" class="v">8 503</text>
+  <path d="M630,198 h161.0 a4,4 0 0 1 4,4 v14 a4,4 0 0 1 -4,4 h-161.0 z" class="bar"/>
+  <text x="801.0" y="213.0" class="v">9 632</text>
+  <text x="20" y="268" class="s">PostgreSQL 18.7, réglages par défaut (cache partagé de 128 Mo), 5 millions de lignes par table.</text>
+  <text x="20" y="284" class="s">Lectures à froid, juste après un redémarrage. Les valeurs exactes sont dans le tableau sous le graphique.</text>
+</svg>

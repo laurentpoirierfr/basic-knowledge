@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 270" width="860" height="270" role="img" aria-labelledby="titre">
+  <title id="titre">Diagramme d'objets : une commande et ses deux lignes, un produit partagé par deux catégories</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .u{text-decoration:underline}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    .ink{fill:#374151}
+    .hol{fill:#fff;stroke:#374151;stroke-width:1.4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box,.hol{fill:#1f2937;stroke:#9ca3af}.ln{stroke:#9ca3af}.ink{fill:#9ca3af}.sep{stroke:#4b5563}
+    }
+  </style>
+
+  <!-- Composition -->
+  <text x="20" y="24" class="b">Composition : une partie, un seul tout</text>
+  <rect x="130" y="40" width="160" height="40" class="box"/>
+  <text x="210" y="65" text-anchor="middle" class="u">c42 : Commande</text>
+  <polygon points="210,80 217,91 210,102 203,91" class="ink"/>
+  <path d="M210,102 V125 M110,125 H310 M110,125 V160 M310,125 V160" class="ln"/>
+  <rect x="20" y="160" width="180" height="40" class="box"/>
+  <text x="110" y="185" text-anchor="middle" class="u">l1 : LigneDeCommande</text>
+  <rect x="220" y="160" width="180" height="40" class="box"/>
+  <text x="310" y="185" text-anchor="middle" class="u">l2 : LigneDeCommande</text>
+  <text x="210" y="234" text-anchor="middle" class="s">Supprimer c42 supprime l1 et l2.</text>
+  <text x="210" y="252" text-anchor="middle" class="s">l1 ne peut pas appartenir à une autre commande.</text>
+
+  <line x1="430" y1="10" x2="430" y2="260" class="sep"/>
+
+  <!-- Agrégation -->
+  <text x="460" y="24" class="b">Agrégation : une partie, plusieurs touts</text>
+  <rect x="460" y="40" width="180" height="40" class="box"/>
+  <text x="550" y="65" text-anchor="middle" class="u">cuisine : Catégorie</text>
+  <rect x="680" y="40" width="170" height="40" class="box"/>
+  <text x="765" y="65" text-anchor="middle" class="u">promo : Catégorie</text>
+  <polygon points="550,80 557,91 550,102 543,91" class="hol"/>
+  <polygon points="765,80 772,91 765,102 758,91" class="hol"/>
+  <path d="M550,102 L630,160 M765,102 L690,160" class="ln"/>
+  <rect x="570" y="160" width="180" height="40" class="box"/>
+  <text x="660" y="185" text-anchor="middle" class="u">moulin : Produit</text>
+  <text x="655" y="234" text-anchor="middle" class="s">Supprimer promo laisse moulin intact.</text>
+  <text x="655" y="252" text-anchor="middle" class="s">moulin appartient aux deux catégories à la fois.</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-labelledby="titre">
+  <title id="titre">Couverture : Basic Knowledge, les fondations de la conception de systèmes IT</title>
+  <style>
+    .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+    .sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    .tr{fill:none;stroke:#7dd3fc;stroke-width:2}
+    .bx{fill:#13314f;stroke:#7dd3fc;stroke-width:2}
+    .bx2{fill:#0f1e33;stroke:#7dd3fc;stroke-width:2}
+  </style>
+  <defs>
+    <pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.1" fill="#7dd3fc" opacity="0.22"/>
+    </pattern>
+    <marker id="fleche" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" fill="none" stroke="#7dd3fc" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <!-- Fond et cadre -->
+  <rect width="600" height="900" fill="#0f1e33"/>
+  <rect x="28" y="28" width="544" height="844" fill="none" stroke="#2b4a6f" stroke-width="1.5"/>
+  <rect x="36" y="36" width="528" height="828" fill="none" stroke="#2b4a6f" stroke-width="0.75"/>
+
+  <!-- Titre -->
+  <text x="300" y="118" text-anchor="middle" class="sans" font-size="15" letter-spacing="5" fill="#7dd3fc">CONCEPTION DE SYSTÈMES IT</text>
+  <text x="300" y="230" text-anchor="middle" class="serif" font-size="88" fill="#f8fafc">Basic</text>
+  <text x="300" y="320" text-anchor="middle" class="serif" font-size="88" fill="#f8fafc">Knowledge</text>
+  <line x1="240" y1="356" x2="360" y2="356" stroke="#7dd3fc" stroke-width="1.5"/>
+  <text x="300" y="398" text-anchor="middle" class="serif" font-size="22" font-style="italic" fill="#cbd5e1">Les fondations, un chapitre à la fois</text>
+
+  <!-- Illustration : un tout, ses parties, une partie partagée -->
+  <rect x="60" y="450" width="480" height="360" fill="url(#points)"/>
+
+  <rect x="240" y="480" width="120" height="56" rx="3" class="bx"/>
+  <line x1="240" y1="500" x2="360" y2="500" class="tr" stroke-width="1"/>
+  <polygon points="300,536 308,549 300,562 292,549" fill="#7dd3fc"/>
+  <path d="M300,562 V590 M160,590 H440 M160,590 V620 M300,590 V620 M440,590 V620" class="tr"/>
+
+  <rect x="100" y="620" width="120" height="56" rx="3" class="bx"/>
+  <line x1="100" y1="640" x2="220" y2="640" class="tr" stroke-width="1"/>
+  <rect x="240" y="620" width="120" height="56" rx="3" class="bx"/>
+  <line x1="240" y1="640" x2="360" y2="640" class="tr" stroke-width="1"/>
+  <rect x="380" y="620" width="120" height="56" rx="3" class="bx"/>
+  <line x1="380" y1="640" x2="500" y2="640" class="tr" stroke-width="1"/>
+
+  <polygon points="160,676 168,689 160,702 152,689" class="bx2"/>
+  <polygon points="440,676 448,689 440,702 432,689" class="bx2"/>
+  <path d="M160,702 L262,752 M440,702 L338,752" class="tr"/>
+  <line x1="300" y1="676" x2="300" y2="750" class="tr" stroke-dasharray="6 5" marker-end="url(#fleche)"/>
+
+  <rect x="240" y="752" width="120" height="50" rx="3" class="bx2"/>
+  <line x1="240" y1="770" x2="360" y2="770" class="tr" stroke-width="1"/>
+
+  <!-- Pied -->
+  <text x="300" y="846" text-anchor="middle" class="sans" font-size="13" letter-spacing="4" fill="#64748b">PATTERNS · MODÉLISATION · STOCKAGE · API</text>
+</svg>

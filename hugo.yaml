@@ -21,7 +21,7 @@ markup:
     startLevel: 2
     endLevel: 3
   highlight:
-    style: github
+    noClasses: false   # couleurs par classes CSS, voir assets/styles/custom.css
 
 menu:
   after:
