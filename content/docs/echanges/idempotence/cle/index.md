@@ -1,11 +1,11 @@
 ---
-title: "5.2 Rendre une opération idempotente"
+title: "6.2 Rendre une opération idempotente"
 weight: 2
 aliases:
   - /docs/idempotence/cle/
 ---
 
-# 5.2 Rendre une opération idempotente
+# 6.2 Rendre une opération idempotente
 
 Il existe trois moyens, du plus simple au plus général : écrire des opérations naturellement idempotentes, accompagner les requêtes d'une clé d'idempotence, et dédupliquer les messages reçus.
 

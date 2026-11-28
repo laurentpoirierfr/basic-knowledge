@@ -1,4 +1,4 @@
-// Démonstration du chapitre 6 : double écriture contre pattern outbox.
+// Démonstration du chapitre 7 : double écriture contre pattern outbox.
 //
 // Le programme passe N commandes de deux façons :
 //

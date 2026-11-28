@@ -1,11 +1,11 @@
 ---
-title: "5.3 Rejouer sans aggraver"
+title: "6.3 Rejouer sans aggraver"
 weight: 3
 aliases:
   - /docs/idempotence/rejeu/
 ---
 
-# 5.3 Rejouer sans aggraver
+# 6.3 Rejouer sans aggraver
 
 Une opération idempotente peut être rejouée sans danger pour les données. Reste à rejouer sans danger pour le système : des rejeux mal réglés transforment une panne passagère en panne durable.
 

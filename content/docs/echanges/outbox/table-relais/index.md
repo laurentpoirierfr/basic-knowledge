@@ -1,11 +1,11 @@
 ---
-title: "6.2 La table outbox et son relais"
+title: "7.2 La table outbox et son relais"
 weight: 2
 aliases:
   - /docs/outbox/table-relais/
 ---
 
-# 6.2 La table outbox et son relais
+# 7.2 La table outbox et son relais
 
 L'idée tient en une phrase : **l'événement est écrit dans la base, dans la même transaction que la commande, puis un processus séparé le publie.** La transaction de la commande ne parle qu'à PostgreSQL : elle réussit ou échoue d'un bloc, événement compris.
 

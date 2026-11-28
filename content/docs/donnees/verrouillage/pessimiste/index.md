@@ -75,7 +75,7 @@ SELECT pg_try_advisory_lock(hashtext('facturation-mensuelle'));
 -- true : on a le verrou ; false : un autre processus fait déjà le travail
 ```
 
-La variante `pg_try_advisory_xact_lock` libère le verrou à la fin de la transaction, ce qui évite d'oublier de le relâcher. C'est aussi l'outil utilisé pour répartir les relais de l'outbox par commande au [chapitre 6](../../../echanges/outbox/table-relais/).
+La variante `pg_try_advisory_xact_lock` libère le verrou à la fin de la transaction, ce qui évite d'oublier de le relâcher. C'est aussi l'outil utilisé pour répartir les relais de l'outbox par commande au [chapitre 7](../../../echanges/outbox/table-relais/).
 
 ## Que choisir
 
