@@ -7,57 +7,37 @@ enableGitInfo: true
 
 module:
   imports:
-    - path: github.com/imfing/hextra
+    - path: github.com/alex-shpak/hugo-book
 
 markup:
   goldmark:
     renderer:
       unsafe: true
+    parser:
+      attribute:
+        block: true
+        title: true
+  tableOfContents:
+    startLevel: 2
+    endLevel: 3
   highlight:
-    noClasses: false
-
-outputs:
-  home: [html, rss]
-  page: [html]
-  section: [html, rss]
+    style: github
 
 menu:
-  main:
-    - name: Documentation
-      pageRef: /docs
-      weight: 1
-    - name: Recherche
-      weight: 2
-      params:
-        type: search
-    - name: GitHub
-      weight: 3
+  after:
+    - name: Dépôt GitHub
       url: https://github.com/laurentpoirierfr/basic-knowledge
-      params:
-        icon: github
+      weight: 10
 
 params:
-  description: Les connaissances de base, rassemblées dans une documentation technique.
-  navbar:
-    displayTitle: true
-    displayLogo: false
-  footer:
-    displayCopyright: false
-    displayPoweredBy: true
-  editURL:
-    enable: true
-    base: https://github.com/laurentpoirierfr/basic-knowledge/edit/main/content
-  displayUpdatedDate: true
-  dateFormat: "2 January 2006"
-  search:
-    enable: true
-    type: flexsearch
-    flexsearch:
-      index: content
-  theme:
-    default: system
-    displayToggle: true
-  page:
-    width: normal
-  toc:
-    displayTags: true
+  description: Les connaissances de base, rassemblées comme un livre, un chapitre à la fois.
+  BookTheme: auto
+  BookSection: docs
+  BookToC: true
+  BookBreadcrumbs: true
+  BookSearch: true
+  BookComments: false
+  BookRepo: https://github.com/laurentpoirierfr/basic-knowledge
+  BookLastChangeLink: "{{ .Site.Params.BookRepo }}/commit/{{ .GitInfo.Hash }}"
+  BookEditLink: "{{ .Site.Params.BookRepo }}/edit/main/content/{{ .Path }}"
+  BookDateFormat: "2 January 2006"

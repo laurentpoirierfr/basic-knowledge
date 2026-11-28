@@ -1,6 +1,6 @@
 # Basic Knowledge
 
-Documentation technique sur les connaissances de base, construite avec [Hugo](https://gohugo.io) et le thème [Hextra](https://github.com/imfing/hextra).
+Documentation technique sur les connaissances de base, construite avec [Hugo](https://gohugo.io) et le thème [Hugo Book](https://github.com/alex-shpak/hugo-book), présentée comme un livre : un chapitre par domaine, sommaire dans la marge, navigation page précédente / suivante.
 
 Site publié : https://laurentpoirierfr.github.io/basic-knowledge/
 
@@ -26,7 +26,7 @@ hugo new content docs/<section>/<page>.md
 ## Mettre à jour le thème
 
 ```bash
-hugo mod get -u github.com/imfing/hextra
+hugo mod get -u github.com/alex-shpak/hugo-book
 hugo mod tidy
 ```
 

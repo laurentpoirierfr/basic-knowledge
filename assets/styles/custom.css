@@ -1,0 +1,40 @@
+/* Mise en page de livre : texte à empattements, colonne de lecture étroite. */
+:root {
+  --book-serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+}
+
+.markdown {
+  font-family: var(--book-serif);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  max-width: 42rem;
+  hyphens: auto;
+}
+
+.markdown p {
+  text-align: justify;
+}
+
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  font-family: var(--book-serif);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.markdown h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.markdown code,
+.markdown pre {
+  font-size: 0.9em;
+}
+
+.book-menu {
+  font-family: var(--book-serif);
+}

@@ -1,10 +1,11 @@
 ---
-title: Documentation
+title: Chapitres
 weight: 1
+bookFlatSection: true
 ---
 
-Bienvenue dans **Basic Knowledge**. Chaque section couvre un domaine et peut se lire indépendamment.
+# Chapitres
 
-{{< cards >}}
-  {{< card link="premiers-pas" title="Premiers pas" icon="book-open" >}}
-{{< /cards >}}
+Bienvenue dans **Basic Knowledge**. Chaque chapitre couvre un domaine et peut se lire indépendamment.
+
+1. [Premiers pas](premiers-pas/)
