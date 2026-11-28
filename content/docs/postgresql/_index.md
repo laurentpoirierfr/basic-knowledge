@@ -1,5 +1,6 @@
 ---
 title: "4. PostgreSQL, l'outil de ce livre"
+bookCollapseSection: true
 weight: 4
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "2. Choisir une clé"
+bookCollapseSection: true
 weight: 2
 ---
 

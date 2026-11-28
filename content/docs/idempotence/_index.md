@@ -1,5 +1,6 @@
 ---
 title: "5. Idempotence et rejeux"
+bookCollapseSection: true
 weight: 5
 ---
 

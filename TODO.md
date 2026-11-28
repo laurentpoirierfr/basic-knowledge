@@ -9,12 +9,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ## En cours
 
-- [ ] **Le pattern outbox** (chapitre 6, `content/docs/outbox/`)
-  - [ ] 6.1 La double écriture : pourquoi base + message échoue
-  - [ ] 6.2 L'outbox : la table, le relais, l'ordre, démonstration
-  - [ ] 6.3 Côté consommateur : au moins une fois, déduplication, CDC
-  - [ ] Relecture, puis fusion dans `develop`
-
 ## À faire
 
 Fil rouge : le paiement d'une commande dans la boutique.
@@ -76,4 +70,10 @@ Fil rouge : le paiement d'une commande dans la boutique.
   - [x] 5.1 Pourquoi on rejoue : délais, coupures, doubles clics
   - [x] 5.2 Rendre une opération idempotente : naturelle, clé d'idempotence, déduplication
   - [x] 5.3 Rejouer sans aggraver : quoi rejouer, délais, plafond, gigue
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Le pattern outbox** (chapitre 6, `content/docs/outbox/`)
+  - [x] 6.1 La double écriture : pourquoi base + message échoue
+  - [x] 6.2 La table et le relais : ordre, réveil, purge, démonstration Go (`exemples/outbox`)
+  - [x] 6.3 Côté consommateur : au moins une fois, déduplication, CDC
   - [x] Relecture, puis fusion dans `develop`

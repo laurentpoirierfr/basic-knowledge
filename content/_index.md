@@ -22,6 +22,7 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 3. [Transactions et isolation](docs/transactions/) : ce que garantit vraiment une transaction, les anomalies de concurrence et leurs remèdes, démontrés sur PostgreSQL.
 4. [PostgreSQL, l'outil de ce livre](docs/postgresql/) : relationnel et document dans la même base, recherche, files de tâches, extensions, et ses limites.
 5. [Idempotence et rejeux](docs/idempotence/) : rejouer un paiement sans débiter deux fois, clé d'idempotence, déduplication et stratégie de rejeu.
+6. [Le pattern outbox](docs/outbox/) : prévenir les autres services sans perdre d'événement, relais, ordre et déduplication, démontré en Go.
 
 Le sommaire complet est toujours visible dans la marge de gauche, et les liens
 en bas de page mènent au chapitre précédent ou suivant.

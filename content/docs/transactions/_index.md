@@ -1,5 +1,6 @@
 ---
 title: "3. Transactions et isolation"
+bookCollapseSection: true
 weight: 3
 ---
 
