@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Quatre techniques de dénormalisation, de la plus fraîche à la plus différée : colonne générée, déclencheur, vue matérialisée, projection par événements</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:11.5px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .im{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ax{fill:none;stroke:#9ca3af;stroke-width:1.5}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.im{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}.ax{stroke:#4b5563}
+    }
+  </style>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ax"/>
+    </marker>
+  </defs>
+
+  <line x1="20" y1="30" x2="838" y2="30" class="ax" marker-end="url(#fleche)" marker-start="url(#fleche)"/>
+  <text x="20" y="20" class="s">copie toujours exacte</text>
+  <text x="840" y="20" text-anchor="end" class="s">copie en retard</text>
+
+  <rect x="20"  y="50" width="190" height="150" rx="5" class="im"/>
+  <text x="32"  y="72" class="b">Colonne générée</text>
+  <text x="32"  y="92" class="s">dans la même ligne</text>
+  <text x="32"  y="118" class="m">total_ligne GENERATED</text>
+  <text x="32"  y="134" class="m">ALWAYS AS (…) STORED</text>
+  <text x="32"  y="160" class="s">exacte à tout instant</text>
+  <text x="32"  y="178" class="s">coût d'écriture minime</text>
+
+  <rect x="230" y="50" width="190" height="150" rx="5" class="im"/>
+  <text x="242" y="72" class="b">Déclencheur</text>
+  <text x="242" y="92" class="s">autre table, même transaction</text>
+  <text x="242" y="118" class="m">AFTER INSERT … EXECUTE</text>
+  <text x="242" y="134" class="m">FUNCTION maj_synthese()</text>
+  <text x="242" y="160" class="s">exacte à chaque COMMIT</text>
+  <text x="242" y="178" class="s">chaque écriture paie plus</text>
+
+  <rect x="440" y="50" width="190" height="150" rx="5" class="di"/>
+  <text x="452" y="72" class="b">Vue matérialisée</text>
+  <text x="452" y="92" class="s">recalculée à la demande</text>
+  <text x="452" y="118" class="m">REFRESH MATERIALIZED</text>
+  <text x="452" y="134" class="m">VIEW CONCURRENTLY …</text>
+  <text x="452" y="160" class="s">en retard jusqu'au rafraîchis-</text>
+  <text x="452" y="178" class="s">sement, recalcul complet</text>
+
+  <rect x="650" y="50" width="190" height="150" rx="5" class="di"/>
+  <text x="662" y="72" class="b">Projection</text>
+  <text x="662" y="92" class="s">alimentée par des événements</text>
+  <text x="662" y="118" class="m">outbox → courtier →</text>
+  <text x="662" y="134" class="m">modèle de lecture</text>
+  <text x="662" y="160" class="s">en retard de quelques</text>
+  <text x="662" y="178" class="s">secondes, autre stockage</text>
+
+  <rect x="20" y="222" width="14" height="12" rx="2" class="im"/>
+  <text x="42" y="232" class="s">cohérence immédiate : la copie fait partie de la transaction</text>
+  <rect x="20" y="246" width="14" height="12" rx="2" class="di"/>
+  <text x="42" y="256" class="s">cohérence différée : la copie rattrape la source plus tard</text>
+  <text x="20" y="286" class="s">Dans tous les cas, la source reste le modèle normalisé : la copie doit pouvoir être reconstruite à partir d'elle.</text>
+</svg>

@@ -1,11 +1,11 @@
 ---
-title: "5.1 Pourquoi on rejoue"
+title: "6.1 Pourquoi on rejoue"
 weight: 1
 aliases:
   - /docs/idempotence/pourquoi/
 ---
 
-# 5.1 Pourquoi on rejoue
+# 6.1 Pourquoi on rejoue
 
 ## Trois façons d'échouer
 

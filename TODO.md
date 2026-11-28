@@ -20,7 +20,6 @@ Fil rouge : le paiement d'une commande dans la boutique.
 
 ### Partie I — Données et cohérence
 
-- [ ] **Normalisation et dénormalisation** : quand dupliquer, vues matérialisées, projections
 - [ ] **Supprimer ou historiser** : suppression logique, historique, tables temporelles, RGPD
 - [ ] **Le temps et l'argent** : `timestamptz`, fuseaux, date métier ; montants et arrondis
 - [ ] **Comment marche un index** : index composite, ordre des colonnes, index couvrant
@@ -69,16 +68,16 @@ Fil rouge : le paiement d'une commande dans la boutique.
   - [x] Limites et quand choisir autre chose
   - [x] Relecture, puis fusion dans `develop`
 
-- [x] **Idempotence et nouvelles tentatives** (chapitre 5, `content/docs/echanges/idempotence/`)
-  - [x] 5.1 Pourquoi on rejoue : délais, coupures, doubles clics
-  - [x] 5.2 Rendre une opération idempotente : naturelle, clé d'idempotence, déduplication
-  - [x] 5.3 Rejouer sans aggraver : quoi rejouer, délais, plafond, gigue
+- [x] **Idempotence et nouvelles tentatives** (chapitre 6, `content/docs/echanges/idempotence/`)
+  - [x] 6.1 Pourquoi on rejoue : délais, coupures, doubles clics
+  - [x] 6.2 Rendre une opération idempotente : naturelle, clé d'idempotence, déduplication
+  - [x] 6.3 Rejouer sans aggraver : quoi rejouer, délais, plafond, gigue
   - [x] Relecture, puis fusion dans `develop`
 
-- [x] **Le pattern outbox** (chapitre 6, `content/docs/echanges/outbox/`)
-  - [x] 6.1 La double écriture : pourquoi base + message échoue
-  - [x] 6.2 La table et le relais : ordre, réveil, purge, démonstration Go (`exemples/outbox`)
-  - [x] 6.3 Côté consommateur : au moins une fois, déduplication, CDC
+- [x] **Le pattern outbox** (chapitre 7, `content/docs/echanges/outbox/`)
+  - [x] 7.1 La double écriture : pourquoi base + message échoue
+  - [x] 7.2 La table et le relais : ordre, réveil, purge, démonstration Go (`exemples/outbox`)
+  - [x] 7.3 Côté consommateur : au moins une fois, déduplication, CDC
   - [x] Relecture, puis fusion dans `develop`
 
 - [x] **Verrouillage optimiste ou pessimiste** (chapitre 4, `content/docs/donnees/verrouillage/`)
@@ -86,4 +85,11 @@ Fil rouge : le paiement d'une commande dans la boutique.
   - [x] 4.2 Verrouillage optimiste : colonne `version`, `ETag` / `If-Match`
   - [x] 4.3 Verrouillage pessimiste : `FOR UPDATE`, verrou d'édition avec expiration, que choisir
   - [x] Démonstration Go (`exemples/verrouillage`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Normalisation et dénormalisation** (chapitre 5, `content/docs/donnees/normalisation/`)
+  - [x] 5.1 Normaliser : anomalies de mise à jour, formes normales
+  - [x] 5.2 Dénormaliser : copie datée, colonne générée, déclencheur, vue matérialisée, projection
+  - [x] 5.3 Mesurer avant de dénormaliser : banc d'essai PostgreSQL
+  - [x] Renuméroter la partie II (6 et 7)
   - [x] Relecture, puis fusion dans `develop`

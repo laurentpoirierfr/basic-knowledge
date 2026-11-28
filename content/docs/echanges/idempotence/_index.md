@@ -1,12 +1,12 @@
 ---
-title: "5. Idempotence et rejeux"
+title: "6. Idempotence et rejeux"
 bookCollapseSection: true
 weight: 5
 aliases:
   - /docs/idempotence/
 ---
 
-# Chapitre 5 — Idempotence et rejeux
+# Chapitre 6 — Idempotence et rejeux
 
 Dans un système réparti, un appel peut toujours échouer sans qu'on sache s'il a eu lieu. La seule réponse raisonnable est de recommencer. Mais recommencer un paiement, c'est risquer de débiter deux fois.
 

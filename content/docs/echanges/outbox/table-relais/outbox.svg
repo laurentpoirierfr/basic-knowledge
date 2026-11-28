@@ -68,5 +68,5 @@
   <line x1="598" y1="250" x2="542" y2="258" class="ln" marker-end="url(#fleche)"/>
   <circle cx="570" cy="240" r="10" class="num"/><text x="570" y="244" text-anchor="middle" class="numt">5</text>
 
-  <text x="20" y="322" class="s">Le relais peut publier deux fois le même événement : le consommateur doit dédupliquer (chapitre 5).</text>
+  <text x="20" y="322" class="s">Le relais peut publier deux fois le même événement : le consommateur doit dédupliquer (chapitre 6).</text>
 </svg>

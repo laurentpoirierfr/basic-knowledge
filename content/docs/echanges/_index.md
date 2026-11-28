@@ -8,5 +8,5 @@ weight: 2
 
 Comment des services qui communiquent par le réseau restent d'accord, alors que chaque appel peut échouer, se perdre ou être rejoué.
 
-5. [Idempotence et rejeux](idempotence/) : rejouer un paiement sans débiter deux fois.
-6. [Le pattern outbox](outbox/) : prévenir les autres services sans perdre d'événement.
+6. [Idempotence et rejeux](idempotence/) : rejouer un paiement sans débiter deux fois.
+7. [Le pattern outbox](outbox/) : prévenir les autres services sans perdre d'événement.

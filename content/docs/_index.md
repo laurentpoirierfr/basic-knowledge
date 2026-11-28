@@ -14,11 +14,12 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 2. [Choisir une clé](donnees/choix-cle/)
 3. [Transactions et isolation](donnees/transactions/)
 4. [Verrouillage optimiste ou pessimiste](donnees/verrouillage/)
+5. [Normalisation et dénormalisation](donnees/normalisation/)
 
 **[Partie II — Échanges entre systèmes](echanges/)**
 
-5. [Idempotence et rejeux](echanges/idempotence/)
-6. [Le pattern outbox](echanges/outbox/)
+6. [Idempotence et rejeux](echanges/idempotence/)
+7. [Le pattern outbox](echanges/outbox/)
 
 **[Annexes](annexes/)**
 

@@ -1,0 +1,25 @@
+Totaux sur 30 jours, après les 40 000 écritures, avant de rafraîchir la vue :
+ total_normalise | total_vue_materialisee | total_declencheur 
+-----------------+------------------------+-------------------
+     26562386.38 |            26162386.38 |       26562386.38
+
+Après REFRESH MATERIALIZED VIEW :
+ total_vue_materialisee 
+------------------------
+            26562386.38
+
+
+      variante       |           operation           | durée (ms) 
+---------------------+-------------------------------+------------
+ A. normalisé        | lecture du tableau de bord    |       86.5
+ B. vue matérialisée | lecture du tableau de bord    |        0.3
+ B. vue matérialisée | rafraîchissement complet      |     1170.2
+ B. vue matérialisée | rafraîchissement CONCURRENTLY |     1231.5
+ A. normalisé        | écriture de 20 000 lignes     |      410.2
+ C. déclencheur      | écriture de 20 000 lignes     |     1362.5
+ C. déclencheur      | lecture du tableau de bord    |        0.4
+
+ lignes_de_commande | lignes_vue_materialisee | taille_lignes | taille_vue 
+--------------------+-------------------------+---------------+------------
+            1540000 |                    7320 | 253 MB        | 776 kB
+

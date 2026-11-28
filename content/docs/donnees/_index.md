@@ -12,3 +12,4 @@ Comment modéliser les données, les identifier, et les garder justes quand plus
 2. [Choisir une clé](choix-cle/) : clé technique ou fonctionnelle, séquence ou UUID, et ce que cela coûte à la lecture et à la recherche.
 3. [Transactions et isolation](transactions/) : ce que garantit vraiment une transaction, les anomalies de concurrence et leurs remèdes.
 4. [Verrouillage optimiste ou pessimiste](verrouillage/) : éviter qu'une modification en écrase une autre entre deux requêtes.
+5. [Normalisation et dénormalisation](normalisation/) : ranger chaque fait à un seul endroit, puis ajouter des copies mesurées.

@@ -1,11 +1,11 @@
 ---
-title: "6.1 La double écriture"
+title: "7.1 La double écriture"
 weight: 1
 aliases:
   - /docs/outbox/double-ecriture/
 ---
 
-# 6.1 La double écriture
+# 7.1 La double écriture
 
 Le code le plus naturel valide la commande, puis publie l'événement :
 
