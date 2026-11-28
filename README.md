@@ -31,11 +31,14 @@ n'affiche que les titres des chapitres, et déplie celui de la page courante.
 
 Chaque démonstration se relance avec son script `demo.sh` (Docker ou Podman requis) :
 
-- `content/docs/choix-cle/lecture-recherche/bench.sh` : clés primaires, PostgreSQL 18 ;
-- `content/docs/transactions/isolation/demo.sh` : anomalies de concurrence ;
-- `content/docs/postgresql/polyvalence/demo.sh` : usages de PostgreSQL ;
-- `content/docs/idempotence/cle/demo.sh` : clé d'idempotence ;
-- `exemples/outbox/demo.sh` : double écriture et outbox, programme Go.
+- `content/docs/donnees/choix-cle/lecture-recherche/bench.sh` : clés primaires, PostgreSQL 18 ;
+- `content/docs/donnees/transactions/isolation/demo.sh` : anomalies de concurrence ;
+- `content/docs/annexes/postgresql/polyvalence/demo.sh` : usages de PostgreSQL ;
+- `content/docs/echanges/idempotence/cle/demo.sh` : clé d'idempotence ;
+- `exemples/outbox/demo.sh` : double écriture et outbox, programme Go ;
+- `exemples/verrouillage/demo.sh` : verrouillage optimiste et pessimiste, API HTTP en Go.
+
+Les programmes Go sont réunis dans un espace de travail (`go.work`) à la racine.
 
 ## Mettre à jour le thème
 

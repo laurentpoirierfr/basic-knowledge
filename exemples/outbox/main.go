@@ -113,7 +113,7 @@ func main() {
 
 // doubleEcriture valide la commande, puis publie l'événement.
 func doubleEcriture(ctx context.Context, pool *pgxpool.Pool, c *Courtier, panne *rand.Rand) error {
-	for i := 0; i < nbCommandes; i++ {
+	for range nbCommandes {
 		var id int64
 		err := pool.QueryRow(ctx,
 			`INSERT INTO commande (montant) VALUES (39.90) RETURNING id`).Scan(&id)
@@ -135,7 +135,7 @@ func doubleEcriture(ctx context.Context, pool *pgxpool.Pool, c *Courtier, panne 
 // outbox enregistre la commande et l'événement dans la même transaction,
 // puis un relais publie les événements en attente.
 func outbox(ctx context.Context, pool *pgxpool.Pool, c *Courtier, panne *rand.Rand) error {
-	for i := 0; i < nbCommandes; i++ {
+	for range nbCommandes {
 		err := pgx.BeginFunc(ctx, pool, func(tx pgx.Tx) error {
 			var id int64
 			if err := tx.QueryRow(ctx,

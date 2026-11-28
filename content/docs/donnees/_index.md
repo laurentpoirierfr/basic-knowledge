@@ -1,0 +1,14 @@
+---
+title: "I. Données et cohérence"
+bookCollapseSection: true
+weight: 1
+---
+
+# Partie I — Données et cohérence
+
+Comment modéliser les données, les identifier, et les garder justes quand plusieurs utilisateurs les modifient en même temps.
+
+1. [Composition et agrégation](composition-agregation/) : du modèle UML au stockage SQL ou document, puis aux API REST, GraphQL et gRPC.
+2. [Choisir une clé](choix-cle/) : clé technique ou fonctionnelle, séquence ou UUID, et ce que cela coûte à la lecture et à la recherche.
+3. [Transactions et isolation](transactions/) : ce que garantit vraiment une transaction, les anomalies de concurrence et leurs remèdes.
+4. [Verrouillage optimiste ou pessimiste](verrouillage/) : éviter qu'une modification en écrase une autre entre deux requêtes.
