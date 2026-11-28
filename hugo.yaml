@@ -38,6 +38,9 @@ params:
   BookSearch: true
   BookComments: false
   BookRepo: https://github.com/laurentpoirierfr/basic-knowledge
-  BookLastChangeLink: "{{ .Site.Params.BookRepo }}/commit/{{ .GitInfo.Hash }}"
-  BookEditLink: "{{ .Site.Params.BookRepo }}/edit/main/content/{{ .Path }}"
+  # Les deux liens suivants sont calculés par layouts/_partials/docs/links/ :
+  # le partial docs/text/template de hugo-book met le lien en cache sous une
+  # clé indépendante de la page, et toutes les pages recevraient le même.
+  BookLastChangeLink: true
+  BookEditLink: true
   BookDateFormat: "2 January 2006"
