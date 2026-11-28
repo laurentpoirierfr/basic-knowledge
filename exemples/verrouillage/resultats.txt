@@ -1,0 +1,25 @@
+1. Sans contrôle
+  alice  ouvre la fiche                                 → 200 OK
+  bob    ouvre la fiche                                 → 200 OK
+  bob    corrige la description et enregistre           → 204 No Content
+  alice  baisse le prix et enregistre                   → 204 No Content
+  → fiche finale (ETag "v3") : prix 34.90 €, description « Meules coniques en céramique. »
+
+2. Verrouillage optimiste : ETag et If-Match
+  alice  ouvre la fiche, ETag "v1"                      → 200 OK
+  bob    ouvre la fiche, ETag "v1"                      → 200 OK
+  bob    enregistre avec If-Match "v1"                  → 204 No Content
+  alice  enregistre avec If-Match "v1"                  → 412 Precondition Failed : la fiche a été modifiée depuis votre lecture
+  alice  recharge la fiche (ETag "v2"), refait son prix → 200 OK
+  alice  enregistre avec If-Match "v2"                  → 204 No Content
+  alice  enregistre sans If-Match                       → 428 Precondition Required : en-tête If-Match obligatoire
+  → fiche finale (ETag "v3") : prix 34.90 €, description « Meules coniques en céramique, 40 réglages. »
+
+3. Verrouillage pessimiste : verrou d'édition de 5 minutes
+  alice  demande le verrou d'édition                    → 204 No Content
+  bob    demande le verrou d'édition                    → 423 Locked : fiche en cours d'édition par alice
+  bob    enregistre quand même, avec If-Match "v1"      → 423 Locked : fiche en cours d'édition par alice
+  alice  baisse le prix et enregistre                   → 204 No Content
+  alice  libère le verrou                               → 204 No Content
+  bob    demande le verrou d'édition                    → 204 No Content
+  → fiche finale (ETag "v2") : prix 34.90 €, description « Meules coniques en céramique. »

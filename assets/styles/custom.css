@@ -83,6 +83,23 @@
   white-space: nowrap;
 }
 
+/* ==== Couverture du livre en tête du menu ==== */
+.book-menu .book-brand a {
+  flex-direction: column;
+}
+.book-menu .book-brand img.book-couverture {
+  width: 10rem;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 4px 14px rgba(15, 30, 51, 0.25);
+}
+.book-menu .book-brand .book-titre {
+  display: none;          /* le titre est déjà sur la couverture */
+}
+.book-header .book-brand img.book-couverture {
+  display: none;          /* en-tête mobile : le titre seul */
+}
+
 /* ==== Coloration syntaxique (Chroma) ====
    Générée par : hugo gen chromastyles --style=github, puis --style=github-dark.
    Chaque palette est limitée à son thème, pour qu'aucune couleur claire
