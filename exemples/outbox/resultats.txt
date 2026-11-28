@@ -1,0 +1,5 @@
+1000 commandes, échec du courtier 3 %, accusé perdu 2 %, panne 2 %
+
+mode              commandes  messages reçus  doublons effets appliqués  perdus
+double écriture        1000             955         0              955      45
+outbox                 1000            1380       380             1000       0

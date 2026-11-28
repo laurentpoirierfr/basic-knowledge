@@ -20,8 +20,22 @@ Puis ouvrir http://localhost:1313/basic-knowledge/.
 ## Ajouter du contenu
 
 ```bash
-hugo new content docs/<section>/<page>.md
+hugo new content docs/<chapitre>/_index.md      # ouverture du chapitre
+hugo new content docs/<chapitre>/<page>/index.md
 ```
+
+Le `_index.md` d'un chapitre porte `bookCollapseSection: true` : le menu
+n'affiche que les titres des chapitres, et déplie celui de la page courante.
+
+## Exemples exécutables
+
+Chaque démonstration se relance avec son script `demo.sh` (Docker ou Podman requis) :
+
+- `content/docs/choix-cle/lecture-recherche/bench.sh` : clés primaires, PostgreSQL 18 ;
+- `content/docs/transactions/isolation/demo.sh` : anomalies de concurrence ;
+- `content/docs/postgresql/polyvalence/demo.sh` : usages de PostgreSQL ;
+- `content/docs/idempotence/cle/demo.sh` : clé d'idempotence ;
+- `exemples/outbox/demo.sh` : double écriture et outbox, programme Go.
 
 ## Mettre à jour le thème
 

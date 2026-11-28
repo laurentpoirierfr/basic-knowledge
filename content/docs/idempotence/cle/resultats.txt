@@ -1,0 +1,13 @@
+         scenario          |   appel   |                                reponse                                | commandes créées 
+---------------------------+-----------+-----------------------------------------------------------------------+------------------
+ 1. rejeu sans clé         | appel 1   | {"statut": 201, "montant": 39.90, "commande": 1}                      | 
+ 1. rejeu sans clé         | rejeu     | {"statut": 201, "montant": 39.90, "commande": 2}                      | 2
+ 2. rejeu avec clé         | appel 1   | {"statut": 201, "montant": 39.90, "commande": 1}                      | 
+ 2. rejeu avec clé         | rejeu     | {"rejeu": true, "statut": 201, "montant": 39.90, "commande": 1}       | 1
+ 3. double clic sans clé   | requête A | {"statut": 201, "montant": 39.90, "commande": 1}                      | 
+ 3. double clic sans clé   | requête B | {"statut": 201, "montant": 39.90, "commande": 2}                      | 2
+ 4. double clic avec clé   | requête A | {"statut": 201, "montant": 39.90, "commande": 1}                      | 
+ 4. double clic avec clé   | requête B | {"rejeu": true, "statut": 201, "montant": 39.90, "commande": 1}       | 1
+ 5. même clé, autre panier | appel 1   | {"statut": 201, "montant": 39.90, "commande": 1}                      | 
+ 5. même clé, autre panier | appel 2   | {"erreur": "clé déjà utilisée pour une autre requête", "statut": 422} | 1
+

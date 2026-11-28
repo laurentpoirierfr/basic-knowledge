@@ -1,5 +1,6 @@
 ---
 title: "1. Composition et agrégation"
+bookCollapseSection: true
 weight: 1
 ---
 
