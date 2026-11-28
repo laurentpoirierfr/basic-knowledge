@@ -9,12 +9,16 @@ qui les utilise, avec un style clair et un style sombre.
 
 ## En cours
 
+- [ ] **Le pattern outbox** (chapitre 6, `content/docs/outbox/`)
+  - [ ] 6.1 La double écriture : pourquoi base + message échoue
+  - [ ] 6.2 L'outbox : la table, le relais, l'ordre, démonstration
+  - [ ] 6.3 Côté consommateur : au moins une fois, déduplication, CDC
+  - [ ] Relecture, puis fusion dans `develop`
+
 ## À faire
 
 Fil rouge : le paiement d'une commande dans la boutique.
 
-- [ ] **Idempotence et nouvelles tentatives** : double clic sur « Payer », clé d'idempotence
-- [ ] **Le pattern outbox** : écrire en base et publier sans perte, livraison au moins une fois
 
 ### Données et cohérence
 
@@ -66,4 +70,10 @@ Fil rouge : le paiement d'une commande dans la boutique.
   - [x] Relationnel et document (`jsonb`) dans la même base
   - [x] Une base, plusieurs usages : plein texte, file de tâches, exclusion, géospatial, vecteurs (démonstration PostgreSQL 18)
   - [x] Limites et quand choisir autre chose
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Idempotence et nouvelles tentatives** (chapitre 5, `content/docs/idempotence/`)
+  - [x] 5.1 Pourquoi on rejoue : délais, coupures, doubles clics
+  - [x] 5.2 Rendre une opération idempotente : naturelle, clé d'idempotence, déduplication
+  - [x] 5.3 Rejouer sans aggraver : quoi rejouer, délais, plafond, gigue
   - [x] Relecture, puis fusion dans `develop`
