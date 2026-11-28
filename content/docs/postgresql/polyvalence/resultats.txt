@@ -1,0 +1,62 @@
+=== 1. Document : caractéristiques variables en jsonb, index GIN ===
+--- Les moulins à meule céramique (opérateur de contenance @>)
+ id |       libelle        | capacite_g 
+----+----------------------+------------
+  1 | Moulin à café manuel | 30
+
+--- Le plan utilise l'index GIN
+                                QUERY PLAN                                 
+---------------------------------------------------------------------------
+ Bitmap Heap Scan on produit
+   Recheck Cond: (caracteristiques @> '{"meule": "céramique"}'::jsonb)
+   ->  Bitmap Index Scan on produit_caracteristiques_gin
+         Index Cond: (caracteristiques @> '{"meule": "céramique"}'::jsonb)
+
+--- Chemin SQL/JSON : produits électriques de plus de 100 W
+         libelle          | puissance_w 
+--------------------------+-------------
+ Moulin à café électrique | 150
+
+=== 2. Document imbriqué : une commande en jsonb, dépliée par JSON_TABLE ===
+ id  | numero |       libelle        | prix_unitaire | quantite 
+-----+--------+----------------------+---------------+----------
+ c42 |      1 | Moulin à café manuel |         39.90 |        1
+ c42 |      2 | Filtres papier n°4   |          4.50 |        2
+
+--- Jointure entre le document et la table relationnelle
+   dans_la_commande   | prix_paye | prix_actuel 
+----------------------+-----------+-------------
+ Moulin à café manuel |     39.90 |       42.00
+ Filtres papier n°4   |      4.50 |        4.50
+
+=== 3. Recherche plein texte en français ===
+--- « moulins ceramique » : pluriel et accent ne gênent pas
+       libelle        | pertinence 
+----------------------+------------
+ Moulin à café manuel |      0.573
+
+--- « cafetiere OR moulin -electrique » : syntaxe de moteur de recherche
+       libelle        
+----------------------
+ Cafetière à piston
+ Moulin à café manuel
+
+=== 4. File de tâches : deux workers, aucune tâche prise deux fois ===
+ worker | id 
+--------+----
+ w1     |  1
+ w1     |  2
+ w1     |  3
+ w2     |  4
+ w2     |  5
+ w2     |  6
+
+=== 5. Contrainte d'exclusion : deux créneaux d'un livreur ne se chevauchent pas ===
+--- Un créneau qui chevauche est refusé par la base
+ERROR:  conflicting key value violates exclusion constraint "creneau_livraison_livreur_id_periode_excl"
+DETAIL:  Key (livreur_id, periode)=(1, ["2026-12-01 10:30:00+01","2026-12-01 11:30:00+01")) conflicts with existing key (livreur_id, periode)=(1, ["2026-12-01 10:00:00+01","2026-12-01 11:00:00+01")).
+ livreur_id | commande |                       periode                       
+------------+----------+-----------------------------------------------------
+          1 | c42      | ["2026-12-01 09:00:00+01","2026-12-01 10:00:00+01")
+          1 | c43      | ["2026-12-01 10:00:00+01","2026-12-01 11:00:00+01")
+

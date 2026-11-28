@@ -1,0 +1,22 @@
+        scenario        |     niveau      |                                                    resultat                                                     
+------------------------+-----------------+-----------------------------------------------------------------------------------------------------------------
+ 1. dernier article     | READ COMMITTED  | 2 vente(s), stock final 0 ; B : vente enregistrée
+ 1. dernier article     | REPEATABLE READ | 1 vente(s), stock final 0 ; B : erreur : could not serialize access due to concurrent update
+ 1. dernier article     | SERIALIZABLE    | 1 vente(s), stock final 0 ; B : erreur : could not serialize access due to concurrent update
+ 1a. décrément atomique | READ COMMITTED  | 1 vente(s), stock final 0 ; B : UPDATE 0, rupture détectée
+ 1a. décrément atomique | REPEATABLE READ | 1 vente(s), stock final 0 ; B : erreur : could not serialize access due to concurrent update
+ 1a. décrément atomique | SERIALIZABLE    | 1 vente(s), stock final 0 ; B : erreur : could not serialize access due to concurrent update
+ 1b. SELECT FOR UPDATE  | READ COMMITTED  | 1 vente(s), stock final 0 ; B : lit le stock 0 après l'attente
+ 1b. SELECT FOR UPDATE  | REPEATABLE READ | 1 vente(s), stock final 0 ; B : erreur : could not serialize access due to concurrent update
+ 1b. SELECT FOR UPDATE  | SERIALIZABLE    | 1 vente(s), stock final 0 ; B : erreur : could not serialize access due to concurrent update
+ 2. code promo          | READ COMMITTED  | code utilisé 2 fois ; B : validée
+ 2. code promo          | REPEATABLE READ | code utilisé 2 fois ; B : validée
+ 2. code promo          | SERIALIZABLE    | code utilisé 1 fois ; B : erreur : could not serialize access due to read/write dependencies among transactions
+ 2a. contrainte UNIQUE  | READ COMMITTED  | code utilisé 1 fois ; B : erreur : duplicate key value violates unique constraint "utilisation_promo_uq"
+ 2a. contrainte UNIQUE  | REPEATABLE READ | code utilisé 1 fois ; B : erreur : duplicate key value violates unique constraint "utilisation_promo_uq"
+ 2a. contrainte UNIQUE  | SERIALIZABLE    | code utilisé 1 fois ; B : erreur : could not serialize access due to read/write dependencies among transactions
+ 3. rapport             | READ COMMITTED  | 1re lecture : 10 commandes, 2e lecture : 11 commandes
+ 3. rapport             | REPEATABLE READ | 1re lecture : 10 commandes, 2e lecture : 10 commandes
+ 3. rapport             | SERIALIZABLE    | 1re lecture : 10 commandes, 2e lecture : 10 commandes
+(18 rows)
+
