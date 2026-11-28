@@ -72,7 +72,7 @@ Si un worker tombe, sa transaction s'annule et ses tâches redeviennent disponib
 
 ## Contraintes d'exclusion
 
-Le [chapitre 3](../../../donnees/transactions/isolation/) a montré qu'une contrainte est le meilleur remède à une anomalie de concurrence. PostgreSQL va au-delà de `UNIQUE` : une **contrainte d'exclusion** interdit que deux lignes se « chevauchent » selon un opérateur. Deux créneaux de livraison du même livreur ne peuvent pas se superposer :
+Le [chapitre I.3](../../../donnees/transactions/isolation/) a montré qu'une contrainte est le meilleur remède à une anomalie de concurrence. PostgreSQL va au-delà de `UNIQUE` : une **contrainte d'exclusion** interdit que deux lignes se « chevauchent » selon un opérateur. Deux créneaux de livraison du même livreur ne peuvent pas se superposer :
 
 ```sql
 CREATE EXTENSION btree_gist;   -- fournie avec PostgreSQL

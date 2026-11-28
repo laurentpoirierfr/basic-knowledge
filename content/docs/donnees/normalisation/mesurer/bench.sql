@@ -1,4 +1,4 @@
--- Banc d'essai du chapitre 5 : une requête de tableau de bord, normalisée ou dénormalisée.
+-- Banc d'essai du chapitre I.5 : une requête de tableau de bord, normalisée ou dénormalisée.
 -- Lancé par bench.sh, sur PostgreSQL 18.
 --
 -- Requête mesurée : le chiffre d'affaires par catégorie sur les 30 derniers jours.

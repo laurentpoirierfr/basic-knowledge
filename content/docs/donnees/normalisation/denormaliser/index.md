@@ -1,9 +1,9 @@
 ---
-title: "5.2 Dénormaliser"
+title: "I.5.2 Dénormaliser"
 weight: 2
 ---
 
-# 5.2 Dénormaliser
+# I.5.2 Dénormaliser
 
 Dénormaliser, c'est ajouter une **copie dérivée** d'une information qui existe déjà, pour la lire plus vite. Le modèle normalisé reste la source de vérité ; la copie n'en est qu'une vue rangée autrement.
 
@@ -54,7 +54,7 @@ CREATE TRIGGER ligne_commande_ca AFTER INSERT ON ligne_commande
 La copie est exacte à chaque `COMMIT`, puisqu'elle fait partie de la même transaction. Trois coûts l'accompagnent.
 
 - **Chaque écriture paie.** Dans le banc d'essai, insérer 20 000 lignes prend 3,3 fois plus de temps avec le déclencheur.
-- **Une ligne de synthèse devient un point de passage obligé.** Toutes les commandes du jour dans la catégorie « Moulins » modifient la même ligne de `ca_jour_categorie`. Chaque transaction pose un verrou sur cette ligne jusqu'à son `COMMIT` : sous forte charge, les commandes s'attendent les unes les autres, comme au [chapitre 3](../../transactions/isolation/). On répartit alors le compteur sur plusieurs lignes, à additionner à la lecture.
+- **Une ligne de synthèse devient un point de passage obligé.** Toutes les commandes du jour dans la catégorie « Moulins » modifient la même ligne de `ca_jour_categorie`. Chaque transaction pose un verrou sur cette ligne jusqu'à son `COMMIT` : sous forte charge, les commandes s'attendent les unes les autres, comme au [chapitre I.3](../../transactions/isolation/). On répartit alors le compteur sur plusieurs lignes, à additionner à la lecture.
 - **Il faut couvrir toutes les écritures.** Le déclencheur ci-dessus ignore les `UPDATE` et les `DELETE` de lignes de commande. Une annulation de commande doit, elle aussi, mettre la synthèse à jour.
 
 ## Vue matérialisée : un résultat recalculé à la demande
@@ -94,7 +94,7 @@ C'est le principe de la séparation commande-requête (CQRS) : le modèle normal
 - **La copie est en retard** de quelques secondes : c'est la cohérence à terme, objet d'un prochain chapitre.
 - **Les écritures ne paient presque rien** : seulement l'insertion de l'événement dans la table outbox.
 - **La projection se reconstruit** en rejouant les événements depuis le début, ou en la recalculant depuis la source.
-- **Le consommateur doit être idempotent**, puisque la livraison est « au moins une fois » ([chapitre 6](../../../echanges/idempotence/)).
+- **Le consommateur doit être idempotent**, puisque la livraison est « au moins une fois » ([chapitre II.1](../../../echanges/idempotence/)).
 
 ## Comparaison
 

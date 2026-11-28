@@ -1,12 +1,12 @@
 ---
-title: "7. Le pattern outbox"
+title: "II.2 Le pattern outbox"
 bookCollapseSection: true
 weight: 6
 aliases:
   - /docs/outbox/
 ---
 
-# Chapitre 7 — Le pattern outbox
+# Chapitre II.2 — Le pattern outbox
 
 Une commande payée ne concerne pas que la boutique. Le service des e-mails doit envoyer la confirmation, l'entrepôt doit préparer le colis, la comptabilité doit émettre la facture. La boutique les prévient en publiant un événement, `CommandePayee`, sur un courtier de messages (NATS, Kafka, RabbitMQ).
 
@@ -14,7 +14,7 @@ Il faut donc écrire à deux endroits : dans la base, et sur le courtier. Aucune
 
 ## Le fil rouge : prévenir les autres services
 
-Le [chapitre 6](../idempotence/) s'arrêtait au paiement validé. On suit maintenant l'événement qui en découle, de la transaction jusqu'au service qui envoie l'e-mail de confirmation.
+Le [chapitre II.1](../idempotence/) s'arrêtait au paiement validé. On suit maintenant l'événement qui en découle, de la transaction jusqu'au service qui envoie l'e-mail de confirmation.
 
 Une démonstration en Go accompagne le chapitre. Elle passe 1 000 commandes avec un courtier simulé qui échoue parfois, et un processus qui tombe en panne au mauvais moment :
 

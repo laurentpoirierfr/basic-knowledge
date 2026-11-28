@@ -1,11 +1,11 @@
 ---
-title: "2.2 Les formats de clé technique"
+title: "I.2.2 Les formats de clé technique"
 weight: 2
 aliases:
   - /docs/choix-cle/formats/
 ---
 
-# 2.2 Les formats de clé technique
+# I.2.2 Les formats de clé technique
 
 Une clé technique ne signifie rien pour le métier, mais son format a des conséquences. Il décide où la clé est générée, comment elle se trie, combien elle pèse, et ce qu'elle révèle à qui la voit.
 

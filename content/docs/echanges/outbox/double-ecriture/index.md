@@ -1,11 +1,11 @@
 ---
-title: "7.1 La double écriture"
+title: "II.2.1 La double écriture"
 weight: 1
 aliases:
   - /docs/outbox/double-ecriture/
 ---
 
-# 7.1 La double écriture
+# II.2.1 La double écriture
 
 Le code le plus naturel valide la commande, puis publie l'événement :
 
@@ -27,7 +27,7 @@ Il fonctionne presque toujours. C'est précisément le problème : ses échecs s
 ![Publier après le COMMIT perd l'événement si le processus tombe entre les deux ; publier avant le COMMIT annonce une commande qui n'existera pas si le COMMIT échoue](pannes.svg)
 
 - **Publier après le `COMMIT`.** Si le processus s'arrête (déploiement, manque de mémoire, panne de la machine) ou si le courtier ne répond pas, la commande existe mais l'événement est perdu. Le client a payé et ne reçoit jamais sa confirmation ; l'entrepôt ne prépare rien.
-- **Publier avant le `COMMIT`.** Si la transaction échoue ensuite (contrainte violée, erreur de sérialisation du [chapitre 3](../../../donnees/transactions/isolation/), panne), l'événement annonce une commande qui n'existe pas. Un message publié ne se reprend pas.
+- **Publier avant le `COMMIT`.** Si la transaction échoue ensuite (contrainte violée, erreur de sérialisation du [chapitre I.3](../../../donnees/transactions/isolation/), panne), l'événement annonce une commande qui n'existe pas. Un message publié ne se reprend pas.
 
 Rejouer la publication en cas d'erreur ne règle rien. Rejouer longtemps bloque la réponse au client, abandonner perd l'événement, et un processus qui s'arrête ne rejoue rien du tout.
 

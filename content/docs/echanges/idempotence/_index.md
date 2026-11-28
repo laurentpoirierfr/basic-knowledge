@@ -1,16 +1,16 @@
 ---
-title: "6. Idempotence et rejeux"
+title: "II.1 Idempotence et rejeux"
 bookCollapseSection: true
 weight: 5
 aliases:
   - /docs/idempotence/
 ---
 
-# Chapitre 6 — Idempotence et rejeux
+# Chapitre II.1 — Idempotence et rejeux
 
 Dans un système réparti, un appel peut toujours échouer sans qu'on sache s'il a eu lieu. La seule réponse raisonnable est de recommencer. Mais recommencer un paiement, c'est risquer de débiter deux fois.
 
-Une opération est **idempotente** quand l'exécuter plusieurs fois a le même effet que l'exécuter une seule fois. C'est la propriété qui rend les rejeux sans danger : les rejeux du navigateur, ceux du client HTTP, ceux de la file de messages, et la transaction `SERIALIZABLE` qu'il fallait rejouer au [chapitre 3](../../donnees/transactions/isolation/).
+Une opération est **idempotente** quand l'exécuter plusieurs fois a le même effet que l'exécuter une seule fois. C'est la propriété qui rend les rejeux sans danger : les rejeux du navigateur, ceux du client HTTP, ceux de la file de messages, et la transaction `SERIALIZABLE` qu'il fallait rejouer au [chapitre I.3](../../donnees/transactions/isolation/).
 
 ## Le fil rouge : le bouton « Payer »
 

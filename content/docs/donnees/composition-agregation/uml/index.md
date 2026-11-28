@@ -1,11 +1,11 @@
 ---
-title: "1.1 En UML"
+title: "I.1.1 En UML"
 weight: 1
 aliases:
   - /docs/composition-agregation/uml/
 ---
 
-# 1.1 Composition et agrégation en UML
+# I.1.1 Composition et agrégation en UML
 
 ## Trois niveaux de lien
 

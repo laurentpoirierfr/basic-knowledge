@@ -1,17 +1,17 @@
 ---
-title: "4.3 Le verrouillage pessimiste, et que choisir"
+title: "I.4.3 Le verrouillage pessimiste, et que choisir"
 weight: 3
 aliases:
   - /docs/verrouillage/pessimiste/
 ---
 
-# 4.3 Le verrouillage pessimiste, et que choisir
+# I.4.3 Le verrouillage pessimiste, et que choisir
 
 Le verrouillage pessimiste parie que les conflits sont probables, ou coûteux. Il réserve la donnée avant de la modifier : les autres attendent, ou sont refusés.
 
 ## Dans une transaction : `SELECT … FOR UPDATE`
 
-Pour un traitement court qui lit, décide puis écrit, le verrou de ligne de PostgreSQL suffit. C'est le remède 1b du [chapitre 3](../../transactions/isolation/) :
+Pour un traitement court qui lit, décide puis écrit, le verrou de ligne de PostgreSQL suffit. C'est le remède 1b du [chapitre I.3](../../transactions/isolation/) :
 
 ```sql
 BEGIN;
@@ -26,7 +26,7 @@ PostgreSQL propose deux variantes pour ne pas attendre indéfiniment :
 - **`FOR UPDATE NOWAIT`** échoue aussitôt si la ligne est déjà verrouillée ;
 - **`SET lock_timeout = '2s'`** borne l'attente pour toute la session ou la transaction.
 
-Ce verrou ne vit que le temps de la transaction. Il ne convient pas à une édition humaine de plusieurs minutes ([page 4.1](../probleme/)).
+Ce verrou ne vit que le temps de la transaction. Il ne convient pas à une édition humaine de plusieurs minutes ([page I.4.1](../probleme/)).
 
 ## Entre deux requêtes : le verrou d'édition
 
@@ -75,7 +75,7 @@ SELECT pg_try_advisory_lock(hashtext('facturation-mensuelle'));
 -- true : on a le verrou ; false : un autre processus fait déjà le travail
 ```
 
-La variante `pg_try_advisory_xact_lock` libère le verrou à la fin de la transaction, ce qui évite d'oublier de le relâcher. C'est aussi l'outil utilisé pour répartir les relais de l'outbox par commande au [chapitre 7](../../../echanges/outbox/table-relais/).
+La variante `pg_try_advisory_xact_lock` libère le verrou à la fin de la transaction, ce qui évite d'oublier de le relâcher. C'est aussi l'outil utilisé pour répartir les relais de l'outbox par commande au [chapitre II.2](../../../echanges/outbox/table-relais/).
 
 ## Que choisir
 
@@ -86,7 +86,7 @@ La variante `pg_try_advisory_xact_lock` libère le verrou à la fin de la transa
 | Édition humaine longue, conflits fréquents ou saisie coûteuse | Pessimiste : verrou d'édition avec expiration, **et** contrôle de version |
 | API publique, clients que l'on ne maîtrise pas | Optimiste : pas d'état à gérer côté serveur, et les clients HTTP le comprennent |
 | Une tâche qui ne doit tourner qu'une fois à la fois | Verrou consultatif |
-| Compteurs, stocks, soldes | Ni l'un ni l'autre : le décrément atomique du [chapitre 3](../../transactions/isolation/) |
+| Compteurs, stocks, soldes | Ni l'un ni l'autre : le décrément atomique du [chapitre I.3](../../transactions/isolation/) |
 
 ## Ce qu'il faut retenir du chapitre
 

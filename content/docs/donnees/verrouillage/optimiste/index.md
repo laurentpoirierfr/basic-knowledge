@@ -1,11 +1,11 @@
 ---
-title: "4.2 Le verrouillage optimiste"
+title: "I.4.2 Le verrouillage optimiste"
 weight: 2
 aliases:
   - /docs/verrouillage/optimiste/
 ---
 
-# 4.2 Le verrouillage optimiste
+# I.4.2 Le verrouillage optimiste
 
 Le verrouillage optimiste parie que les conflits sont rares. Il ne réserve rien, laisse chacun lire et modifier, et vérifie au moment d'écrire que personne n'a modifié la donnée entre-temps. Malgré son nom, il ne pose aucun verrou.
 
@@ -43,7 +43,7 @@ HTTP a prévu ce mécanisme (RFC 9110). Le serveur renvoie la version de la ress
 
 ![Diagramme de séquence : Alice et Bob lisent la version v1 ; Bob enregistre avec If-Match v1 et obtient v2 ; Alice enregistre avec If-Match v1 et reçoit 412 ; elle recharge en v2 et enregistre avec succès](etag.svg)
 
-Le gestionnaire Go de la démonstration, simplifié (la version complète vérifie aussi le verrou d'édition de la [page 4.3](../pessimiste/)) :
+Le gestionnaire Go de la démonstration, simplifié (la version complète vérifie aussi le verrou d'édition de la [page I.4.3](../pessimiste/)) :
 
 ```go
 func (a *API) ecrireAvecIfMatch(w http.ResponseWriter, r *http.Request) {

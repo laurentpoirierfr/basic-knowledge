@@ -1,17 +1,17 @@
 ---
-title: "7.3 Côté consommateur"
+title: "II.2.3 Côté consommateur"
 weight: 3
 aliases:
   - /docs/outbox/consommateur/
 ---
 
-# 7.3 Côté consommateur
+# II.2.3 Côté consommateur
 
 L'outbox garantit qu'aucun événement n'est perdu, en acceptant qu'un même événement soit publié plusieurs fois. La garantie complète, « chaque effet appliqué exactement une fois », se construit donc des deux côtés : le producteur ne perd rien, le consommateur ne refait rien.
 
 ## Dédupliquer dans la transaction de l'effet
 
-Le consommateur enregistre l'identifiant de chaque événement traité, **dans la même transaction que l'effet**. C'est la déduplication du [chapitre 6](../../idempotence/cle/), avec l'identifiant de l'événement comme clé d'idempotence :
+Le consommateur enregistre l'identifiant de chaque événement traité, **dans la même transaction que l'effet**. C'est la déduplication du [chapitre II.1](../../idempotence/cle/), avec l'identifiant de l'événement comme clé d'idempotence :
 
 ```go
 err := pgx.BeginFunc(ctx, pool, func(tx pgx.Tx) error {
@@ -45,7 +45,7 @@ WHERE commande_id = $1 AND version < $3;
 
 ## Les messages qui échouent toujours
 
-Un événement mal formé, ou qui révèle un bogue du consommateur, échoue à chaque livraison. Sans précaution, il est livré en boucle et bloque ceux qui le suivent. On limite donc le nombre de tentatives, puis on déplace le message dans une **file des messages en échec** (*dead letter queue*), surveillée et traitée à la main. C'est l'application aux messages des règles de rejeu du [chapitre 6](../../idempotence/rejeu/).
+Un événement mal formé, ou qui révèle un bogue du consommateur, échoue à chaque livraison. Sans précaution, il est livré en boucle et bloque ceux qui le suivent. On limite donc le nombre de tentatives, puis on déplace le message dans une **file des messages en échec** (*dead letter queue*), surveillée et traitée à la main. C'est l'application aux messages des règles de rejeu du [chapitre II.1](../../idempotence/rejeu/).
 
 ## La capture des changements, alternative au relais
 

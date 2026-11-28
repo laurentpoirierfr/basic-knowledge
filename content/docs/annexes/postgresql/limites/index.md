@@ -32,7 +32,7 @@ Ces outils ne remplacent pas PostgreSQL : ils s'ajoutent à lui. La donnée de r
 ## La règle de l'équipe
 
 1. **Commencer avec PostgreSQL**, y compris pour le document, la recherche ou la file de tâches.
-2. **Mesurer** quand un usage devient lent ou coûteux, comme au [chapitre 2](../../../donnees/choix-cle/lecture-recherche/).
+2. **Mesurer** quand un usage devient lent ou coûteux, comme au [chapitre I.2](../../../donnees/choix-cle/lecture-recherche/).
 3. **Sortir cet usage seul** vers un outil spécialisé, quand la mesure le justifie et que l'équipe peut l'exploiter.
 
 Ajouter un outil plus tard est facile ; en retirer un qui s'est installé partout l'est beaucoup moins.

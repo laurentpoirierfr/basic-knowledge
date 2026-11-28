@@ -1,11 +1,11 @@
 ---
-title: "4.1 La mise à jour perdue entre deux requêtes"
+title: "I.4.1 La mise à jour perdue entre deux requêtes"
 weight: 1
 aliases:
   - /docs/verrouillage/probleme/
 ---
 
-# 4.1 La mise à jour perdue entre deux requêtes
+# I.4.1 La mise à jour perdue entre deux requêtes
 
 ## Le scénario
 
@@ -26,14 +26,14 @@ La démonstration le reproduit :
   → fiche finale (ETag "v3") : prix 34.90 €, description « Meules coniques en céramique. »
 ```
 
-C'est la mise à jour perdue du [chapitre 3](../../transactions/anomalies/), mais à une autre échelle de temps.
+C'est la mise à jour perdue du [chapitre I.3](../../transactions/anomalies/), mais à une autre échelle de temps.
 
-## Pourquoi les remèdes du chapitre 3 ne s'appliquent pas
+## Pourquoi les remèdes du chapitre I.3 ne s'appliquent pas
 
-Au chapitre 3, la lecture et l'écriture se trouvaient dans la même transaction, à quelques millisecondes d'écart. Ici, elles sont dans deux requêtes HTTP séparées de cinq minutes.
+Au chapitre I.3, la lecture et l'écriture se trouvaient dans la même transaction, à quelques millisecondes d'écart. Ici, elles sont dans deux requêtes HTTP séparées de cinq minutes.
 
 - **Le niveau d'isolation n'y peut rien.** Chaque requête a sa propre transaction, courte et correcte. `SERIALIZABLE` ne voit aucun conflit entre la transaction de 10:00, terminée depuis longtemps, et celle de 10:05.
-- **`SELECT … FOR UPDATE` ne peut pas durer cinq minutes.** Il faudrait garder la transaction et sa connexion ouvertes pendant qu'Alice réfléchit, ce que le [chapitre 3](../../transactions/acid/) interdit : les autres écritures attendraient, et le pool de connexions s'épuiserait. Et si Alice ferme son navigateur, la transaction ne se termine jamais.
+- **`SELECT … FOR UPDATE` ne peut pas durer cinq minutes.** Il faudrait garder la transaction et sa connexion ouvertes pendant qu'Alice réfléchit, ce que le [chapitre I.3](../../transactions/acid/) interdit : les autres écritures attendraient, et le pool de connexions s'épuiserait. Et si Alice ferme son navigateur, la transaction ne se termine jamais.
 - **Le décrément atomique ne s'applique pas.** Il n'y a pas de calcul à confier à la base : Alice a choisi une nouvelle valeur.
 
 Il faut donc un mécanisme qui survive entre deux requêtes, porté par la donnée elle-même.

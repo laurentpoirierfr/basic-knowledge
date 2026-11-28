@@ -1,11 +1,11 @@
 ---
-title: "6.2 Rendre une opération idempotente"
+title: "II.1.2 Rendre une opération idempotente"
 weight: 2
 aliases:
   - /docs/idempotence/cle/
 ---
 
-# 6.2 Rendre une opération idempotente
+# II.1.2 Rendre une opération idempotente
 
 Il existe trois moyens, du plus simple au plus général : écrire des opérations naturellement idempotentes, accompagner les requêtes d'une clé d'idempotence, et dédupliquer les messages reçus.
 
@@ -20,9 +20,9 @@ Certaines opérations sont idempotentes par leur forme.
 | `INSERT INTO commande … VALUES (…)` avec une clé générée par la base | **non** | Chaque exécution crée une ligne. |
 | `INSERT INTO commande (id, …) VALUES ($1, …) ON CONFLICT (id) DO NOTHING` | oui | La seconde exécution ne trouve rien à faire. |
 
-La deuxième ligne mérite attention. Le décrément atomique `stock = stock - 1` était le bon remède à la concurrence au [chapitre 3](../../../donnees/transactions/isolation/) ; il n'est pas idempotent pour autant. **Concurrence et rejeu sont deux problèmes distincts**, et une même opération doit souvent être protégée contre les deux.
+La deuxième ligne mérite attention. Le décrément atomique `stock = stock - 1` était le bon remède à la concurrence au [chapitre I.3](../../../donnees/transactions/isolation/) ; il n'est pas idempotent pour autant. **Concurrence et rejeu sont deux problèmes distincts**, et une même opération doit souvent être protégée contre les deux.
 
-La dernière ligne montre la voie la plus simple : **laisser le client choisir l'identifiant.** C'est ce que permet un UUID v7 généré côté client, vu au [chapitre 2](../../../donnees/choix-cle/formats/). Le client crée l'identifiant de la commande, l'envoie avec sa requête, et la renvoie à l'identique en cas de rejeu. Le serveur voit deux fois le même identifiant et ne crée qu'une commande. En REST, cela revient à remplacer `POST /commandes` par `PUT /commandes/{id}`, idempotent par définition.
+La dernière ligne montre la voie la plus simple : **laisser le client choisir l'identifiant.** C'est ce que permet un UUID v7 généré côté client, vu au [chapitre I.2](../../../donnees/choix-cle/formats/). Le client crée l'identifiant de la commande, l'envoie avec sa requête, et la renvoie à l'identique en cas de rejeu. Le serveur voit deux fois le même identifiant et ne crée qu'une commande. En REST, cela revient à remplacer `POST /commandes` par `PUT /commandes/{id}`, idempotent par définition.
 
 ## La clé d'idempotence
 
@@ -66,7 +66,7 @@ ON CONFLICT DO NOTHING;
 Trois choix font que ce mécanisme tient.
 
 - **La clé est enregistrée dans la même transaction que la commande.** Elles sont validées ensemble ou pas du tout : il ne peut pas exister de clé sans commande, ni de commande sans clé.
-- **La contrainte de clé primaire arbitre la concurrence.** Si deux requêtes portant la même clé arrivent en même temps (un double clic), la seconde attend que la première valide, puis trouve la clé : c'est le comportement de `UNIQUE` vu au chapitre 3.
+- **La contrainte de clé primaire arbitre la concurrence.** Si deux requêtes portant la même clé arrivent en même temps (un double clic), la seconde attend que la première valide, puis trouve la clé : c'est le comportement de `UNIQUE` vu au chapitre I.3.
 - **L'empreinte détecte les erreurs du client.** La même clé avec un autre panier n'est pas un rejeu mais un bogue. Le serveur répond `422` au lieu de renvoyer une réponse qui ne correspond pas.
 
 ### La démonstration
@@ -85,7 +85,7 @@ Dans le scénario 4, la seconde requête arrive pendant que la première est enc
 
 ### Quand le traitement appelle un service externe
 
-L'exemple tient en une transaction parce que tout se passe dans la base. Un vrai paiement appelle une banque, et le [chapitre 3](../../../donnees/transactions/acid/) a montré qu'on ne garde pas une transaction ouverte pendant un appel externe. Le traitement se découpe alors en trois temps.
+L'exemple tient en une transaction parce que tout se passe dans la base. Un vrai paiement appelle une banque, et le [chapitre I.3](../../../donnees/transactions/acid/) a montré qu'on ne garde pas une transaction ouverte pendant un appel externe. Le traitement se découpe alors en trois temps.
 
 1. **Réserver la clé**, avec un statut `en_cours`, et valider aussitôt. Une requête concurrente qui trouve la clé `en_cours` reçoit `409 Conflict` et réessaiera plus tard.
 2. **Appeler la banque en lui transmettant une clé d'idempotence**, dérivée de la nôtre. Si l'appel est rejoué, la banque ne débite pas deux fois : l'idempotence se propage d'un service à l'autre.

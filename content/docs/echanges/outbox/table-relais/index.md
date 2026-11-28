@@ -1,11 +1,11 @@
 ---
-title: "7.2 La table outbox et son relais"
+title: "II.2.2 La table outbox et son relais"
 weight: 2
 aliases:
   - /docs/outbox/table-relais/
 ---
 
-# 7.2 La table outbox et son relais
+# II.2.2 La table outbox et son relais
 
 L'idée tient en une phrase : **l'événement est écrit dans la base, dans la même transaction que la commande, puis un processus séparé le publie.** La transaction de la commande ne parle qu'à PostgreSQL : elle réussit ou échoue d'un bloc, événement compris.
 
@@ -15,7 +15,7 @@ L'idée tient en une phrase : **l'événement est écrit dans la base, dans la m
 
 ```sql
 CREATE TABLE evenement_sortant (
-  id          uuid PRIMARY KEY DEFAULT uuidv7(),  -- ordonné dans le temps (chapitre 2)
+  id          uuid PRIMARY KEY DEFAULT uuidv7(),  -- ordonné dans le temps (chapitre I.2)
   agregat_id  bigint      NOT NULL,               -- la commande concernée
   type        text        NOT NULL,               -- CommandePayee
   charge      jsonb       NOT NULL,               -- le contenu du message

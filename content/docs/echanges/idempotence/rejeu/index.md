@@ -1,11 +1,11 @@
 ---
-title: "6.3 Rejouer sans aggraver"
+title: "II.1.3 Rejouer sans aggraver"
 weight: 3
 aliases:
   - /docs/idempotence/rejeu/
 ---
 
-# 6.3 Rejouer sans aggraver
+# II.1.3 Rejouer sans aggraver
 
 Une opération idempotente peut être rejouée sans danger pour les données. Reste à rejouer sans danger pour le système : des rejeux mal réglés transforment une panne passagère en panne durable.
 
@@ -19,7 +19,7 @@ Toutes les erreurs ne méritent pas un rejeu. La règle : **on rejoue ce qui peu
 | `502`, `503`, `504` | oui | Le service est momentanément indisponible. |
 | `429 Too Many Requests` | oui, après le délai de `Retry-After` | Le service demande de ralentir. |
 | `409 Conflict` sur une clé `en_cours` | oui | La première requête n'a pas fini. |
-| SQLSTATE `40001`, `40P01` | oui, toute la transaction | Erreur de sérialisation, interblocage ([chapitre 3](../../../donnees/transactions/isolation/)). |
+| SQLSTATE `40001`, `40P01` | oui, toute la transaction | Erreur de sérialisation, interblocage ([chapitre I.3](../../../donnees/transactions/isolation/)). |
 | `400`, `401`, `403`, `404`, `422` | **non** | La même requête échouera de la même façon. |
 | `500` | avec prudence | Souvent un bogue, qui se reproduira. |
 

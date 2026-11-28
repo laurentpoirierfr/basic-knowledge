@@ -1,4 +1,4 @@
-// Démonstration du chapitre 4 : verrouillage optimiste et pessimiste
+// Démonstration du chapitre I.4 : verrouillage optimiste et pessimiste
 // sur une API HTTP en Go, adossée à PostgreSQL.
 //
 // Deux administrateurs, Alice et Bob, modifient la même fiche produit

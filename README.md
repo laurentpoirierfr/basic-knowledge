@@ -20,12 +20,16 @@ Puis ouvrir http://localhost:1313/basic-knowledge/.
 ## Ajouter du contenu
 
 ```bash
-hugo new content docs/<chapitre>/_index.md      # ouverture du chapitre
-hugo new content docs/<chapitre>/<page>/index.md
+hugo new content docs/<partie>/<chapitre>/_index.md      # ouverture du chapitre
+hugo new content docs/<partie>/<chapitre>/<page>/index.md
 ```
 
-Le `_index.md` d'un chapitre porte `bookCollapseSection: true` : le menu
-n'affiche que les titres des chapitres, et déplie celui de la page courante.
+Le livre est découpé en parties (`content/docs/donnees/`, `content/docs/echanges/`…).
+La numérotation se fait par partie : chapitre `I.3`, page `I.3.2`, annexe `A`.
+Un nouveau chapitre prend le numéro suivant dans sa partie, sans renuméroter les autres.
+
+Le `_index.md` d'une partie et d'un chapitre porte `bookCollapseSection: true` :
+le menu n'affiche que les titres, et déplie la partie et le chapitre de la page courante.
 
 ## Exemples exécutables
 

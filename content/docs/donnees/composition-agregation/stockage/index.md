@@ -1,11 +1,11 @@
 ---
-title: "1.2 Stockage : SQL et document"
+title: "I.1.2 Stockage : SQL et document"
 weight: 2
 aliases:
   - /docs/composition-agregation/stockage/
 ---
 
-# 1.2 Stockage : SQL et base document
+# I.1.2 Stockage : SQL et base document
 
 Une base de données ne connaît ni la composition ni l'agrégation : il faut les traduire. En SQL, on les exprime par des tables, des clés étrangères et des règles de suppression. En base document, on les exprime par l'imbrication et par des références.
 

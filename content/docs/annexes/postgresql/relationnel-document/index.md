@@ -7,7 +7,7 @@ aliases:
 
 # A.2 Relationnel et document dans la même base
 
-Le [chapitre 1](../../../donnees/composition-agregation/stockage/) a opposé deux façons de stocker une commande : des tables reliées par des clés étrangères, ou un document qui imbrique ses lignes. PostgreSQL permet les deux dans la même base, et même dans la même table, grâce au type `jsonb`.
+Le [chapitre I.1](../../../donnees/composition-agregation/stockage/) a opposé deux façons de stocker une commande : des tables reliées par des clés étrangères, ou un document qui imbrique ses lignes. PostgreSQL permet les deux dans la même base, et même dans la même table, grâce au type `jsonb`.
 
 ## Le type `jsonb`
 
@@ -80,7 +80,7 @@ JOIN produit p ON p.id = l.produit_id;
  Filtres papier n°4   |      4.50 |        4.50
 ```
 
-C'est exactement la copie volontaire du prix vue au chapitre 1 : le document garde le prix payé, la table donne le prix actuel, et une seule requête compare les deux. Une base document seule ne ferait pas cette jointure ; une base relationnelle sans `jsonb` demanderait une table de plus.
+C'est exactement la copie volontaire du prix vue au chapitre I.1 : le document garde le prix payé, la table donne le prix actuel, et une seule requête compare les deux. Une base document seule ne ferait pas cette jointure ; une base relationnelle sans `jsonb` demanderait une table de plus.
 
 Ces résultats viennent de la démonstration de la [page A.3](../polyvalence/).
 
@@ -102,7 +102,7 @@ ALTER TABLE produit ADD COLUMN electrique boolean
 
 ## Les limites de `jsonb`
 
-- **Une modification réécrit toute la ligne.** Changer une clé d'un document de 100 Ko écrit à nouveau les 100 Ko : c'est le fonctionnement du MVCC vu au [chapitre 3](../../../donnees/transactions/isolation/). Les gros documents souvent modifiés coûtent cher.
+- **Une modification réécrit toute la ligne.** Changer une clé d'un document de 100 Ko écrit à nouveau les 100 Ko : c'est le fonctionnement du MVCC vu au [chapitre I.3](../../../donnees/transactions/isolation/). Les gros documents souvent modifiés coûtent cher.
 - **L'optimiseur voit mal l'intérieur des documents.** Il n'a pas de statistiques par clé, et ses estimations y sont plus grossières que sur des colonnes.
 - **Le schéma n'est pas vérifié.** Rien n'empêche d'écrire `"electrique": "oui"` dans un produit et `true` dans un autre. Il faut des contraintes `CHECK`, ou une validation par l'application.
 - **Pas de clé étrangère vers l'intérieur d'un document.** Le `produitId` d'une ligne imbriquée n'est vérifié par rien, comme dans toute base document.

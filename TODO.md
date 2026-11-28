@@ -5,7 +5,8 @@ modélisation, patterns, stockage, exposition d'API.
 
 Le livre est organisé en parties : `content/docs/donnees/` (I), `content/docs/echanges/` (II),
 `content/docs/architecture/` (III, à créer avec son premier chapitre) et `content/docs/annexes/`.
-Les chapitres sont numérotés sur tout le livre ; un nouveau chapitre s'insère dans sa partie.
+Numérotation par partie, stable : chapitres I.1, I.2…, II.1…, pages I.3.2 (page 2 du chapitre I.3),
+annexes A, B… Un nouveau chapitre prend le numéro suivant dans sa partie ; aucun autre ne change.
 
 Ce fichier n'est pas publié (il est hors de `content/`). Cocher un article quand
 il est fusionné dans `develop`. Schémas en SVG, rangés à côté de la page
@@ -42,23 +43,23 @@ Fil rouge : le paiement d'une commande dans la boutique.
 ## Fait
 
 - [x] **Composition et agrégation : du modèle UML au stockage et aux API**
-  (chapitre 1, `content/docs/donnees/composition-agregation/`)
+  (chapitre I.1, `content/docs/donnees/composition-agregation/`)
   - [x] Concept fil rouge : commande en ligne (Commande ◆ Ligne, ◆ Adresse ; Catégorie ◇ Produit)
-  - [x] 1.1 En UML : définitions, notation, cycle de vie, agrégat DDD
-  - [x] 1.2 Stockage : SQL relationnel vs base document
-  - [x] 1.3 Exposition : REST, GraphQL, gRPC
+  - [x] I.1.1 En UML : définitions, notation, cycle de vie, agrégat DDD
+  - [x] I.1.2 Stockage : SQL relationnel vs base document
+  - [x] I.1.3 Exposition : REST, GraphQL, gRPC
   - [x] Relecture, puis fusion dans `develop`
 - [x] **Choisir une clé : technique ou fonctionnelle, UUID ou autre**
-  (chapitre 2, `content/docs/donnees/choix-cle/`)
-  - [x] Fil rouge : la boutique du chapitre 1 (e-mail, EAN, numéro de commande)
-  - [x] 2.1 Technique ou fonctionnelle
-  - [x] 2.2 Formats : séquence, UUID v4/v7, ULID, Snowflake, ObjectId
-  - [x] 2.3 Lecture et recherche, avec mesure PostgreSQL 18 (`bench.sh`)
+  (chapitre I.2, `content/docs/donnees/choix-cle/`)
+  - [x] Fil rouge : la boutique du chapitre I.1 (e-mail, EAN, numéro de commande)
+  - [x] I.2.1 Technique ou fonctionnelle
+  - [x] I.2.2 Formats : séquence, UUID v4/v7, ULID, Snowflake, ObjectId
+  - [x] I.2.3 Lecture et recherche, avec mesure PostgreSQL 18 (`bench.sh`)
   - [x] Relecture, puis fusion dans `develop`
-- [x] **Transactions et niveaux d'isolation** (chapitre 3, `content/docs/donnees/transactions/`)
-  - [x] 3.1 Ce qu'est une transaction : ACID dans la boutique
-  - [x] 3.2 Les anomalies : vente du dernier article, code promo, rapport
-  - [x] 3.3 Niveaux d'isolation et remèdes, avec démonstration PostgreSQL
+- [x] **Transactions et niveaux d'isolation** (chapitre I.3, `content/docs/donnees/transactions/`)
+  - [x] I.3.1 Ce qu'est une transaction : ACID dans la boutique
+  - [x] I.3.2 Les anomalies : vente du dernier article, code promo, rapport
+  - [x] I.3.3 Niveaux d'isolation et remèdes, avec démonstration PostgreSQL
   - [x] Relecture, puis fusion dans `develop`
 
 - [x] **PostgreSQL, l'outil de ce livre** (annexe A, `content/docs/annexes/postgresql/`)
@@ -68,28 +69,28 @@ Fil rouge : le paiement d'une commande dans la boutique.
   - [x] Limites et quand choisir autre chose
   - [x] Relecture, puis fusion dans `develop`
 
-- [x] **Idempotence et nouvelles tentatives** (chapitre 6, `content/docs/echanges/idempotence/`)
-  - [x] 6.1 Pourquoi on rejoue : délais, coupures, doubles clics
-  - [x] 6.2 Rendre une opération idempotente : naturelle, clé d'idempotence, déduplication
-  - [x] 6.3 Rejouer sans aggraver : quoi rejouer, délais, plafond, gigue
+- [x] **Idempotence et nouvelles tentatives** (chapitre II.1, `content/docs/echanges/idempotence/`)
+  - [x] II.1.1 Pourquoi on rejoue : délais, coupures, doubles clics
+  - [x] II.1.2 Rendre une opération idempotente : naturelle, clé d'idempotence, déduplication
+  - [x] II.1.3 Rejouer sans aggraver : quoi rejouer, délais, plafond, gigue
   - [x] Relecture, puis fusion dans `develop`
 
-- [x] **Le pattern outbox** (chapitre 7, `content/docs/echanges/outbox/`)
-  - [x] 7.1 La double écriture : pourquoi base + message échoue
-  - [x] 7.2 La table et le relais : ordre, réveil, purge, démonstration Go (`exemples/outbox`)
-  - [x] 7.3 Côté consommateur : au moins une fois, déduplication, CDC
+- [x] **Le pattern outbox** (chapitre II.2, `content/docs/echanges/outbox/`)
+  - [x] II.2.1 La double écriture : pourquoi base + message échoue
+  - [x] II.2.2 La table et le relais : ordre, réveil, purge, démonstration Go (`exemples/outbox`)
+  - [x] II.2.3 Côté consommateur : au moins une fois, déduplication, CDC
   - [x] Relecture, puis fusion dans `develop`
 
-- [x] **Verrouillage optimiste ou pessimiste** (chapitre 4, `content/docs/donnees/verrouillage/`)
-  - [x] 4.1 La mise à jour perdue entre deux requêtes
-  - [x] 4.2 Verrouillage optimiste : colonne `version`, `ETag` / `If-Match`
-  - [x] 4.3 Verrouillage pessimiste : `FOR UPDATE`, verrou d'édition avec expiration, que choisir
+- [x] **Verrouillage optimiste ou pessimiste** (chapitre I.4, `content/docs/donnees/verrouillage/`)
+  - [x] I.4.1 La mise à jour perdue entre deux requêtes
+  - [x] I.4.2 Verrouillage optimiste : colonne `version`, `ETag` / `If-Match`
+  - [x] I.4.3 Verrouillage pessimiste : `FOR UPDATE`, verrou d'édition avec expiration, que choisir
   - [x] Démonstration Go (`exemples/verrouillage`)
   - [x] Relecture, puis fusion dans `develop`
 
-- [x] **Normalisation et dénormalisation** (chapitre 5, `content/docs/donnees/normalisation/`)
-  - [x] 5.1 Normaliser : anomalies de mise à jour, formes normales
-  - [x] 5.2 Dénormaliser : copie datée, colonne générée, déclencheur, vue matérialisée, projection
-  - [x] 5.3 Mesurer avant de dénormaliser : banc d'essai PostgreSQL
+- [x] **Normalisation et dénormalisation** (chapitre I.5, `content/docs/donnees/normalisation/`)
+  - [x] I.5.1 Normaliser : anomalies de mise à jour, formes normales
+  - [x] I.5.2 Dénormaliser : copie datée, colonne générée, déclencheur, vue matérialisée, projection
+  - [x] I.5.3 Mesurer avant de dénormaliser : banc d'essai PostgreSQL
   - [x] Renuméroter la partie II (6 et 7)
   - [x] Relecture, puis fusion dans `develop`
