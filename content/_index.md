@@ -18,6 +18,7 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 ## Table des matières
 
 1. [Composition et agrégation](docs/composition-agregation/) : du modèle UML au stockage SQL ou document, puis aux API REST, GraphQL et gRPC.
+2. [Choisir une clé](docs/choix-cle/) : clé technique ou fonctionnelle, séquence ou UUID, et ce que cela coûte à la lecture et à la recherche.
 
 Le sommaire complet est toujours visible dans la marge de gauche, et les liens
 en bas de page mènent au chapitre précédent ou suivant.

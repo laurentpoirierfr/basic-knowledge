@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 312" width="860" height="312" role="img" aria-labelledby="titre">
+  <title id="titre">Insertion dans un index B-tree : avec une clé croissante, toutes les insertions arrivent dans la dernière feuille ; avec une clé aléatoire, elles se dispersent dans tout l'index</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .fill{fill:#257de0;opacity:.35}
+    .chaud{fill:none;stroke:#257de0;stroke-width:2.5}
+    .ln{fill:none;stroke:#374151;stroke-width:1.2}
+    .fl{fill:none;stroke:#257de0;stroke-width:1.6}
+    .sep{fill:none;stroke:#d1d5db;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.ln{stroke:#9ca3af}.sep{stroke:#4b5563}
+      .fill{fill:#338ced;opacity:.45}.chaud,.fl{stroke:#338ced}
+    }
+  </style>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="fl"/>
+    </marker>
+  </defs>
+
+  <!-- ===== Clé croissante ===== -->
+  <text x="20" y="24" class="b">Clé croissante : bigint, UUID v7</text>
+  <rect x="170" y="50" width="100" height="30" class="box"/>
+  <text x="220" y="70" text-anchor="middle" class="s">racine</text>
+  <path d="M220,80 L70,130 M220,80 L130,130 M220,80 L190,130 M220,80 L250,130 M220,80 L310,130 M220,80 L370,130" class="ln"/>
+
+  <rect x="44"  y="130" width="52" height="40" class="box"/><rect x="44"  y="134" width="52" height="36" class="fill"/>
+  <rect x="104" y="130" width="52" height="40" class="box"/><rect x="104" y="134" width="52" height="36" class="fill"/>
+  <rect x="164" y="130" width="52" height="40" class="box"/><rect x="164" y="134" width="52" height="36" class="fill"/>
+  <rect x="224" y="130" width="52" height="40" class="box"/><rect x="224" y="134" width="52" height="36" class="fill"/>
+  <rect x="284" y="130" width="52" height="40" class="box"/><rect x="284" y="134" width="52" height="36" class="fill"/>
+  <rect x="344" y="130" width="52" height="40" class="box"/><rect x="344" y="154" width="52" height="16" class="fill"/>
+  <rect x="344" y="130" width="52" height="40" class="chaud"/>
+
+  <line x1="370" y1="222" x2="360" y2="174" class="fl" marker-end="url(#fleche)"/>
+  <line x1="370" y1="222" x2="370" y2="174" class="fl" marker-end="url(#fleche)"/>
+  <line x1="370" y1="222" x2="380" y2="174" class="fl" marker-end="url(#fleche)"/>
+  <text x="370" y="240" text-anchor="middle" class="s">nouvelles clés</text>
+  <text x="20" y="268" class="s">Toutes les insertions vont dans la dernière feuille.</text>
+  <text x="20" y="284" class="s">Une seule page est active ; les feuilles pleines</text>
+  <text x="20" y="300" class="s">ne bougent plus et restent remplies à 90 %.</text>
+
+  <line x1="430" y1="10" x2="430" y2="305" class="sep"/>
+
+  <!-- ===== Clé aléatoire ===== -->
+  <text x="460" y="24" class="b">Clé aléatoire : UUID v4</text>
+  <rect x="610" y="50" width="100" height="30" class="box"/>
+  <text x="660" y="70" text-anchor="middle" class="s">racine</text>
+  <path d="M660,80 L510,130 M660,80 L570,130 M660,80 L630,130 M660,80 L690,130 M660,80 L750,130 M660,80 L810,130" class="ln"/>
+
+  <rect x="484" y="130" width="52" height="40" class="box"/><rect x="484" y="142" width="52" height="28" class="fill"/>
+  <rect x="544" y="130" width="52" height="40" class="box"/><rect x="544" y="146" width="52" height="24" class="fill"/>
+  <rect x="604" y="130" width="52" height="40" class="box"/><rect x="604" y="150" width="52" height="20" class="fill"/>
+  <rect x="664" y="130" width="52" height="40" class="box"/><rect x="664" y="138" width="52" height="32" class="fill"/>
+  <rect x="724" y="130" width="52" height="40" class="box"/><rect x="724" y="148" width="52" height="22" class="fill"/>
+  <rect x="784" y="130" width="52" height="40" class="box"/><rect x="784" y="140" width="52" height="30" class="fill"/>
+  <rect x="484" y="130" width="52" height="40" class="chaud"/>
+  <rect x="604" y="130" width="52" height="40" class="chaud"/>
+  <rect x="664" y="130" width="52" height="40" class="chaud"/>
+  <rect x="784" y="130" width="52" height="40" class="chaud"/>
+
+  <line x1="660" y1="222" x2="512" y2="174" class="fl" marker-end="url(#fleche)"/>
+  <line x1="660" y1="222" x2="630" y2="174" class="fl" marker-end="url(#fleche)"/>
+  <line x1="660" y1="222" x2="690" y2="174" class="fl" marker-end="url(#fleche)"/>
+  <line x1="660" y1="222" x2="808" y2="174" class="fl" marker-end="url(#fleche)"/>
+  <text x="660" y="240" text-anchor="middle" class="s">nouvelles clés</text>
+  <text x="460" y="268" class="s">Chaque insertion touche une feuille au hasard :</text>
+  <text x="460" y="284" class="s">tout l'index doit rester en cache. Les feuilles pleines</text>
+  <text x="460" y="300" class="s">se scindent et restent remplies à environ 70 %.</text>
+</svg>

@@ -9,11 +9,15 @@ qui les utilise, avec un style clair et un style sombre.
 
 ## En cours
 
-## À faire
+- [x] **Choisir une clé : technique ou fonctionnelle, UUID ou autre**
+  (chapitre 2, `content/docs/choix-cle/`)
+  - [x] Fil rouge : la boutique du chapitre 1 (e-mail, EAN, numéro de commande)
+  - [x] 2.1 Technique ou fonctionnelle
+  - [x] 2.2 Formats : séquence, UUID v4/v7, ULID, Snowflake, ObjectId
+  - [x] 2.3 Lecture et recherche, avec mesure PostgreSQL 18 (`bench.sh`)
+  - [x] Relecture, puis fusion dans `develop`
 
-- [ ] **Choisir une clé : technique ou fonctionnelle, UUID ou autre**
-  - [ ] Plan et fil rouge à valider
-  - [ ] Conséquences sur la lecture et la recherche
+## À faire
 
 ## Fait
 
