@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 316" width="860" height="316" role="img" aria-labelledby="titre">
+  <title id="titre">Anatomie d'un JWT : un en-tête et un contenu lisibles par tous, et une signature qui prouve l'émetteur</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <text x="20" y="28" class="m">eyJhbGciOiJFUzI1NiIs…<tspan class="b">.</tspan>eyJzY29wZSI6ImNvbW1h…<tspan class="b">.</tspan>MEUCIQDx3k…</text>
+  <text x="20" y="48" class="s">trois segments en base64url, séparés par des points</text>
+  <rect x="20" y="66" width="210" height="190" rx="5" class="acc"/>
+  <text x="32" y="88" class="b">en-tête</text>
+  <text x="32" y="112" class="m" xml:space="preserve">{</text>
+  <text x="32" y="130" class="m" xml:space="preserve">  "alg": "ES256",</text>
+  <text x="32" y="148" class="m" xml:space="preserve">  "typ": "JWT"</text>
+  <text x="32" y="166" class="m" xml:space="preserve">}</text>
+  <text x="32" y="246" class="s">lisible par tous</text>
+  <rect x="250" y="66" width="290" height="190" rx="5" class="di"/>
+  <text x="262" y="88" class="b">contenu</text>
+  <text x="262" y="112" class="m" xml:space="preserve">{</text>
+  <text x="262" y="130" class="m" xml:space="preserve">  "iss": "https://auth…",</text>
+  <text x="262" y="148" class="m" xml:space="preserve">  "sub": "ana",</text>
+  <text x="262" y="166" class="m" xml:space="preserve">  "aud": ["api-commandes"],</text>
+  <text x="262" y="184" class="m" xml:space="preserve">  "exp": 1795957200,</text>
+  <text x="262" y="202" class="m" xml:space="preserve">  "scope": "commandes:lire"</text>
+  <text x="262" y="220" class="m" xml:space="preserve">}</text>
+  <text x="262" y="246" class="s">lisible par tous</text>
+  <rect x="560" y="66" width="280" height="190" rx="5" class="ok"/>
+  <text x="572" y="88" class="b">signature</text>
+  <text x="572" y="112" class="s" xml:space="preserve">ECDSA P-256 de</text>
+  <text x="572" y="130" class="s" xml:space="preserve">« en-tête.contenu »,</text>
+  <text x="572" y="148" class="s" xml:space="preserve">par la clé privée</text>
+  <text x="572" y="166" class="s" xml:space="preserve">du serveur</text>
+  <text x="572" y="184" class="s" xml:space="preserve">d'autorisation</text>
+  <text x="572" y="246" class="s">prouve l'émetteur</text>
+  <text x="20" y="284" class="s">Signé n'est pas chiffré : n'importe qui lit le contenu. La signature garantit seulement qu'il n'a pas été modifié depuis</text>
+  <text x="20" y="302" class="s">son émission ; encore faut-il la vérifier avec le bon algorithme, et vérifier aussi l'émetteur, l'audience et l'expiration.</text>
+</svg>

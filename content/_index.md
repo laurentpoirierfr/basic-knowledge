@@ -41,6 +41,7 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 - **III.3** [Architecture hexagonale](docs/architecture/hexagonale/) : le handler qui fait tout, ports et adaptateurs, des règles testées sans base ni HTTP, un test d'architecture, le même scénario sur la mémoire et sur PostgreSQL.
 - **III.4** [Découper un système](docs/architecture/decouper/) : ce que coûte une frontière réseau, les contextes délimités, un propriétaire par donnée, des frontières de module que PostgreSQL fait respecter.
 - **III.5** [Mettre en cache](docs/architecture/cache/) : les étages de cache, le taux de succès, les stratégies, la donnée périmée, la course lecteur-écrivain et la ruée, démontrés en Go.
+- **III.6** [Authentification et autorisation](docs/architecture/authentification/) : 401 et 403, sessions ou jetons, OAuth 2 et OpenID Connect avec PKCE, six jetons face à deux vérificateurs, l'autorisation au niveau de l'objet et la sécurité au niveau des lignes de PostgreSQL.
 
 ### Annexes
 

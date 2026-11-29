@@ -24,7 +24,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie III — Architecture
 
-- [ ] **Authentification et autorisation** : OAuth2, OpenID Connect, pièges des JWT
 - [ ] **Observer un système** : la télémétrie avec OpenTelemetry, traces, journaux et métriques reliés par le contexte de trace ; le collecteur OpenTelemetry (récepteurs, traitements, exportateurs) entre les services et les outils
 
 ## Fait
@@ -171,4 +170,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] III.5.2 Les stratégies : cache-aside, lecture et écriture au travers, durée de vie, HTTP
   - [x] III.5.3 Invalider sans se tromper : périmé, course lecteur-écrivain, ruée
   - [x] Démonstration Go et PostgreSQL (`exemples/cache`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Authentification et autorisation** (chapitre III.6, `content/docs/architecture/authentification/`)
+  - [x] III.6.1 Qui es-tu, qu'as-tu le droit de faire : 401 et 403, sessions ou jetons, fournisseur d'identité
+  - [x] III.6.2 OAuth 2 et OpenID Connect : rôles, code d'autorisation et PKCE, jetons, portées
+  - [x] III.6.3 Les pièges : JWT mal vérifiés, autorisation au niveau de l'objet, RLS PostgreSQL
+  - [x] Démonstration Go et PostgreSQL (`exemples/authentification`)
   - [x] Relecture, puis fusion dans `develop`

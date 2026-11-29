@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 476" width="860" height="476" role="img" aria-labelledby="titre">
+  <title id="titre">Le flux par code d'autorisation avec PKCE : la boutique redirige Ana vers le serveur d'autorisation, Ana s'y authentifie, la boutique échange le code et son secret contre des jetons, puis appelle l'API avec le jeton d'accès</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <rect x="22" y="16" width="156" height="32" rx="4" class="box"/><text x="100" y="37" text-anchor="middle" class="b">Navigateur d'Ana</text>
+  <line x1="100" y1="48" x2="100" y2="420" class="vie"/>
+  <rect x="242" y="16" width="156" height="32" rx="4" class="box"/><text x="320" y="37" text-anchor="middle" class="b">Boutique (client)</text>
+  <line x1="320" y1="48" x2="320" y2="420" class="vie"/>
+  <rect x="482" y="16" width="156" height="32" rx="4" class="box"/><text x="560" y="37" text-anchor="middle" class="b">Serveur d'autorisation</text>
+  <line x1="560" y1="48" x2="560" y2="420" class="vie"/>
+  <rect x="702" y="16" width="156" height="32" rx="4" class="box"/><text x="780" y="37" text-anchor="middle" class="b">API commandes</text>
+  <line x1="780" y1="48" x2="780" y2="420" class="vie"/>
+  <rect x="250" y="58" width="140" height="34" rx="3" class="di"/><text x="320" y="72" text-anchor="middle" class="s">tire un secret aléatoire,</text><text x="320" y="86" text-anchor="middle" class="s">le code_verifier</text>
+  <line x1="320" y1="116" x2="102" y2="116" class="ln ref" marker-end="url(#f)"/><text x="210.0" y="110" text-anchor="middle" class="s">1. redirection + haché du secret</text>
+  <line x1="100" y1="146" x2="558" y2="146" class="ln" marker-end="url(#f)"/><text x="440.0" y="140" text-anchor="middle" class="s">2. /authorize?…&amp;code_challenge=…</text>
+  <rect x="480" y="160" width="160" height="34" rx="3" class="acc"/><text x="560" y="174" text-anchor="middle" class="s">3. Ana s'authentifie :</text><text x="560" y="188" text-anchor="middle" class="s">mot de passe, second facteur</text>
+  <line x1="560" y1="220" x2="102" y2="220" class="ln ref" marker-end="url(#f)"/><text x="440.0" y="214" text-anchor="middle" class="s">4. redirection : ?code=… (usage unique)</text>
+  <line x1="100" y1="250" x2="318" y2="250" class="ln" marker-end="url(#f)"/><text x="210.0" y="244" text-anchor="middle" class="s">5. ?code=…</text>
+  <line x1="320" y1="280" x2="558" y2="280" class="ln" marker-end="url(#f)"/><text x="440.0" y="274" text-anchor="middle" class="s">6. POST /token : code + code_verifier</text>
+  <line x1="560" y1="328" x2="322" y2="328" class="ln ref" marker-end="url(#f)"/><text x="440.0" y="306" text-anchor="middle" class="s">7. jeton d'accès, jeton d'identité,</text><text x="440.0" y="322" text-anchor="middle" class="s">jeton de rafraîchissement</text>
+  <line x1="320" y1="358" x2="778" y2="358" class="ln" marker-end="url(#f)"/><text x="670.0" y="352" text-anchor="middle" class="s">8. GET /commandes, Bearer …</text>
+  <rect x="690" y="364" width="160" height="48" rx="3" class="ok"/><text x="770" y="382" text-anchor="middle" class="s">vérifie signature, iss,</text><text x="770" y="398" text-anchor="middle" class="s">aud, exp (clé publique)</text>
+  <text x="20" y="444" class="s">Le mot de passe n'est vu que par le serveur d'autorisation. Le code transite par le navigateur, mais ne vaut rien sans le code_verifier,</text>
+  <text x="20" y="462" class="s">resté dans la boutique : c'est PKCE. Les jetons, eux, passent de serveur à serveur.</text>
+</svg>
