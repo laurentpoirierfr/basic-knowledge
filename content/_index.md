@@ -25,6 +25,7 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 - **I.6** [Supprimer ou historiser](docs/donnees/historisation/) : tracer qui crée, modifie et supprime, suppression logique ou physique, RGPD, table d'historique.
 - **I.7** [Le temps et l'argent](docs/donnees/temps-argent/) : instants et dates, fuseaux et heure d'été, montants exacts, arrondis et répartition au centime.
 - **I.8** [Comment marche un index](docs/donnees/index/) : l'arbre B, l'ordre des colonnes, index couvrant, partiel ou d'expression, et ce qu'un index coûte, mesurés sur PostgreSQL.
+- **I.9** [Migrations de schéma sans interruption](docs/donnees/migrations/) : golang-migrate et ses fichiers SQL embarqués, la file d'attente des verrous, `CONCURRENTLY` et `NOT VALID`, étendre puis contracter, démontrés sur un million de lignes.
 
 ### Partie II — Échanges entre systèmes
 

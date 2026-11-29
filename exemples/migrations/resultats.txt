@@ -1,0 +1,35 @@
+=== 1. Appliquer les migrations 1 à 4, pendant que l'application écrit
+version du schéma avant : aucune
+0001_creer_commande          : 2.8 s (un million de lignes)
+CREATE INDEX ordinaire       : 1.9 s ; plus longue attente d'une écriture : 1.9 s
+0002_index_client            : 2.3 s ; plus longue attente d'une écriture : moins de 0,1 s
+0003_montant_positif         : moins de 0,1 s (NOT VALID : aucune ligne relue)
+0004_valider_montant_positif : 0.1 s (le million de lignes relu, écritures permises)
+version du schéma après : 4
+
+=== 2. Les verrous : la file d'attente, lock_timeout, et l'état dirty
+une transaction de lecture reste ouverte 1,5 s sur la table commande
+ALTER TABLE sans lock_timeout : une simple insertion attend 1.4 s derrière lui
+0005 avec lock_timeout = 100 ms : échec, 55P03 canceling statement due to lock timeout ; l'insertion a attendu moins de 0,1 s
+version du schéma : 5, dirty
+relancer la migration : Dirty database version 5. Fix and force version.
+la transaction longue est terminée ; la migration 5 a échoué en entier, rien n'est resté à moitié fait :
+  m.Force(4) : version du schéma 4
+  m.Migrate(5) : version du schéma 5
+
+=== 3. Étendre puis contracter : remplacer montant par total_centimes
+quelles versions de l'application peuvent écrire, à chaque version du schéma :
+                  | v1 (montant)             | v2 (les deux)            | v3 (total_centimes)
+schéma 4          | ok                       | ÉCHEC : colonne absente  | ÉCHEC : colonne absente 
+schéma 5          | ok                       | ok                       | ÉCHEC : NOT NULL        
+
+à la version 5, la v2 est déployée, puis les anciennes lignes sont rattrapées :
+rattrapage : 11 lots de 100 000 lignes, 0 sans total_centimes
+une instance oubliée de la v1 écrit encore une commande : 1 ligne sans total_centimes
+le rattrapage, idempotent, est relancé une fois la v1 arrêtée : 1 ligne remplie, 0 sans total_centimes
+
+                  | v1 (montant)             | v2 (les deux)            | v3 (total_centimes)
+schéma 6          | ok                       | ok                       | ok                      
+schéma 7          | ÉCHEC : colonne absente  | ÉCHEC : colonne absente  | ok                      
+
+colonnes de commande à la version 7 : id, client, statut, cree_le, total_centimes
