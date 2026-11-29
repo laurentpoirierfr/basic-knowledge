@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 356" width="860" height="356" role="img" aria-labelledby="titre">
+  <title id="titre">La course : le lecteur A lit l'ancienne valeur, l'écrivain modifie la base et supprime l'entrée, puis A écrit l'ancienne valeur dans le cache, qui reste périmé</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <rect x="40" y="16" width="140" height="32" rx="4" class="box"/><text x="110" y="37" text-anchor="middle" class="b">Lecteur A</text>
+  <line x1="110" y1="48" x2="110" y2="300" class="vie"/>
+  <rect x="260" y="16" width="140" height="32" rx="4" class="box"/><text x="330" y="37" text-anchor="middle" class="b">Cache</text>
+  <line x1="330" y1="48" x2="330" y2="300" class="vie"/>
+  <rect x="480" y="16" width="140" height="32" rx="4" class="box"/><text x="550" y="37" text-anchor="middle" class="b">Base</text>
+  <line x1="550" y1="48" x2="550" y2="300" class="vie"/>
+  <rect x="700" y="16" width="140" height="32" rx="4" class="box"/><text x="770" y="37" text-anchor="middle" class="b">Écrivain</text>
+  <line x1="770" y1="48" x2="770" y2="300" class="vie"/>
+  <line x1="110" y1="74" x2="328" y2="74" class="ln" marker-end="url(#f)"/><text x="220" y="68" text-anchor="middle" class="s">1. lire : absent</text>
+  <line x1="110" y1="104" x2="548" y2="104" class="ln" marker-end="url(#f)"/><text x="440" y="98" text-anchor="middle" class="s">2. lire la base : 39,90 €, v3</text>
+  <line x1="770" y1="140" x2="552" y2="140" class="ln" marker-end="url(#f)"/><text x="660" y="134" text-anchor="middle" class="s">3. UPDATE : 34,90 €, v4</text>
+  <line x1="770" y1="170" x2="332" y2="170" class="ln" marker-end="url(#f)"/><text x="660" y="164" text-anchor="middle" class="s">4. supprimer l'entrée</text>
+  <line x1="110" y1="206" x2="328" y2="206" class="ln" marker-end="url(#f)"/><text x="220" y="200" text-anchor="middle" class="s">5. écrire 39,90 €, v3</text>
+  <rect x="250" y="226" width="160" height="44" rx="4" class="ko"/><text x="330" y="245" text-anchor="middle" class="b">39,90 € en cache</text><text x="330" y="262" text-anchor="middle" class="s">34,90 € en base</text>
+  <text x="20" y="324" class="s">Le lecteur a lu avant l'écriture, et rempli le cache après l'invalidation : la vieille valeur reste jusqu'à l'expiration.</text>
+  <text x="20" y="342" class="s">Remède : l'écrivain met v4 dans le cache, et le cache refuse toute version plus ancienne que celle qu'il détient.</text>
+</svg>

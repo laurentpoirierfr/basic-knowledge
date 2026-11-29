@@ -12,3 +12,4 @@ Comment répartir un système en plusieurs morceaux, bases, copies et services, 
 - **III.2** [Saga plutôt que transaction distribuée](saga/) : enchaîner des transactions locales et compenser au lieu d'annuler.
 - **III.3** [Architecture hexagonale](hexagonale/) : les règles au centre, la tuyauterie autour, branchée par des ports.
 - **III.4** [Découper un système](decouper/) : monolithe, modules ou services ; couper selon le métier, et tenir les frontières.
+- **III.5** [Mettre en cache](cache/) : où cacher, comment remplir, et invalider sans se tromper.

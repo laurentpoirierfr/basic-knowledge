@@ -33,6 +33,7 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 - **III.2** [Saga plutôt que transaction distribuée](architecture/saga/)
 - **III.3** [Architecture hexagonale](architecture/hexagonale/)
 - **III.4** [Découper un système](architecture/decouper/)
+- **III.5** [Mettre en cache](architecture/cache/)
 
 **[Annexes](annexes/)**
 
