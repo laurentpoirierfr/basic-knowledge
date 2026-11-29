@@ -13,6 +13,7 @@ package main
 
 import (
 	"context"
+	_ "embed"
 	"errors"
 	"fmt"
 	"log"
@@ -29,28 +30,10 @@ var (
 	db  *pgxpool.Pool
 )
 
-const schema = `
-CREATE SCHEMA commande;
-CREATE TABLE commande.commande (id text PRIMARY KEY, client text NOT NULL,
-  produit text NOT NULL, quantite int NOT NULL, statut text NOT NULL);
-
-CREATE SCHEMA stock;
-CREATE TABLE stock.article (produit text PRIMARY KEY, disponible int NOT NULL CHECK (disponible >= 0));
-CREATE TABLE stock.reservation (cle text PRIMARY KEY, produit text NOT NULL,
-  quantite int NOT NULL, liberee boolean NOT NULL DEFAULT false);
-INSERT INTO stock.article VALUES ('clavier', 5), ('casque', 10), ('ecran', 0), ('souris', 1);
-
-CREATE SCHEMA paiement;
-CREATE TABLE paiement.operation (n bigserial PRIMARY KEY, cle text UNIQUE NOT NULL,
-  commande text NOT NULL, type text NOT NULL, montant_centimes int NOT NULL);
-
-CREATE SCHEMA livraison;
-CREATE TABLE livraison.creneau (cle text PRIMARY KEY, commande text NOT NULL);
-
-CREATE SCHEMA saga;
-CREATE TABLE saga.saga (id text PRIMARY KEY, client text NOT NULL, produit text NOT NULL,
-  quantite int NOT NULL, montant_centimes int NOT NULL, carte text NOT NULL, adresse text NOT NULL,
-  etape int NOT NULL, statut text NOT NULL);`
+// schema crée un schéma PostgreSQL par service, et l'état des sagas (schema.sql).
+//
+//go:embed schema.sql
+var schema string
 
 // Saga est l'état enregistré d'une saga : ses paramètres, l'étape en cours et
 // son statut (EN_COURS, COMPENSATION, TERMINEE ou ANNULEE).

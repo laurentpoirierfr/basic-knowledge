@@ -19,6 +19,7 @@ package main
 
 import (
 	"context"
+	_ "embed"
 	"errors"
 	"fmt"
 	"log"
@@ -28,6 +29,11 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
+
+// schemaSQL crée les tables de la démonstration (schema.sql).
+//
+//go:embed schema.sql
+var schemaSQL string
 
 const (
 	nbCommandes  = 1000
@@ -232,27 +238,7 @@ func consommer(ctx context.Context, pool *pgxpool.Pool, recus []Message) (int, e
 }
 
 func schema(ctx context.Context, pool *pgxpool.Pool) error {
-	_, err := pool.Exec(ctx, `
-		DROP TABLE IF EXISTS commande, evenement_sortant, message_traite, email_confirmation;
-
-		CREATE TABLE commande (
-		  id       bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-		  montant  numeric(10,2) NOT NULL
-		);
-
-		CREATE TABLE evenement_sortant (
-		  id          uuid PRIMARY KEY DEFAULT uuidv7(),  -- ordonné dans le temps
-		  agregat_id  bigint      NOT NULL,
-		  type        text        NOT NULL,
-		  charge      jsonb       NOT NULL,
-		  cree_le     timestamptz NOT NULL DEFAULT now(),
-		  publie_le   timestamptz
-		);
-		CREATE INDEX evenement_sortant_en_attente ON evenement_sortant (id) WHERE publie_le IS NULL;
-
-		-- Côté consommateur
-		CREATE TABLE message_traite (message_id text PRIMARY KEY);
-		CREATE TABLE email_confirmation (commande_id bigint NOT NULL);`)
+	_, err := pool.Exec(ctx, schemaSQL)
 	return err
 }
 

@@ -5,17 +5,20 @@
 // depuis le back-office. Le programme rejoue trois scénarios :
 //
 //  1. sans contrôle : la modification de Bob est perdue ;
+//
 //  2. verrouillage optimiste (ETag / If-Match) : Alice reçoit 412,
 //     recharge la fiche et réapplique sa modification ;
+//
 //  3. verrouillage pessimiste (verrou d'édition avec expiration) :
 //     Bob reçoit 423 tant qu'Alice édite.
 //
-//	DATABASE_URL=postgres://postgres:demo@localhost:55433/postgres go run .
+//     DATABASE_URL=postgres://postgres:demo@localhost:55433/postgres go run .
 package main
 
 import (
 	"bytes"
 	"context"
+	_ "embed"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -29,6 +32,11 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
+
+// schemaSQL crée et remplit la table produit (schema.sql).
+//
+//go:embed schema.sql
+var schemaSQL string
 
 // Produit est la fiche éditée dans le back-office.
 type Produit struct {
@@ -296,19 +304,7 @@ func bilan(c Client) {
 }
 
 func initialiser(ctx context.Context, pool *pgxpool.Pool) {
-	_, err := pool.Exec(ctx, `
-		DROP TABLE IF EXISTS produit;
-		CREATE TABLE produit (
-		  id             bigint PRIMARY KEY,
-		  libelle        text          NOT NULL,
-		  description    text          NOT NULL,
-		  prix           numeric(10,2) NOT NULL,
-		  version        bigint        NOT NULL DEFAULT 1,   -- verrouillage optimiste
-		  verrou_par     text,                               -- verrouillage pessimiste
-		  verrou_expire  timestamptz
-		);
-		INSERT INTO produit (id, libelle, description, prix)
-		VALUES (1, 'Moulin à café manuel', 'Meules coniques en céramique.', 39.90);`)
+	_, err := pool.Exec(ctx, schemaSQL)
 	if err != nil {
 		log.Fatal(err)
 	}

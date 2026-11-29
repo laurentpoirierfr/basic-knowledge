@@ -12,6 +12,7 @@ package main
 
 import (
 	"context"
+	_ "embed"
 	"errors"
 	"fmt"
 	"log"
@@ -21,6 +22,11 @@ import (
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
+
+// schemaSQL crée la table commande sur le primaire (schema.sql).
+//
+//go:embed schema.sql
+var schemaSQL string
 
 var ctx = context.Background()
 
@@ -92,7 +98,7 @@ func main() {
 	defer primaire.Close()
 	defer replica.Close()
 
-	if _, err := primaire.Exec(ctx, `CREATE TABLE commande (id text PRIMARY KEY, statut text NOT NULL)`); err != nil {
+	if _, err := primaire.Exec(ctx, schemaSQL); err != nil {
 		log.Fatal(err)
 	}
 	// Le réplica reçoit la création de la table, avec son retard.

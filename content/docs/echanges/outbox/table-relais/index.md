@@ -13,6 +13,8 @@ L'idée tient en une phrase : **l'événement est écrit dans la base, dans la m
 
 ## La table
 
+Extrait de [`exemples/outbox/schema.sql`](https://github.com/laurentpoirierfr/basic-knowledge/blob/main/exemples/outbox/schema.sql), que le programme de démonstration charge par `//go:embed` :
+
 ```sql
 CREATE TABLE evenement_sortant (
   id          uuid PRIMARY KEY DEFAULT uuidv7(),  -- ordonné dans le temps (chapitre I.2)

@@ -1,0 +1,31 @@
+=== 1. Les tests du domaine : ni base de données, ni HTTP
+--- PASS: TestLeDomaineNImporteQueLaBibliothequeStandard
+--- PASS: TestLivraisonOfferteAPartirDe50Euros
+--- PASS: TestFraisDePortSous50Euros
+--- PASS: TestDemandesRefusees
+--- PASS: TestDateEtIdentifiantViennentDesPorts
+ok  	github.com/laurentpoirierfr/basic-knowledge/exemples/hexagonale/internal/commande
+
+=== 2. Ce que chaque paquet importe, hors bibliothèque standard
+internal/commande            → rien
+internal/adaptateur/memoire  → internal/commande
+internal/adaptateur/web      → internal/commande
+internal/adaptateur/postgres → github.com/jackc/pgpassfile github.com/jackc/pgservicefile github.com/jackc/pgx/v5 github.com/jackc/puddle/v2 golang.org/x/sync golang.org/x/text internal/commande
+
+=== 3. Le scénario HTTP, domaine branché sur l'adaptateur en mémoire
+POST /commandes {"client":"ana","lignes":[{"produit":"casque","quantite":2}]}
+  → 201 {"id":"c-0001","client":"ana","lignes":[{"produit":"casque","quantite":2,"prixCentimes":4990}],"fraisPortCentimes":0,"totalCentimes":9980,"passeeLe":"2026-11-29T12:00:00Z"}
+POST /commandes {"client":"ana","lignes":[{"produit":"souris","quantite":1}]}
+  → 201 {"id":"c-0002","client":"ana","lignes":[{"produit":"souris","quantite":1,"prixCentimes":1990}],"fraisPortCentimes":490,"totalCentimes":2480,"passeeLe":"2026-11-29T12:00:00Z"}
+POST /commandes {"client":"ana","lignes":[]}
+  → 422 {"title":"Commande invalide","status":422,"detail":"commande invalide : le panier est vide"}
+POST /commandes {"client":"ana","lignes":[{"produit":"licorne","quantite":1}]}
+  → 422 {"title":"Commande invalide","status":422,"detail":"commande invalide : produit \"licorne\" inconnu"}
+GET /commandes/c-0001 
+  → 200 {"id":"c-0001","client":"ana","lignes":[{"produit":"casque","quantite":2,"prixCentimes":4990}],"fraisPortCentimes":0,"totalCentimes":9980,"passeeLe":"2026-11-29T12:00:00Z"}
+GET /commandes/c-9999 
+  → 404 {"title":"Commande introuvable","status":404}
+
+=== 4. Le même scénario, domaine branché sur l'adaptateur PostgreSQL
+réponses identiques à celles de l'adaptateur en mémoire : 6 sur 6
+lignes écrites dans la table ligne_commande : 2
