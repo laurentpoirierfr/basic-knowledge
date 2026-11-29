@@ -64,6 +64,7 @@ Chaque démonstration se relance avec son script `demo.sh` (Docker ou Podman req
 - `exemples/evolution-api` : réponses modifiées lues par un client tolérant et un client strict (`go run .`) ;
 - `exemples/nommage` : conventions de nommage, expressions régulières et conversions testées (`go test ./...`), contrôle SQL (`controle.sql`) ;
 - `exemples/erreurs-api` : erreurs métier et techniques traduites en `problem+json` (`go run .`) ;
+- `exemples/migrations/demo.sh` : golang-migrate, index CONCURRENTLY, contrainte NOT VALID, file d'attente des verrous et lock_timeout, état dirty, étendre puis contracter ;
 - `exemples/tests/demo.sh` : tests pilotés par table, suite commune du dépôt (faux fidèle, faux naïf, PostgreSQL par testcontainers), tests de contrat ;
 - `exemples/resilience/demo.sh` : délais d'attente, nouvelles tentatives, tempête, coupe-circuit, limitation de débit ;
 - `exemples/observer/demo.sh` : deux services Go instrumentés avec OpenTelemetry, un collecteur qui filtre et masque, traces, journaux et métriques reliés ;

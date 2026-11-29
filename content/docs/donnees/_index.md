@@ -16,3 +16,4 @@ Comment modéliser les données, les identifier, et les garder justes quand plus
 - **I.6** [Supprimer ou historiser](historisation/) : tracer qui et quand, supprimer sans perdre la trace, effacer quand il le faut.
 - **I.7** [Le temps et l'argent](temps-argent/) : un instant n'est pas une date, un jour n'est pas 24 heures, un montant n'est pas un `float`.
 - **I.8** [Comment marche un index](index/) : lire un plan, choisir l'ordre des colonnes, et ne garder que les index utiles.
+- **I.9** [Migrations sans interruption](migrations/) : versionner le schéma avec golang-migrate, connaître les verrous, étendre puis contracter.

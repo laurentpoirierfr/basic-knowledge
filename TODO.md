@@ -18,7 +18,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie I — Données et cohérence
 
-- [ ] **Migrations de schéma sans interruption** (I.9) : ajouter, renommer, supprimer une colonne et créer un index sur une table vivante ; expand/contract côté base, verrous de PostgreSQL, CREATE INDEX CONCURRENTLY
 
 ### Partie II — Échanges entre systèmes
 
@@ -200,4 +199,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] III.9.2 Une vraie base dans les tests : testcontainers, faux naïf, suite commune
   - [x] III.9.3 Tests de contrat entre services : consommateur, fournisseur, champ renommé
   - [x] Démonstration Go, testcontainers et PostgreSQL (`exemples/tests`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Migrations de schéma sans interruption** (chapitre I.9, `content/docs/donnees/migrations/`) : avec golang-migrate, demandé par l'auteur
+  - [x] I.9.1 Versionner le schéma : golang-migrate, fichiers up et down embarqués, schema_migrations, dirty
+  - [x] I.9.2 Les verrous d'une migration : file d'attente, lock_timeout, CONCURRENTLY, NOT VALID
+  - [x] I.9.3 Étendre puis contracter : trois versions de l'application, rattrapage par lots
+  - [x] Démonstration Go, golang-migrate et PostgreSQL 18 (`exemples/migrations`)
   - [x] Relecture, puis fusion dans `develop`

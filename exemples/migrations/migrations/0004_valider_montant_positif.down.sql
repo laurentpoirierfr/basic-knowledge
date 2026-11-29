@@ -1,0 +1,1 @@
+-- Rien à défaire : la contrainte redevient simplement non vérifiée au prochain NOT VALID.

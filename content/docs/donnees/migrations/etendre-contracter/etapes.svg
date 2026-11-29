@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 214" width="860" height="214" role="img" aria-labelledby="titre">
+  <title id="titre">Étendre puis contracter : le schéma passe de la version 4 à la version 7, en ajoutant total_centimes, en rendant montant facultatif, puis en le supprimant, tandis que l'application passe de v1 à v3</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <rect x="20" y="30" width="190" height="86" rx="5" class="box"/><text x="115" y="54" text-anchor="middle" class="b">schéma 4</text><text x="115" y="76" text-anchor="middle" class="m">montant</text><text x="115" y="100" text-anchor="middle" class="s">app v1</text>
+  <line x1="210" y1="73" x2="230" y2="73" class="ln" marker-end="url(#f)"/>
+  <rect x="232" y="30" width="190" height="86" rx="5" class="acc"/><text x="327" y="54" text-anchor="middle" class="b">schéma 5</text><text x="327" y="76" text-anchor="middle" class="m">+ total_centimes</text><text x="327" y="100" text-anchor="middle" class="s">v2 écrit les deux ; rattrapage</text>
+  <line x1="422" y1="73" x2="442" y2="73" class="ln" marker-end="url(#f)"/>
+  <rect x="444" y="30" width="190" height="86" rx="5" class="acc"/><text x="539" y="54" text-anchor="middle" class="b">schéma 6</text><text x="539" y="76" text-anchor="middle" class="m">montant facultatif</text><text x="539" y="100" text-anchor="middle" class="s">v3 écrit total_centimes seul</text>
+  <line x1="634" y1="73" x2="654" y2="73" class="ln" marker-end="url(#f)"/>
+  <rect x="656" y="30" width="190" height="86" rx="5" class="di"/><text x="751" y="54" text-anchor="middle" class="b">schéma 7</text><text x="751" y="76" text-anchor="middle" class="m">− montant</text><text x="751" y="100" text-anchor="middle" class="s">v1 et v2 arrêtées</text>
+  <text x="116" y="146" text-anchor="middle" class="b">départ</text><text x="433" y="146" text-anchor="middle" class="b">étendre, puis transition</text><text x="751" y="146" text-anchor="middle" class="b">contracter</text>
+  <text x="20" y="182" class="s">Avant chaque migration, toutes les versions de l'application encore en service fonctionnent avec le nouveau schéma : on déploie</text>
+  <text x="20" y="200" class="s">progressivement, et l'on peut revenir en arrière. La suppression vient en dernier, quand plus rien ne lit ni n'écrit montant.</text>
+</svg>

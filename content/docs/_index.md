@@ -18,6 +18,7 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 - **I.6** [Supprimer ou historiser](donnees/historisation/)
 - **I.7** [Le temps et l'argent](donnees/temps-argent/)
 - **I.8** [Comment marche un index](donnees/index/)
+- **I.9** [Migrations sans interruption](donnees/migrations/)
 
 **[Partie II — Échanges entre systèmes](echanges/)**
 

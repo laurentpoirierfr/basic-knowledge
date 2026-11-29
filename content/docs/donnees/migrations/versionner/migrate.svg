@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 246" width="860" height="246" role="img" aria-labelledby="titre">
+  <title id="titre">Les fichiers de migration numérotés sont embarqués dans le binaire Go par go:embed ; golang-migrate les applique à PostgreSQL et note la version atteinte dans schema_migrations</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <rect x="20" y="30" width="250" height="150" rx="5" class="di"/><text x="36" y="54" class="b">migrations/</text>
+  <text x="36" y="78" class="m">0001_creer_commande.up.sql</text>
+  <text x="36" y="98" class="m">0001_creer_commande.down.sql</text>
+  <text x="36" y="118" class="m">0002_index_client.up.sql</text>
+  <text x="36" y="138" class="m">…</text>
+  <text x="36" y="158" class="m">0007_supprimer_montant.up.sql</text>
+  <line x1="270" y1="105" x2="338" y2="105" class="ln" marker-end="url(#f)"/><text x="304" y="97" text-anchor="middle" class="m">go:embed</text>
+  <rect x="340" y="70" width="200" height="70" rx="5" class="acc"/><text x="440" y="96" text-anchor="middle" class="b">Binaire Go</text><text x="440" y="116" text-anchor="middle" class="s">golang-migrate, source iofs</text><text x="440" y="132" text-anchor="middle" class="s">pilote pgx/v5</text>
+  <line x1="540" y1="105" x2="608" y2="105" class="ln" marker-end="url(#f)"/><text x="574" y="97" text-anchor="middle" class="s">applique</text>
+  <rect x="610" y="30" width="230" height="150" rx="5" class="box"/><text x="626" y="54" class="b">PostgreSQL</text><text x="626" y="80" class="m">commande</text><text x="626" y="110" class="m">schema_migrations</text><text x="626" y="130" class="s">version = 7</text><text x="626" y="148" class="s">dirty = false</text>
+  <text x="20" y="214" class="s">Le schéma voyage avec le code qui en dépend : un binaire connaît les migrations qu'il attend. Au démarrage, il applique celles qui</text>
+  <text x="20" y="232" class="s">manquent, dans l'ordre ; la table schema_migrations dit où en est la base, et dirty signale une migration interrompue.</text>
+</svg>

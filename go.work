@@ -10,6 +10,7 @@ use (
 	./exemples/evolution-api
 	./exemples/hexagonale
 	./exemples/jsonb
+	./exemples/migrations
 	./exemples/nommage
 	./exemples/observer
 	./exemples/outbox
