@@ -21,7 +21,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie II — Échanges entre systèmes
 
-- [ ] **Synchrone ou asynchrone, commande ou événement** : qui dépend de qui
 - [ ] **Faire évoluer une API sans casser ses clients** : compatibilité, versionnement, dépréciation
 - [ ] **Les erreurs d'API** : codes HTTP, `problem+json`, erreur métier ou technique
 
@@ -114,4 +113,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] A.5 Table `produit (id, data jsonb)`, index sur les propriétés, requêtes filtrées, plans
   - [x] A.6 sqlc et Go : configuration, requêtes annotées, `data` décodé en structure
   - [x] Programme Go (`exemples/jsonb`), code sqlc généré et vérifié
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Synchrone ou asynchrone, commande ou événement** (chapitre II.3, `content/docs/echanges/sync-async/`)
+  - [x] II.3.1 L'appel synchrone : disponibilités qui se multiplient, latences qui s'additionnent
+  - [x] II.3.2 Commande ou événement : intention ou fait, qui dépend de qui
+  - [x] II.3.3 Que choisir : synchrone, asynchrone, 202 Accepted
+  - [x] Simulation Go (`exemples/sync-async`)
   - [x] Relecture, puis fusion dans `develop`

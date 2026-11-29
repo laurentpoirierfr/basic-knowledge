@@ -4,5 +4,6 @@ use (
 	./exemples/argent
 	./exemples/jsonb
 	./exemples/outbox
+	./exemples/sync-async
 	./exemples/verrouillage
 )

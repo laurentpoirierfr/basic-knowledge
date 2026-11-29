@@ -60,6 +60,7 @@ Chaque démonstration se relance avec son script `demo.sh` (Docker ou Podman req
 - `content/docs/donnees/temps-argent/fuseaux/demo.sh` : instants, fuseaux, heure d'été, `float8` et `numeric` ;
 - `content/docs/donnees/index/usages/bench.sh` : index, ordre des colonnes, couvrant, partiel, coût à l'écriture ;
 - `exemples/jsonb/demo.sh` : table `(id, data jsonb)`, index et requêtes, code Go généré par sqlc (`generer.sh`) ;
+- `exemples/sync-async` : 10 000 paiements simulés, synchrone ou asynchrone (`go run .`, sans conteneur) ;
 - `exemples/argent/demo.sh` : montants en centimes, arrondis, TVA et répartition, programme Go sans conteneur ;
 - `content/docs/annexes/postgresql/polyvalence/demo.sh` : usages de PostgreSQL ;
 - `content/docs/echanges/idempotence/cle/demo.sh` : clé d'idempotence ;

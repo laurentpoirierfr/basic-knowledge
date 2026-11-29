@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 336" width="860" height="336" role="img" aria-labelledby="titre">
+  <title id="titre">Le client attend la somme des quatre appels en synchrone, 430 ms, et le paiement seul en asynchrone, 125 ms ; les autres services traitent l'événement ensuite</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .axe{stroke:#9ca3af;stroke-width:1}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.ok{fill:#14532d;stroke:#4ade80}
+      .ko{fill:#7c2d12;stroke:#fb923c}.di{fill:#78350f;stroke:#fbbf24}.ln{stroke:#9ca3af}.axe{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <text x="20" y="26" class="b">Synchrone : le client attend tous les services</text>
+  <text x="20" y="62" class="s">boutique</text>
+  <rect x="140" y="40" width="168" height="34" rx="3" class="acc"/>
+  <text x="224" y="62" text-anchor="middle" class="s">paiement 120 ms</text>
+  <rect x="308" y="40" width="42" height="34" rx="3" class="acc"/>
+  <text x="329" y="94" text-anchor="middle" class="s">stock 30 ms</text>
+  <rect x="350" y="40" width="112" height="34" rx="3" class="acc"/>
+  <text x="406" y="62" text-anchor="middle" class="s">entrepôt 80 ms</text>
+  <rect x="462" y="40" width="280" height="34" rx="3" class="acc"/>
+  <text x="602" y="62" text-anchor="middle" class="s">e-mails 200 ms</text>
+  <text x="752" y="62" class="b">430 ms</text>
+  <text x="20" y="122" class="s">Le paiement réussit si les quatre répondent : 99,9 % × 99,9 % × 99,5 % × 99 % = 98,3 %.</text>
+  <text x="20" y="140" class="s">Un seul service lent ou en panne ralentit ou fait échouer tous les paiements.</text>
+  <text x="20" y="186" class="b">Asynchrone : le client n'attend que le paiement</text>
+  <text x="20" y="222" class="s">boutique</text>
+  <rect x="140" y="200" width="168" height="34" rx="3" class="acc"/><text x="224" y="222" text-anchor="middle" class="s">paiement 120 ms</text>
+  <rect x="308" y="200" width="10" height="34" rx="2" class="ok"/>
+  <text x="328" y="222" class="b">125 ms : réponse au client</text>
+  <text x="328" y="240" class="s">après le COMMIT de la commande et de l'événement (outbox)</text>
+  <line x1="313" y1="234" x2="313" y2="270" class="ln ref" marker-end="url(#f)"/>
+  <text x="20" y="290" class="s">ensuite, chacun à son rythme :</text>
+  <rect x="303" y="272" width="110" height="26" rx="3" class="di"/><text x="358" y="290" text-anchor="middle" class="s">stock</text>
+  <rect x="423" y="272" width="110" height="26" rx="3" class="di"/><text x="478" y="290" text-anchor="middle" class="s">entrepôt</text>
+  <rect x="543" y="272" width="110" height="26" rx="3" class="di"/><text x="598" y="290" text-anchor="middle" class="s">e-mails</text>
+  <text x="20" y="322" class="s">Le paiement réussit si le paiement répond : 99,9 %. Les autres rejouent s'ils sont indisponibles : effets en retard, jamais perdus.</text>
+</svg>
