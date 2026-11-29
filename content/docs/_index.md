@@ -35,6 +35,7 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 - **III.4** [Découper un système](architecture/decouper/)
 - **III.5** [Mettre en cache](architecture/cache/)
 - **III.6** [Authentification et autorisation](architecture/authentification/)
+- **III.7** [Observer un système](architecture/observer/)
 
 **[Annexes](annexes/)**
 

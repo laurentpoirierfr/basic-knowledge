@@ -1,0 +1,50 @@
+# Configuration du collecteur OpenTelemetry de la démonstration du chapitre III.7.
+# Les services envoient leurs trois signaux en OTLP ; le collecteur les traite,
+# puis les écrit dans des fichiers que le programme relit. En production, les
+# exportateurs file seraient remplacés par ceux des outils de l'équipe
+# (Jaeger ou Tempo, Prometheus, Loki, un service en ligne…).
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+processors:
+  # Ne pas garder les traces des sondes de santé : du bruit, en grand nombre.
+  filter/sante:
+    error_mode: ignore
+    traces:
+      span:
+        - 'attributes["url.path"] == "/sante"'
+  # Retirer une donnée personnelle avant qu'elle n'atteigne un outil.
+  attributes/masquer:
+    actions:
+      - key: client.email
+        action: delete
+  # Regrouper les envois.
+  batch:
+    timeout: 1s
+
+exporters:
+  file/traces:
+    path: /sortie/traces.json
+  file/metriques:
+    path: /sortie/metriques.json
+  file/journaux:
+    path: /sortie/journaux.json
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [filter/sante, attributes/masquer, batch]
+      exporters: [file/traces]
+    metrics:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [file/metriques]
+    logs:
+      receivers: [otlp]
+      processors: [attributes/masquer, batch]
+      exporters: [file/journaux]

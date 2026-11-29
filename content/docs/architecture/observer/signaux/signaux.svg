@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410" role="img" aria-labelledby="titre">
+  <title id="titre">Les trois signaux d'une commande : la cascade des cinq étendues de la trace c01 dans les services boutique et paiement, ses deux journaux reliés par le trace_id, et la métrique agrégée des commandes</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <text x="20" y="24" class="b">Trace de la commande c01 : un trace_id, cinq étendues</text>
+  <text x="20" y="59">POST /commandes</text><text x="290" y="59" text-anchor="end" class="s">boutique</text>
+  <rect x="300" y="44" width="504" height="20" rx="3" class="acc"/>
+  <text x="34" y="89">lire le panier</text><text x="290" y="89" text-anchor="end" class="s">boutique</text>
+  <rect x="309" y="74" width="92" height="20" rx="3" class="acc"/>
+  <text x="34" y="119">appel POST /paiements</text><text x="290" y="119" text-anchor="end" class="s">boutique</text>
+  <rect x="404" y="104" width="391" height="20" rx="3" class="acc"/>
+  <text x="48" y="149">POST /paiements</text><text x="290" y="149" text-anchor="end" class="s">paiement</text>
+  <rect x="412" y="134" width="374" height="20" rx="3" class="di"/>
+  <text x="62" y="179">débiter la carte</text><text x="290" y="179" text-anchor="end" class="s">paiement</text>
+  <rect x="415" y="164" width="367" height="20" rx="3" class="di"/>
+  <line x1="300" y1="40" x2="300" y2="196" class="vie"/><text x="300" y="210" text-anchor="middle" class="s">0 ms</text>
+  <line x1="480" y1="40" x2="480" y2="196" class="vie"/><text x="480" y="210" text-anchor="middle" class="s">10 ms</text>
+  <line x1="660" y1="40" x2="660" y2="196" class="vie"/><text x="660" y="210" text-anchor="middle" class="s">20 ms</text>
+  <line x1="840" y1="40" x2="840" y2="196" class="vie"/><text x="840" y="210" text-anchor="middle" class="s">30 ms</text>
+  <text x="20" y="244" class="b">Journaux de la même requête, reliés par le trace_id</text>
+  <text x="20" y="266" class="m" xml:space="preserve">[boutique] INFO commande reçue  commande.id=c01   trace_id=4bf9…</text>
+  <text x="20" y="286" class="m" xml:space="preserve">[paiement] INFO carte débitée   commande.id=c01   trace_id=4bf9…</text>
+  <text x="20" y="322" class="b">Métrique, agrégée sur toutes les requêtes</text>
+  <text x="20" y="344" class="m" xml:space="preserve">boutique.commandes{resultat="payee"} 16   boutique.commandes{resultat="refusee"} 4</text>
+  <text x="20" y="378" class="s">Durées indicatives : elles varient d'une exécution à l'autre. La trace dit où passe le temps d'une requête, le journal ce qui s'y</text>
+  <text x="20" y="396" class="s">est passé, la métrique combien de fois, pour toutes. Le trace_id les relie ; la valeur affichée ici est tronquée et fictive.</text>
+</svg>

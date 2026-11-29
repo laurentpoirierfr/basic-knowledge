@@ -24,7 +24,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie III — Architecture
 
-- [ ] **Observer un système** : la télémétrie avec OpenTelemetry, traces, journaux et métriques reliés par le contexte de trace ; le collecteur OpenTelemetry (récepteurs, traitements, exportateurs) entre les services et les outils
 
 ## Fait
 
@@ -177,4 +176,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] III.6.2 OAuth 2 et OpenID Connect : rôles, code d'autorisation et PKCE, jetons, portées
   - [x] III.6.3 Les pièges : JWT mal vérifiés, autorisation au niveau de l'objet, RLS PostgreSQL
   - [x] Démonstration Go et PostgreSQL (`exemples/authentification`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Observer un système** (chapitre III.7, `content/docs/architecture/observer/`) : demandé par l'auteur
+  - [x] III.7.1 Les trois signaux : traces, journaux, métriques
+  - [x] III.7.2 OpenTelemetry : instrumenter en Go, propager le contexte, relier les journaux
+  - [x] III.7.3 Le collecteur : récepteurs, traitements, exportateurs ; masquer, filtrer
+  - [x] Démonstration Go et collecteur OpenTelemetry 0.166.0 (`exemples/observer`)
   - [x] Relecture, puis fusion dans `develop`
