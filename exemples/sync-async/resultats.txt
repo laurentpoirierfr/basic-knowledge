@@ -1,0 +1,17 @@
+10000 paiements sur une heure ; services : paiement 120 ms (99,9 %), stock 30 ms (99,9 %),
+entrepôt 80 ms (99,5 %), e-mails 200 ms (99 %) ; 1 % des appels 5 fois plus lents.
+
+=== 1. Une heure ordinaire
+  disponibilité théorique de la chaîne synchrone : 98.31 %
+  synchrone   réussies  98.3 %  latence médiane  431ms  p99  1.044s
+  asynchrone  réussies  99.9 %  latence médiane  125ms  p99   149ms  effets en retard  164 (max 1m30s)
+
+=== 2. L'entrepôt est en panne 10 minutes
+  disponibilité théorique de la chaîne synchrone : 98.31 %
+  synchrone   réussies  82.0 %  latence médiane  440ms  p99  2.173s
+  asynchrone  réussies  99.9 %  latence médiane  125ms  p99   149ms  effets en retard 1827 (max 10m30s)
+
+=== 3. Le service d'e-mails répond en 4 s pendant 10 minutes
+  disponibilité théorique de la chaîne synchrone : 98.31 %
+  synchrone   réussies  98.4 %  latence médiane  440ms  p99  4.262s
+  asynchrone  réussies  99.9 %  latence médiane  125ms  p99   149ms  effets en retard  163 (max 1m0s)

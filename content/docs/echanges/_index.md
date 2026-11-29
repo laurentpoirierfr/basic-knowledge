@@ -10,3 +10,4 @@ Comment des services qui communiquent par le réseau restent d'accord, alors que
 
 - **II.1** [Idempotence et rejeux](idempotence/) : rejouer un paiement sans débiter deux fois.
 - **II.2** [Le pattern outbox](outbox/) : prévenir les autres services sans perdre d'événement.
+- **II.3** [Synchrone ou asynchrone](sync-async/) : appeler et attendre, ou publier et continuer.
