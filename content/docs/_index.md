@@ -30,6 +30,7 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 **[Partie III — Architecture](architecture/)**
 
 - **III.1** [Cohérence forte ou à terme](architecture/coherence/)
+- **III.2** [Saga plutôt que transaction distribuée](architecture/saga/)
 
 **[Annexes](annexes/)**
 

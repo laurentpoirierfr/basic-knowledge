@@ -24,7 +24,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie III — Architecture
 
-- [ ] **Saga plutôt que transaction distribuée** : compenser au lieu d'annuler
 - [ ] **Architecture hexagonale** : ports et adaptateurs
 - [ ] **Découper un système** : couplage, cohésion, contextes délimités, monolithe modulaire
 - [ ] **Mettre en cache** : stratégies, invalidation
@@ -146,4 +145,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] III.1.2 Ce que l'utilisateur voit : lire ses écritures, lectures monotones, remèdes
   - [x] III.1.3 Que choisir : fort ou à terme selon le besoin, afficher, mesurer
   - [x] Démonstration : réplication PostgreSQL 18 avec retard, programme Go (`exemples/coherence`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Saga plutôt que transaction distribuée** (chapitre III.2, `content/docs/architecture/saga/`)
+  - [x] III.2.1 Pourquoi pas une transaction distribuée : 2PC et ce qu'il bloque
+  - [x] III.2.2 La saga : transactions locales, compensations, orchestration ou chorégraphie
+  - [x] III.2.3 Une saga solide : état persisté, reprise, idempotence, isolation
+  - [x] Démonstration Go et PostgreSQL (`exemples/saga`)
   - [x] Relecture, puis fusion dans `develop`

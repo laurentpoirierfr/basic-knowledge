@@ -9,3 +9,4 @@ weight: 3
 Comment répartir un système en plusieurs morceaux, bases, copies et services, sans perdre de vue ce que chacun garantit et ce qu'il coûte.
 
 - **III.1** [Cohérence forte ou cohérence à terme](coherence/) : ce que l'on accepte de lire en retard, et comment le rendre supportable.
+- **III.2** [Saga plutôt que transaction distribuée](saga/) : enchaîner des transactions locales et compenser au lieu d'annuler.

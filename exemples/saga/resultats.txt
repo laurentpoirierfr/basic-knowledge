@@ -1,0 +1,82 @@
+=== 1. Transaction distribuée : le coordinateur disparaît entre les deux phases
+phase 1 : le stock vote oui (PREPARE TRANSACTION 'commande-c0') et garde son verrou
+le coordinateur tombe avant la phase 2 : ni COMMIT ni ROLLBACK
+pg_prepared_xacts : commande-c0 toujours préparée, sa connexion est fermée
+une autre commande de clavier attend 1 s le verrou, puis échoue : 55P03 canceling statement due to lock timeout
+un administrateur tranche à la main : COMMIT PREPARED 'commande-c0'
+la commande suivante passe : clavier disponible 3
+
+=== 2. Saga réussie
+1. créer la commande : fait
+2. réserver le stock : fait
+3. débiter la carte : fait
+4. réserver la livraison : fait
+5. confirmer la commande : fait
+saga c1 : TERMINEE
+bilan : commande c1 CONFIRMEE · casque disponible 9 · paiement : DEBIT 49,90 €
+
+=== 3. Carte refusée
+1. créer la commande : fait
+2. réserver le stock : fait
+3. débiter la carte : REFUS, carte refusée
+   compenser 2 : libérer le stock, fait
+   compenser 1 : annuler la commande, fait
+saga c2 : ANNULEE
+bilan : commande c2 ANNULEE · casque disponible 9 · paiement : aucun
+
+=== 4. Rupture de stock
+1. créer la commande : fait
+2. réserver le stock : REFUS, rupture de stock
+   compenser 1 : annuler la commande, fait
+saga c3 : ANNULEE
+bilan : commande c3 ANNULEE · ecran disponible 0 · paiement : aucun
+
+=== 5. Adresse hors zone : toute la chaîne de compensation
+1. créer la commande : fait
+2. réserver le stock : fait
+3. débiter la carte : fait
+4. réserver la livraison : REFUS, adresse hors zone de livraison
+   compenser 3 : rembourser, fait
+   compenser 2 : libérer le stock, fait
+   compenser 1 : annuler la commande, fait
+saga c4 : ANNULEE
+bilan : commande c4 ANNULEE · casque disponible 9 · paiement : DEBIT 49,90 €, REMBOURSEMENT 49,90 €
+
+=== 6. L'orchestrateur tombe après le débit, un autre reprend la saga
+1. créer la commande : fait
+2. réserver le stock : fait
+3. débiter la carte : fait
+   l'orchestrateur tombe avant d'enregistrer sa progression
+état enregistré : étape 3 (débiter la carte), EN_COURS ; reprise
+3. débiter la carte : fait
+4. réserver la livraison : fait
+5. confirmer la commande : fait
+saga c5 : TERMINEE
+bilan : commande c5 CONFIRMEE · casque disponible 8 · paiement : DEBIT 49,90 €
+
+=== 7. Une compensation échoue deux fois, puis réussit
+1. créer la commande : fait
+2. réserver le stock : fait
+3. débiter la carte : REFUS, carte refusée
+   compenser 2 : libérer le stock, échec (service stock indisponible), essai 1
+   compenser 2 : libérer le stock, échec (service stock indisponible), essai 2
+   compenser 2 : libérer le stock, fait
+   compenser 1 : annuler la commande, fait
+saga c6 : ANNULEE
+bilan : commande c6 ANNULEE · casque disponible 8 · paiement : aucun
+
+=== 8. Pas d'isolation : Bob voit le stock réservé par une saga qui sera annulée
+souris disponible : 1
+1. créer la commande : fait
+2. réserver le stock : fait
+   pendant ce temps, Bob voit souris disponible 0 et commande :
+   | 1. créer la commande : fait
+   | 2. réserver le stock : REFUS, rupture de stock
+   |    compenser 1 : annuler la commande, fait
+   | saga c8 : ANNULEE
+3. débiter la carte : REFUS, carte refusée
+   compenser 2 : libérer le stock, fait
+   compenser 1 : annuler la commande, fait
+saga c7 : ANNULEE
+bilan : commande c7 ANNULEE · souris disponible 1 · paiement : aucun
+bilan : commande c8 ANNULEE · souris disponible 1 · paiement : aucun

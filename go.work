@@ -8,6 +8,7 @@ use (
 	./exemples/jsonb
 	./exemples/nommage
 	./exemples/outbox
+	./exemples/saga
 	./exemples/sync-async
 	./exemples/verrouillage
 )
