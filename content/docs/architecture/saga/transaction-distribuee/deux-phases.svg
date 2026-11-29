@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390" role="img" aria-labelledby="titre">
+  <title id="titre">Validation à deux phases : le coordinateur demande aux participants de se préparer, ils votent oui, puis il tombe ; les participants restent bloqués avec leurs verrous</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <rect x="30" y="16" width="160" height="34" rx="4" class="box"/><text x="110" y="38" text-anchor="middle" class="b">Coordinateur</text>
+  <line x1="110" y1="50" x2="110" y2="170" class="vie"/>
+  <rect x="350" y="16" width="160" height="34" rx="4" class="box"/><text x="430" y="38" text-anchor="middle" class="b">Stock</text>
+  <line x1="430" y1="50" x2="430" y2="330" class="vie"/>
+  <rect x="660" y="16" width="160" height="34" rx="4" class="box"/><text x="740" y="38" text-anchor="middle" class="b">Paiement</text>
+  <line x1="740" y1="50" x2="740" y2="330" class="vie"/>
+  <text x="20" y="72" class="b">Phase 1 : préparer</text>
+  <line x1="110" y1="90" x2="428" y2="90" class="ln" marker-end="url(#f)"/><text x="270" y="84" text-anchor="middle" class="m">PREPARE</text>
+  <line x1="110" y1="100" x2="738" y2="100" class="ln" marker-end="url(#f)"/><text x="600" y="94" text-anchor="middle" class="m">PREPARE</text>
+  <line x1="430" y1="125" x2="112" y2="125" class="ln ref" marker-end="url(#f)"/><text x="270" y="119" text-anchor="middle" class="m">oui</text>
+  <line x1="740" y1="140" x2="112" y2="140" class="ln ref" marker-end="url(#f)"/><text x="600" y="134" text-anchor="middle" class="m">oui</text>
+  <rect x="30" y="170" width="160" height="40" rx="4" class="ko"/><text x="110" y="187" text-anchor="middle" class="b">tombe</text><text x="110" y="203" text-anchor="middle" class="s">avant la phase 2</text>
+  <text x="20" y="240" class="b">Phase 2 : jamais envoyée</text>
+  <rect x="320" y="252" width="220" height="60" rx="4" class="di"/>
+  <text x="430" y="272" text-anchor="middle" class="b">préparé, en attente</text>
+  <text x="430" y="290" text-anchor="middle" class="s">verrous tenus, ni COMMIT</text>
+  <text x="430" y="304" text-anchor="middle" class="s">ni ROLLBACK possibles seuls</text>
+  <rect x="630" y="252" width="220" height="60" rx="4" class="di"/>
+  <text x="740" y="272" text-anchor="middle" class="b">préparé, en attente</text>
+  <text x="740" y="290" text-anchor="middle" class="s">verrous tenus, ni COMMIT</text>
+  <text x="740" y="304" text-anchor="middle" class="s">ni ROLLBACK possibles seuls</text>
+  <text x="20" y="358" class="s">Un participant qui a voté oui a promis de valider : il ne peut plus annuler seul. Tant que le coordinateur ne revient pas,</text>
+  <text x="20" y="376" class="s">ses lignes restent verrouillées, et les autres commandes attendent.</text>
+</svg>
