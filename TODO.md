@@ -109,3 +109,9 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] I.8.3 Couvrant, partiel, d'expression ; pourquoi un index n'est pas utilisé ; coût
   - [x] Banc d'essai PostgreSQL 18 (2 millions de commandes)
   - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Le jsonb en pratique** (annexe A, pages A.5 et A.6, `content/docs/annexes/postgresql/`)
+  - [x] A.5 Table `produit (id, data jsonb)`, index sur les propriétés, requêtes filtrées, plans
+  - [x] A.6 sqlc et Go : configuration, requêtes annotées, `data` décodé en structure
+  - [x] Programme Go (`exemples/jsonb`), code sqlc généré et vérifié
+  - [x] Relecture, puis fusion dans `develop`
