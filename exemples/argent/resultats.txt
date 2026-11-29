@@ -1,0 +1,21 @@
+
+=== 1. float64 n'est pas fait pour l'argent
+0.1 + 0.2 == 0.3 ?            false (0.1 + 0.2 = 0.30000000000000004)
+1 000 000 × 0,10 € en float64 : 100000.00000133288
+1 000 000 × 0,10 € en centimes : 100000,00 €
+arrondi de 2.675 € : math.Round 2.68, fmt %.2f 2.67, en entiers 2,68 €
+arrondi de 1.005 € : math.Round 1.00, fmt %.2f 1.00, en entiers 1,01 €
+
+=== 2. TVA à 20 % : par ligne ou sur le total ?
+ligne 1 : 0,99 € HT, TVA 0,20 € (0.198 € arrondi)
+ligne 2 : 0,99 € HT, TVA 0,20 € (0.198 € arrondi)
+ligne 3 : 0,99 € HT, TVA 0,20 € (0.198 € arrondi)
+TVA arrondie par ligne, puis additionnée : 0,60 €
+TVA calculée sur le total HT (2,97 €)  :  0,59 €
+
+=== 3. Répartir une remise de 10,00 € sur trois lignes égales
+division naïve : 3 × 3,33 € = 9,99 € (il manque 0,01 €)
+plus grands restes : 3,34 € + 3,33 € + 3,33 € = 10,00 €
+
+=== 4. Au prorata : 10,00 € sur des lignes de 19,90 €, 5,00 € et 2,50 €
+parts : 7,26 € + 1,83 € + 0,91 € = 10,00 €

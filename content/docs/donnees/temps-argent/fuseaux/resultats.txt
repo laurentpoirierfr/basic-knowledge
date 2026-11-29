@@ -1,0 +1,70 @@
+=== 1. Un instant, trois affichages
+ id |    affiché à Paris     
+----+------------------------
+  2 | 2026-11-29 00:30:00+01
+
+ id |     affiché en UTC     
+----+------------------------
+  2 | 2026-11-28 23:30:00+00
+
+ id |   affiché à New York   
+----+------------------------
+  2 | 2026-11-28 18:30:00-05
+
+
+=== 2. timestamp sans fuseau : le même instant, deux valeurs
+     serveur     |      passee_le      |    jour    
+-----------------+---------------------+------------
+ serveur en UTC  | 2026-11-28 23:30:00 | 2026-11-28
+ serveur à Paris | 2026-11-29 00:30:00 | 2026-11-29
+
+
+=== 3. Les ventes du jour dépendent du fuseau de la session
+    session     |    jour    | commandes 
+----------------+------------+-----------
+ session en UTC | 2026-11-28 |         2
+ session en UTC | 2026-11-29 |         1
+
+     session     |    jour    | commandes 
+-----------------+------------+-----------
+ session à Paris | 2026-11-28 |         1
+ session à Paris | 2026-11-29 |         2
+
+--- en nommant le fuseau métier, le résultat ne dépend plus de la session
+    jour    | commandes 
+------------+-----------
+ 2026-11-28 |         1
+ 2026-11-29 |         2
+
+
+=== 4. L'heure d'été : le 29 mars 2026 à Paris
+ durée du 29 mars | durée du 25 octobre 
+------------------+---------------------
+ 23:00:00         | 1 day 01:00:00
+
+--- un rappel quotidien à 9 h, la veille du changement d'heure
+      rappel du 28      |        + 1 day         |       + 24 hours       
+------------------------+------------------------+------------------------
+ 2026-03-28 09:00:00+01 | 2026-03-29 09:00:00+02 | 2026-03-29 10:00:00+02
+
+--- 2 h 30 n'existe pas le 29 mars, et existe deux fois le 25 octobre
+ 29 mars, 2 h 30 saisi  | 25 octobre, 2 h 30 saisi 
+------------------------+--------------------------
+ 2026-03-29 03:30:00+02 | 2026-10-25 02:30:00+01
+
+
+=== 5. Dates métier : des jours, pas des instants
+ 31 janvier + 1 mois | fin de février | jours avant Noël 
+---------------------+----------------+------------------
+ 2026-02-28 00:00:00 | 2026-02-28     |               25
+
+
+=== 6. Et l'argent en SQL : float8 ou numeric
+ float8 : 0,1 + 0,2 = 0,3 ? | numeric : 0,1 + 0,2 = 0,3 ? 
+----------------------------+-----------------------------
+ f                          | t
+
+ 1 000 000 × 0,10 en float8 | en numeric(12,2) 
+----------------------------+------------------
+         100000.00000133288 |        100000.00
+

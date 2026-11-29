@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360" role="img" aria-labelledby="titre">
+  <title id="titre">timestamptz désigne un instant unique, affiché différemment selon le fuseau ; timestamp est une heure d'horloge sans fuseau ; date est un jour du calendrier</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .axe{stroke:#9ca3af;stroke-width:1.5}
+    .pt{fill:#0369a1}
+    .ln{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 3}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ko{fill:#7c2d12;stroke:#fb923c}.di{fill:#78350f;stroke:#fbbf24}
+      .axe{stroke:#4b5563}.pt{fill:#7dd3fc}.ln{stroke:#4b5563}
+    }
+  </style>
+
+  <!-- timestamptz -->
+  <text x="20" y="26" class="b">timestamptz : un instant</text>
+  <line x1="20" y1="70" x2="840" y2="70" class="axe"/>
+  <text x="840" y="92" text-anchor="end" class="s">le temps universel</text>
+  <circle cx="430" cy="70" r="7" class="pt"/>
+  <text x="430" y="52" text-anchor="middle" class="m">2026-11-28 23:30 UTC</text>
+  <line x1="430" y1="77" x2="160" y2="118" class="ln"/>
+  <line x1="430" y1="77" x2="430" y2="118" class="ln"/>
+  <line x1="430" y1="77" x2="700" y2="118" class="ln"/>
+  <rect x="60"  y="118" width="200" height="44" rx="4" class="acc"/>
+  <text x="160" y="137" text-anchor="middle" class="s">à Paris</text>
+  <text x="160" y="154" text-anchor="middle" class="m">29/11 00:30+01</text>
+  <rect x="330" y="118" width="200" height="44" rx="4" class="acc"/>
+  <text x="430" y="137" text-anchor="middle" class="s">en UTC</text>
+  <text x="430" y="154" text-anchor="middle" class="m">28/11 23:30+00</text>
+  <rect x="600" y="118" width="200" height="44" rx="4" class="acc"/>
+  <text x="700" y="137" text-anchor="middle" class="s">à New York</text>
+  <text x="700" y="154" text-anchor="middle" class="m">28/11 18:30-05</text>
+  <text x="20" y="186" class="s">Un seul instant, stocké en UTC ; l'affichage suit le fuseau de la session.</text>
+
+  <!-- timestamp -->
+  <text x="20" y="226" class="b">timestamp : une heure d'horloge</text>
+  <rect x="20" y="238" width="400" height="56" rx="4" class="ko"/>
+  <text x="32" y="260" class="m">2026-11-29 00:30</text>
+  <text x="32" y="281" class="s">à Paris ? en UTC ? Le type ne le dit pas.</text>
+
+  <!-- date -->
+  <text x="440" y="226" class="b">date : un jour du calendrier</text>
+  <rect x="440" y="238" width="400" height="56" rx="4" class="di"/>
+  <text x="452" y="260" class="m">2026-11-29</text>
+  <text x="452" y="281" class="s">un jour, sans heure : une échéance, une naissance.</text>
+
+  <text x="20" y="326" class="s">Pour un événement (une commande, un paiement) : timestamptz. Pour un jour métier (une date de livraison) : date.</text>
+  <text x="20" y="344" class="s">timestamp seul ne sert qu'à une heure locale voulue sans fuseau, comme « l'ouverture du magasin à 9 h ».</text>
+</svg>
