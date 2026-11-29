@@ -3,6 +3,7 @@ go 1.27.4
 use (
 	./exemples/argent
 	./exemples/coherence
+	./exemples/decouper
 	./exemples/erreurs-api
 	./exemples/evolution-api
 	./exemples/hexagonale

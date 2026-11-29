@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 258" width="860" height="258" role="img" aria-labelledby="titre">
+  <title id="titre">Le produit vu par trois contextes : le catalogue (titre, photos, prix), le stock (quantité, entrepôt), la livraison (poids, dimensions) ; ils ne partagent que l'identifiant</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <text x="430" y="26" text-anchor="middle" class="b">Un même mot, « produit », trois modèles</text>
+  <rect x="20" y="44" width="250" height="150" rx="6" class="acc"/>
+  <text x="36" y="70" class="b">Catalogue</text>
+  <text x="36" y="98" class="m">code : casque-a12</text>
+  <text x="36" y="120" class="s">titre, description</text>
+  <text x="36" y="142" class="s">photos, prix public</text>
+  <text x="36" y="164" class="s">catégories</text>
+  <rect x="305" y="44" width="250" height="150" rx="6" class="ok"/>
+  <text x="321" y="70" class="b">Stock</text>
+  <text x="321" y="98" class="m">code : casque-a12</text>
+  <text x="321" y="120" class="s">quantité disponible</text>
+  <text x="321" y="142" class="s">entrepôt, emplacement</text>
+  <text x="321" y="164" class="s">seuil de réapprovisionnement</text>
+  <rect x="590" y="44" width="250" height="150" rx="6" class="di"/>
+  <text x="606" y="70" class="b">Livraison</text>
+  <text x="606" y="98" class="m">code : casque-a12</text>
+  <text x="606" y="120" class="s">poids, dimensions</text>
+  <text x="606" y="142" class="s">fragile ou non</text>
+  <text x="606" y="164" class="s">transporteurs autorisés</text>
+  <text x="20" y="226" class="s">Chaque contexte possède son modèle et ses tables ; ils ne partagent que l'identifiant. Un « produit » unique avec toutes ces colonnes</text>
+  <text x="20" y="244" class="s">serait modifié par trois équipes pour trois raisons : c'est là que naissent les conflits, et c'est là qu'il faut couper.</text>
+</svg>
