@@ -2,6 +2,7 @@ baseURL: https://laurentpoirierfr.github.io/basic-knowledge/
 locale: fr-FR
 defaultContentLanguage: fr
 title: Basic Knowledge
+copyright: "© 2026 Laurent Poirier · texte sous licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr), code sous licence MIT"
 enableRobotsTXT: true
 enableGitInfo: true
 
