@@ -15,6 +15,7 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 - **I.3** [Transactions et isolation](donnees/transactions/)
 - **I.4** [Verrouillage optimiste ou pessimiste](donnees/verrouillage/)
 - **I.5** [Normalisation et dénormalisation](donnees/normalisation/)
+- **I.6** [Supprimer ou historiser](donnees/historisation/)
 
 **[Partie II — Échanges entre systèmes](echanges/)**
 

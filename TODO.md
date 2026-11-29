@@ -16,12 +16,8 @@ qui les utilise, avec un style clair et un style sombre.
 
 ## À faire
 
-Fil rouge : le paiement d'une commande dans la boutique.
-
-
 ### Partie I — Données et cohérence
 
-- [ ] **Supprimer ou historiser** : suppression logique, historique, tables temporelles, RGPD
 - [ ] **Le temps et l'argent** : `timestamptz`, fuseaux, date métier ; montants et arrondis
 - [ ] **Comment marche un index** : index composite, ordre des colonnes, index couvrant
 
@@ -93,4 +89,11 @@ Fil rouge : le paiement d'une commande dans la boutique.
   - [x] I.5.2 Dénormaliser : copie datée, colonne générée, déclencheur, vue matérialisée, projection
   - [x] I.5.3 Mesurer avant de dénormaliser : banc d'essai PostgreSQL
   - [x] Renuméroter la partie II (6 et 7)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Supprimer ou historiser** (chapitre I.6, `content/docs/donnees/historisation/`)
+  - [x] I.6.1 Tracer qui et quand : colonnes `cree`, `modifie`, `supprime` en `jsonb`, déclencheur
+  - [x] I.6.2 Supprimer, logiquement ou physiquement : vue, index partiel, RGPD, anonymisation
+  - [x] I.6.3 Historiser : table d'historique, état à une date, que choisir
+  - [x] Démonstration PostgreSQL 18
   - [x] Relecture, puis fusion dans `develop`

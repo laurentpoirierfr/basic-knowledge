@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="titre">
+  <title id="titre">L'application déclare l'utilisateur en début de transaction et modifie la fiche ; le déclencheur tracer() remplit les colonnes cree, modifie et supprime en jsonb</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .grille{stroke:#e5e7eb;stroke-width:1}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}
+      .ok{fill:#14532d;stroke:#4ade80}.ln{stroke:#9ca3af}.grille{stroke:#374151}
+    }
+  </style>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10" class="ln"/>
+    </marker>
+  </defs>
+
+  <!-- Application -->
+  <text x="20" y="24" class="b">Application (Bob, 10 h 15)</text>
+  <rect x="20" y="36" width="330" height="104" rx="4" class="box"/>
+  <text x="32" y="60"  class="m">BEGIN;</text>
+  <text x="32" y="80"  class="m">SET LOCAL app.utilisateur = 'bob';</text>
+  <text x="32" y="100" class="m">UPDATE client SET email = …;</text>
+  <text x="32" y="120" class="m">COMMIT;</text>
+
+  <!-- Déclencheur -->
+  <line x1="350" y1="88" x2="438" y2="88" class="ln" marker-end="url(#fleche)"/>
+  <rect x="440" y="36" width="400" height="114" rx="4" class="acc"/>
+  <text x="452" y="58" class="b">Déclencheur tracer(), avant l'écriture</text>
+  <text x="452" y="80" class="s">création : cree = trace(), modifie et supprime vides</text>
+  <text x="452" y="98" class="s">modification : cree inchangée, modifie = trace()</text>
+  <text x="452" y="116" class="s">suppression logique : supprime = trace()</text>
+  <text x="452" y="138" class="m">trace() = {"par": utilisateur(), "le": horloge()}</text>
+
+  <line x1="640" y1="150" x2="640" y2="180" class="ln" marker-end="url(#fleche)"/>
+
+  <!-- Ligne -->
+  <text x="20" y="196" class="b">La fiche en base</text>
+  <rect x="20" y="206" width="820" height="26" class="box" style="fill:none"/>
+  <text x="28"  y="224" class="m b">email</text>
+  <text x="204" y="224" class="m b">cree</text>
+  <text x="466" y="224" class="m b">modifie</text>
+  <text x="728" y="224" class="m b">supprime</text>
+  <rect x="198" y="232" width="256" height="40" class="ok"/>
+  <rect x="460" y="232" width="256" height="40" class="ok"/>
+  <rect x="20" y="232" width="820" height="40" class="box" style="fill:none"/>
+  <text x="28"  y="257" class="m">ana.durand@…</text>
+  <text x="204" y="250" class="m">{"par": "alice",</text>
+  <text x="204" y="266" class="m"> "le": "…T09:00:00+01:00"}</text>
+  <text x="466" y="250" class="m">{"par": "bob",</text>
+  <text x="466" y="266" class="m"> "le": "…T10:15:00+01:00"}</text>
+  <text x="728" y="257" class="m">NULL (active)</text>
+
+  <text x="20" y="300" class="s">L'application ne fournit que l'identité. Une écriture qui tente de modifier cree est corrigée par le déclencheur,</text>
+  <text x="20" y="318" class="s">et une écriture sans identité déclarée est refusée.</text>
+</svg>

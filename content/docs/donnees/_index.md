@@ -13,3 +13,4 @@ Comment modéliser les données, les identifier, et les garder justes quand plus
 - **I.3** [Transactions et isolation](transactions/) : ce que garantit vraiment une transaction, les anomalies de concurrence et leurs remèdes.
 - **I.4** [Verrouillage optimiste ou pessimiste](verrouillage/) : éviter qu'une modification en écrase une autre entre deux requêtes.
 - **I.5** [Normalisation et dénormalisation](normalisation/) : ranger chaque fait à un seul endroit, puis ajouter des copies mesurées.
+- **I.6** [Supprimer ou historiser](historisation/) : tracer qui et quand, supprimer sans perdre la trace, effacer quand il le faut.

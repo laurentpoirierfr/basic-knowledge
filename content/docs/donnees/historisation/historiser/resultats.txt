@@ -1,0 +1,70 @@
+=== 1. Sans utilisateur déclaré, la base refuse d'écrire
+ERROR:  app.utilisateur non défini : qui fait cette modification ?
+CONTEXT:  PL/pgSQL function utilisateur() line 5 at RAISE
+PL/pgSQL function tracer() line 4 at assignment
+
+=== 2. Alice crée la fiche à 9 h, Bob la modifie à 9 h 30 puis à 10 h 15
+-[ RECORD 1 ]-------------------------------------------------
+email    | ana.durand@exemple.fr
+nom      | Ana Martin-Durand
+cree     | {"le": "2026-11-29T09:00:00+01:00", "par": "alice"}
+modifie  | {"le": "2026-11-29T10:15:00+01:00", "par": "bob"}
+supprime | 
+
+
+=== 3. Alice supprime la fiche à 11 h : le DELETE devient une suppression logique
+         email         |                      supprime                       
+-----------------------+-----------------------------------------------------
+ ana.durand@exemple.fr | {"le": "2026-11-29T11:00:00+01:00", "par": "alice"}
+
+ clients_actifs 
+----------------
+              0
+
+
+=== 4. Ana revient à 11 h 05 avec le même e-mail : accepté, l'ancienne fiche est supprimée
+--- un second client actif avec le même e-mail est refusé
+ERROR:  duplicate key value violates unique constraint "client_email_actif"
+DETAIL:  Key (lower(email))=(ana.durand@exemple.fr) already exists.
+         email         |        nom        |          cree_le          | supprime 
+-----------------------+-------------------+---------------------------+----------
+ ana.durand@exemple.fr | Ana Martin-Durand | 2026-11-29T09:00:00+01:00 | t
+ ana.durand@exemple.fr | Ana Durand        | 2026-11-29T11:05:00+01:00 | f
+
+
+=== 5. L'historique de la première fiche, et son état à 10 h
+      operation      |  par  | heure |        nom        |         email         
+---------------------+-------+-------+-------------------+-----------------------
+ création            | alice | 09:00 | Ana Martin        | ana@exemple.fr
+ modification        | bob   | 09:30 | Ana Martin-Durand | ana@exemple.fr
+ modification        | bob   | 10:15 | Ana Martin-Durand | ana.durand@exemple.fr
+ suppression logique | alice | 11:00 | Ana Martin-Durand | ana.durand@exemple.fr
+
+               etat_a_10h               
+----------------------------------------
+ {                                     +
+     "le": "2026-11-29T09:30:00+01:00",+
+     "nom": "Ana Martin-Durand",       +
+     "par": "bob",                     +
+     "email": "ana@exemple.fr",        +
+     "operation": "modification"       +
+ }
+
+
+=== 6. Effacement RGPD de la première fiche, à 12 h
+ fiches_restantes 
+------------------
+                1
+
+      operation       |  par  | heure | donnees 
+----------------------+-------+-------+---------
+ création             | alice | 09:00 | 
+ modification         | bob   | 09:30 | 
+ modification         | bob   | 10:15 | 
+ suppression logique  | alice | 11:00 | 
+ suppression physique | dpo   | 12:00 | 
+
+ mentions_de_ana_martin 
+------------------------
+                      0
+

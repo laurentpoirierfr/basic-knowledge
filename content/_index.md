@@ -22,6 +22,7 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 - **I.3** [Transactions et isolation](docs/donnees/transactions/) : ce que garantit vraiment une transaction, les anomalies de concurrence et leurs remèdes, démontrés sur PostgreSQL.
 - **I.4** [Verrouillage optimiste ou pessimiste](docs/donnees/verrouillage/) : éviter qu'une modification en écrase une autre entre deux requêtes, avec `ETag`, `If-Match` et verrou d'édition.
 - **I.5** [Normalisation et dénormalisation](docs/donnees/normalisation/) : formes normales, copies dérivées, vue matérialisée ou déclencheur, mesurés sur PostgreSQL.
+- **I.6** [Supprimer ou historiser](docs/donnees/historisation/) : tracer qui crée, modifie et supprime, suppression logique ou physique, RGPD, table d'historique.
 
 ### Partie II — Échanges entre systèmes
 
