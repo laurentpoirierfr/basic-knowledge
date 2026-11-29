@@ -14,3 +14,4 @@ Comment des services qui communiquent par le réseau restent d'accord, alors que
 - **II.4** [Faire évoluer une API](evolution-api/) : changer le serveur sans que ses clients s'en aperçoivent.
 - **II.5** [Les erreurs d'API](erreurs-api/) : dire non clairement, sans rien révéler de l'intérieur.
 - **II.6** [Files de messages en pratique](files-messages/) : partitions et ordre par clé, groupes de consommateurs, au moins une fois, messages morts ; avec Redpanda.
+- **II.7** [Pagination et recherche](pagination/) : décalage ou curseur, tri stable, jeton opaque, et l'index qui sert filtre et tri.

@@ -21,7 +21,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie II — Échanges entre systèmes
 
-- [ ] **Pagination et recherche dans une API** (II.7) : par décalage ou par curseur, tri stable, filtres, et leurs effets sur les index
 
 ### Partie III — Architecture
 
@@ -212,4 +211,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] II.6.2 Consommer sans perdre ni doubler : position validée après traitement, déduplication
   - [x] II.6.3 Les messages qui échouent : message empoisonné, messages morts, relecture
   - [x] Démonstration Go, franz-go, Watermill et Redpanda (`exemples/files-messages`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Pagination et recherche dans une API** (chapitre II.7, `content/docs/echanges/pagination/`)
+  - [x] II.7.1 Par décalage : coût d'OFFSET, lignes répétées ou sautées
+  - [x] II.7.2 Par curseur : condition sur (cree_le, id), tri stable, jeton opaque
+  - [x] II.7.3 Filtres, tri et index : index composite, API Go avec jeton suivant
+  - [x] Démonstration Go et PostgreSQL 18 (`exemples/pagination`)
   - [x] Relecture, puis fusion dans `develop`

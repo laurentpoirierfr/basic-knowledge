@@ -64,6 +64,7 @@ Chaque démonstration se relance avec son script `demo.sh` (Docker ou Podman req
 - `exemples/evolution-api` : réponses modifiées lues par un client tolérant et un client strict (`go run .`) ;
 - `exemples/nommage` : conventions de nommage, expressions régulières et conversions testées (`go test ./...`), contrôle SQL (`controle.sql`) ;
 - `exemples/erreurs-api` : erreurs métier et techniques traduites en `problem+json` (`go run .`) ;
+- `exemples/pagination/demo.sh` : OFFSET ou curseur sur un million de lignes, doublons, tri stable, index composite, API à jeton ;
 - `exemples/files-messages/demo.sh` : Redpanda, partitions et clés, groupes de consommateurs, au moins une fois, message empoisonné avec Watermill ;
 - `exemples/migrations/demo.sh` : golang-migrate, index CONCURRENTLY, contrainte NOT VALID, file d'attente des verrous et lock_timeout, état dirty, étendre puis contracter ;
 - `exemples/tests/demo.sh` : tests pilotés par table, suite commune du dépôt (faux fidèle, faux naïf, PostgreSQL par testcontainers), tests de contrat ;

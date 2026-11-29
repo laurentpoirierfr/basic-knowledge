@@ -15,6 +15,7 @@ use (
 	./exemples/nommage
 	./exemples/observer
 	./exemples/outbox
+	./exemples/pagination
 	./exemples/resilience
 	./exemples/saga
 	./exemples/sync-async
