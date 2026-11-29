@@ -1,0 +1,29 @@
+=== 1. La clé choisit la partition : topic commandes, 3 partitions
+12 événements produits, dans l'ordre : c1 CREEE, c2 CREEE, c3 CREEE, c4 CREEE, c1 PAYEE, …
+partition 0 : 
+partition 1 : c2 CREEE, c2 PAYEE, c2 EXPEDIEE
+partition 2 : c1 CREEE, c3 CREEE, c4 CREEE, c1 PAYEE, c3 PAYEE, c4 PAYEE, c1 EXPEDIEE, c3 EXPEDIEE, c4 EXPEDIEE
+
+=== 2. Un groupe de consommateurs se partage les partitions
+1 consommateur(s) dans le groupe facturation : partitions par consommateur : A 3
+2 consommateur(s) dans le groupe facturation : partitions par consommateur : A 2, B 1
+3 consommateur(s) dans le groupe facturation : partitions par consommateur : A 1, B 1, C 1
+4 consommateur(s) dans le groupe facturation : partitions par consommateur : A 1, B 1, C 1, D 0
+
+=== 3. Au moins une fois : un consommateur tombe avant de valider sa position
+le premier consommateur traite les messages 1 à 10, valide sa position après le 6e, puis tombe
+le second reprend à la position validée : messages reçus au total 14
+débits du consommateur naïf          : 14, dont 4 en double
+débits avec déduplication par id     : 10
+
+=== 4. Un message empoisonné (Watermill : routeur, Retry, PoisonQueue)
+6 expéditions publiées ; la 3e est illisible : {"commande": c3
+Retry seul         : 2 expédiés, c3 essayé plus de 30 fois, c4 à c6 bloqués derrière lui
+PoisonQueue, Retry : 5 expédiés ([c1 c2 c4 c5 c6]), c3 essayé 3 fois puis mis de côté
+dans expeditions.morts : {"commande": c3
+  reason_poisoned  : message illisible : invalid character 'c' looking for beginning of value
+  topic_poisoned   : expeditions
+  handler_poisoned : expedier
+
+=== 5. Relire l'historique
+un nouveau groupe, statistiques, démarre au début du topic commandes : 12 événements relus, 4 commandes payées

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="860" height="250" role="img" aria-labelledby="titre">
+  <title id="titre">Au moins une fois : le premier consommateur traite dix messages et ne valide sa position qu'après le sixième, puis tombe ; le second reprend à la position 6 et relit quatre messages</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <text x="20" y="26" class="b">Partition de paiements : la position validée du groupe comptabilite</text>
+  <rect x="60" y="44" width="64" height="34" rx="3" class="ok"/><text x="92" y="66" text-anchor="middle" class="s">evt-01</text>
+  <rect x="132" y="44" width="64" height="34" rx="3" class="ok"/><text x="164" y="66" text-anchor="middle" class="s">evt-02</text>
+  <rect x="204" y="44" width="64" height="34" rx="3" class="ok"/><text x="236" y="66" text-anchor="middle" class="s">evt-03</text>
+  <rect x="276" y="44" width="64" height="34" rx="3" class="ok"/><text x="308" y="66" text-anchor="middle" class="s">evt-04</text>
+  <rect x="348" y="44" width="64" height="34" rx="3" class="ok"/><text x="380" y="66" text-anchor="middle" class="s">evt-05</text>
+  <rect x="420" y="44" width="64" height="34" rx="3" class="ok"/><text x="452" y="66" text-anchor="middle" class="s">evt-06</text>
+  <rect x="492" y="44" width="64" height="34" rx="3" class="di"/><text x="524" y="66" text-anchor="middle" class="s">evt-07</text>
+  <rect x="564" y="44" width="64" height="34" rx="3" class="di"/><text x="596" y="66" text-anchor="middle" class="s">evt-08</text>
+  <rect x="636" y="44" width="64" height="34" rx="3" class="di"/><text x="668" y="66" text-anchor="middle" class="s">evt-09</text>
+  <rect x="708" y="44" width="64" height="34" rx="3" class="di"/><text x="740" y="66" text-anchor="middle" class="s">evt-10</text>
+  <line x1="491" y1="36" x2="491" y2="140" class="ln"/><text x="497" y="134" class="s">position validée : 6</text>
+  <text x="20" y="110" class="s">premier :</text><text x="60" y="110" class="s"></text><line x1="90" y1="104" x2="772" y2="104" class="ln" marker-end="url(#f)"/><text x="780" y="108" class="s">tombe</text>
+  <text x="20" y="166" class="s">second :</text><line x1="492" y1="160" x2="772" y2="160" class="ln" marker-end="url(#f)"/><text x="500" y="182" class="s">relit evt-07 à evt-10 : 4 doublons</text>
+  <text x="20" y="218" class="s">Le premier a traité les dix messages, mais n'a validé sa position qu'après le sixième. Le second reprend à cette position :</text>
+  <text x="20" y="236" class="s">rien n'est perdu, mais quatre messages sont traités deux fois. C'est la livraison « au moins une fois » : le consommateur doit dédupliquer.</text>
+</svg>
