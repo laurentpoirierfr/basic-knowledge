@@ -28,6 +28,7 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 - **II.4** [Faire évoluer une API](echanges/evolution-api/)
 - **II.5** [Les erreurs d'API](echanges/erreurs-api/)
 - **II.6** [Files de messages en pratique](echanges/files-messages/)
+- **II.7** [Pagination et recherche](echanges/pagination/)
 
 **[Partie III — Architecture](architecture/)**
 

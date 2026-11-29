@@ -35,6 +35,7 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 - **II.4** [Faire évoluer une API](docs/echanges/evolution-api/) : ce qui casse un client, élargir puis restreindre, versionner, déprécier et retirer.
 - **II.5** [Les erreurs d'API](docs/echanges/erreurs-api/) : codes HTTP, format `problem+json`, erreurs métier ou techniques, journal et corrélation, gRPC.
 - **II.6** [Files de messages en pratique](docs/echanges/files-messages/) : le journal partitionné, l'ordre par clé, les groupes de consommateurs, la position validée et la déduplication, le message empoisonné et la file des messages morts, sur Redpanda avec franz-go et Watermill.
+- **II.7** [Pagination et recherche dans une API](docs/echanges/pagination/) : ce que coûte `OFFSET`, la pagination par curseur et son jeton opaque, le tri stable, l'index composite, mesurés sur un million de commandes.
 
 ### Partie III — Architecture
 

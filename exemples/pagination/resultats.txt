@@ -1,0 +1,27 @@
+=== 1 et 2. Afficher une page de 20 commandes, les plus récentes d'abord
+page   | OFFSET : lignes lues, durée           | curseur : lignes lues, durée
+     1 |        20 lignes, moins de 1 ms        |  20 lignes, moins de 1 ms
+  1000 |     20000 lignes, environ 4 ms         |  20 lignes, moins de 1 ms
+ 25000 |    500000 lignes, environ 109 ms       |  20 lignes, moins de 1 ms
+ 50000 |   1000000 lignes, environ 187 ms       |  20 lignes, moins de 1 ms
+
+=== 3. Une commande arrive entre deux pages
+Ana lit la page 1 ; une nouvelle commande arrive ; Ana demande la page 2
+OFFSET 20 : la page 2 commence par 999981, déjà vue en page 1 ; commandes en double : 1
+curseur   : la page 2 commence par 999980, la suivante ; commandes en double : 0
+
+=== 4. Un tri sans départage
+50 commandes importées par lots : trois commandes par minute, même cree_le
+curseur sur cree_le seul       : 48 commandes parcourues
+curseur sur (cree_le, id)      : 50 commandes parcourues
+
+=== 5. Filtrer par client : 20 commandes de client-42, les plus récentes
+index (cree_le DESC, id DESC)         : Index Scan commande_cree_le_idx, 99959 lignes lues, environ 11 ms
+index (client, cree_le DESC, id DESC) : Index Only Scan commande_client_cree_le_idx, 20 lignes lues, moins de 1 ms
+
+=== 6. Une API qui pagine par jeton
+GET /commandes?client=client-42&limite=50
+  → 50 commandes, "suivant": "eyJjIjoiMjAyNi0wOS0xOFQxMDoyMTowMFoiLCJpIjo3NTAwNDJ9"
+  le jeton décodé : {"c":"2026-09-18T10:21:00Z","i":750042}
+parcours complet : 4 pages, 200 commandes, la dernière page sans "suivant"
+GET …&apres=pas-un-jeton → 400 curseur invalide
