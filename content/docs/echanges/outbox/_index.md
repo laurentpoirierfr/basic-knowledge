@@ -1,7 +1,7 @@
 ---
 title: "II.2 Le pattern outbox"
 bookCollapseSection: true
-weight: 6
+weight: 2
 aliases:
   - /docs/outbox/
 ---

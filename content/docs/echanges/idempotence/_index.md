@@ -1,7 +1,7 @@
 ---
 title: "II.1 Idempotence et rejeux"
 bookCollapseSection: true
-weight: 5
+weight: 1
 aliases:
   - /docs/idempotence/
 ---
