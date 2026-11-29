@@ -1,0 +1,65 @@
+=== 1. Le domaine : un test piloté par table
+--- PASS: TestCalculer
+    --- PASS: TestCalculer/sous_le_franco
+    --- PASS: TestCalculer/pile_au_franco
+    --- PASS: TestCalculer/au-dessus_du_franco
+    --- PASS: TestCalculer/la_remise_fait_repasser_sous_le_franco
+    --- PASS: TestCalculer/remise_arrondie_au_centime_inférieur
+    --- PASS: TestCalculer/code_inconnu
+ok  	commande
+
+=== 2. La même suite contre trois dépôts : faux fidèle, faux naïf, PostgreSQL
+--- PASS: TestMemoire
+    --- PASS: TestMemoire/enregistrer_puis_trouver
+    --- PASS: TestMemoire/une_commande_absente_est_introuvable
+    --- PASS: TestMemoire/un_rejeu_est_refusé_et_ne_remplace_rien
+    --- PASS: TestMemoire/un_total_négatif_est_refusé
+    depot_test.go:31: erreur <nil>, attendu ErrIntrouvable
+    depot_test.go:39: erreur <nil>, attendu ErrDejaEnregistree
+    depot_test.go:42: la commande d'ana a été remplacée par celle de bob
+    depot_test.go:48: erreur <nil>, attendu ErrInvalide
+--- FAIL: TestNaif
+    --- PASS: TestNaif/enregistrer_puis_trouver
+    --- FAIL: TestNaif/une_commande_absente_est_introuvable
+    --- FAIL: TestNaif/un_rejeu_est_refusé_et_ne_remplace_rien
+    --- FAIL: TestNaif/un_total_négatif_est_refusé
+--- PASS: TestPostgres
+    --- PASS: TestPostgres/enregistrer_puis_trouver
+    --- PASS: TestPostgres/une_commande_absente_est_introuvable
+    --- PASS: TestPostgres/un_rejeu_est_refusé_et_ne_remplace_rien
+    --- PASS: TestPostgres/un_total_négatif_est_refusé
+FAIL
+FAIL	depot
+FAIL
+
+=== 3. Le contrat boutique → paiement
+--- PASS: TestClientSelonLeContrat
+    --- PASS: TestClientSelonLeContrat/un_paiement_accepté
+    --- PASS: TestClientSelonLeContrat/une_carte_refusée
+ok  	boutique
+--- PASS: TestPaiementAccepte
+--- PASS: TestContratBoutique
+    --- PASS: TestContratBoutique/un_paiement_accepté
+    --- PASS: TestContratBoutique/une_carte_refusée
+ok  	paiement
+
+=== 4. Le paiement renomme « statut » en « etat »
+--- PASS: TestClientSelonLeContrat
+    --- PASS: TestClientSelonLeContrat/un_paiement_accepté
+    --- PASS: TestClientSelonLeContrat/une_carte_refusée
+ok  	boutique
+--- PASS: TestPaiementAccepte
+    paiement_test.go:38: contrat de boutique non respecté : champ "statut" absent
+    paiement_test.go:38: contrat de boutique non respecté : champ "statut" absent
+--- FAIL: TestContratBoutique
+    --- FAIL: TestContratBoutique/un_paiement_accepté
+    --- FAIL: TestContratBoutique/une_carte_refusée
+FAIL
+FAIL	paiement
+FAIL
+
+=== 5. Ce que coûte chaque étage (durées arrondies, variables d'une machine à l'autre)
+domaine (6 cas)                       : moins de 0,01 s
+dépôt en mémoire (4 cas)              : moins de 0,01 s
+contrat côté fournisseur (2 cas)      : moins de 0,01 s
+dépôt PostgreSQL en conteneur (4 cas) : environ 3 s, démarrage du conteneur compris

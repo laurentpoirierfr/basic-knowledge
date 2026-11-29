@@ -37,6 +37,7 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 - **III.6** [Authentification et autorisation](architecture/authentification/)
 - **III.7** [Observer un système](architecture/observer/)
 - **III.8** [Résilience](architecture/resilience/)
+- **III.9** [Tester un système](architecture/tests/)
 
 **[Annexes](annexes/)**
 
