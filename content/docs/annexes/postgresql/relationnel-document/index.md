@@ -106,3 +106,5 @@ ALTER TABLE produit ADD COLUMN electrique boolean
 - **L'optimiseur voit mal l'intérieur des documents.** Il n'a pas de statistiques par clé, et ses estimations y sont plus grossières que sur des colonnes.
 - **Le schéma n'est pas vérifié.** Rien n'empêche d'écrire `"electrique": "oui"` dans un produit et `true` dans un autre. Il faut des contraintes `CHECK`, ou une validation par l'application.
 - **Pas de clé étrangère vers l'intérieur d'un document.** Le `produitId` d'une ligne imbriquée n'est vérifié par rien, comme dans toute base document.
+
+Un exemple complet, avec une table qui ne contient qu'un document, ses index et ses requêtes, puis le code Go généré par sqlc : [page A.5](../jsonb/) et [page A.6](../jsonb-go/).

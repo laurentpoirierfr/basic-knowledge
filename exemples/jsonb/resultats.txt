@@ -1,0 +1,57 @@
+
+=== 1. Lire un produit : data arrive décodé dans une structure Go
+p-moulin-electrique : Moulin à café électrique, 12900 centimes, caractéristiques map[electrique:true meule:acier puissance_w:150]
+
+=== 2. Égalité et tri sur des propriétés : les 3 moulins les moins chers
+g-020000 : Article 20000, 100 centimes
+g-040000 : Article 40000, 100 centimes
+g-060000 : Article 60000, 100 centimes
+--- plan :
+    Limit
+      ->  Index Scan using produit_categorie_prix on produit
+            Index Cond: ((data ->> 'categorie'::text) = 'moulins'::text)
+
+=== 3. Contenance : les produits à meule céramique
+p-moulin-manuel : Moulin à café manuel
+--- plan :
+    Bitmap Heap Scan on produit
+      Recheck Cond: (data @> '{"caracteristiques": {"meule": "céramique"}}'::jsonb)
+      ->  Bitmap Index Scan on produit_data
+            Index Cond: (data @> '{"caracteristiques": {"meule": "céramique"}}'::jsonb)
+
+=== 4. Chemin SQL/JSON : les produits de plus de 140 W
+p-moulin-electrique : Moulin à café électrique
+--- plan :
+    Gather
+      Workers Planned: 2
+      ->  Parallel Seq Scan on produit
+            Filter: (data @@ '($."caracteristiques"."puissance_w" > 140)'::jsonpath)
+--- plan, un chemin avec une égalité (== constante) :
+    Bitmap Heap Scan on produit
+      Recheck Cond: (data @@ '($."caracteristiques"."meule" == "céramique")'::jsonpath)
+      ->  Bitmap Index Scan on produit_data
+            Index Cond: (data @@ '($."caracteristiques"."meule" == "céramique")'::jsonpath)
+
+=== 5. Intervalle sur une propriété : index d'expression
+p-moulin-electrique : Moulin à café électrique, 150 W
+--- plan :
+    Index Scan using produit_puissance on produit
+      Index Cond: ((((data -> 'caracteristiques'::text) ->> 'puissance_w'::text))::integer > 140)
+
+=== 6. Modifier une propriété, ajouter une étiquette deux fois
+ModifierPrix : 1 ligne modifiée
+AjouterEtiquette(promo) : 1 ligne modifiée
+AjouterEtiquette(promo) : 0 ligne modifiée
+p-moulin-manuel : 3490 centimes, étiquettes [promo]
+
+=== 7. Contraintes : un EAN déjà pris, un produit sans catégorie
+même EAN, refusé : produit_ean (23505)
+un produit sans catégorie, refusé : produit_data_valide
+un document sans la clé categorie, refusé : produit_data_valide
+
+=== 8. Agréger sur des propriétés
+accessoires   40000 produits, de   103 à 20098 centimes
+cafetieres    40001 produits, de   102 à 20097 centimes
+filtres       40001 produits, de   104 à 20099 centimes
+moulins       40002 produits, de   100 à 20095 centimes
+tasses        40000 produits, de   101 à 20096 centimes

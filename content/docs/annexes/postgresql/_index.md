@@ -18,3 +18,5 @@ Cette annexe explique pourquoi l'équipe peut partir de PostgreSQL par défaut, 
 2. [Relationnel et document](relationnel-document/) : `jsonb` dans la même base que les tables, et comment répartir les données entre les deux.
 3. [Une base, plusieurs usages](polyvalence/) : recherche plein texte, file de tâches, contraintes d'exclusion, géospatial, vecteurs, séries temporelles. Chaque usage natif est démontré sur PostgreSQL 18.
 4. [Limites](limites/) : ce que PostgreSQL fait mal, et quand un autre outil se justifie.
+5. [Le `jsonb` en pratique](jsonb/) : une table `(id, data jsonb)`, des index sur les propriétés du document, des requêtes filtrées et leurs plans.
+6. [Le `jsonb` en Go avec sqlc](jsonb-go/) : les requêtes en SQL, le code Go généré, et le document décodé dans une structure.
