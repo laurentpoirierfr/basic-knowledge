@@ -36,6 +36,7 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 ### Annexes
 
 - **A** [PostgreSQL, l'outil de ce livre](docs/annexes/postgresql/) : relationnel et document dans la même base, recherche, files de tâches, extensions, et ses limites.
+- **B** [Conventions de nommage](docs/annexes/nommage/) : tables, colonnes, URL, champs, messages, code et outillage ; du modèle UML aux ressources REST ; expressions régulières et conversions en Go.
 
 Le sommaire est toujours visible dans la marge de gauche : un clic sur une partie l'ouvre, et les liens
 en bas de page mènent au chapitre précédent ou suivant.

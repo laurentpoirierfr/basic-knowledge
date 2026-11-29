@@ -29,3 +29,4 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 **[Annexes](annexes/)**
 
 - **A** [PostgreSQL, l'outil de ce livre](annexes/postgresql/)
+- **B** [Conventions de nommage](annexes/nommage/)
