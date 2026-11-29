@@ -44,6 +44,7 @@
     {{- /* pdf/construit.sh passe la version par HUGO_PARAMS_VERSION. */}}
     Version {{ .Site.Params.version | default "de développement" }} · {{ now.Format "2006-01-02" }}
     {{- with .Site.Params.enLigne }} · en ligne : {{ . }}{{ end }}
+    {{- with .Site.Copyright }}<br>{{ $.RenderString . }}{{ end }}
   </p>
 </section>
 

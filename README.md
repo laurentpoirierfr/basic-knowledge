@@ -74,3 +74,11 @@ hugo mod tidy
 ## Déploiement
 
 Chaque push sur `main` déclenche le workflow `.github/workflows/pages.yml`, qui construit le site et le publie sur GitHub Pages.
+
+## Licence
+
+© 2026 Laurent Poirier. Le livre (textes, schémas, site, PDF) est sous
+licence [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.fr) :
+lecture et partage libres en citant l'auteur, mais **aucun usage commercial ni
+version modifiée sans autorisation de l'auteur**. Le code est sous licence MIT.
+Détails dans [`LICENSE.md`](LICENSE.md).
