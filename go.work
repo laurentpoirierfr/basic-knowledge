@@ -2,6 +2,7 @@ go 1.27.4
 
 use (
 	./exemples/argent
+	./exemples/erreurs-api
 	./exemples/evolution-api
 	./exemples/jsonb
 	./exemples/nommage

@@ -21,7 +21,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie II — Échanges entre systèmes
 
-- [ ] **Les erreurs d'API** : codes HTTP, `problem+json`, erreur métier ou technique
 
 ### Partie III — Architecture
 
@@ -134,4 +133,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] B.3 Formats et messages : JSON, XML, en-têtes, Protobuf, GraphQL, événements, sujets
   - [x] B.4 Code et outillage : Go, environnement, Kubernetes, images, métriques, git
   - [x] B.5 Vérifier et convertir : expressions régulières et conversions Go testées, requête SQL
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Les erreurs d'API** (chapitre II.5, `content/docs/echanges/erreurs-api/`)
+  - [x] II.5.1 Les codes HTTP : familles, faute, rejeu, erreurs classiques
+  - [x] II.5.2 problem+json (RFC 9457) : type, titre, détail, erreurs par champ, fuites
+  - [x] II.5.3 Erreur métier ou technique : modèle Go, traduction unique, journal, gRPC
+  - [x] Démonstration Go (`exemples/erreurs-api`)
   - [x] Relecture, puis fusion dans `develop`

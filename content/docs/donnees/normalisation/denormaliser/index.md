@@ -91,7 +91,7 @@ Dernière étape : la copie vit hors de la transaction, voire hors de la base. C
 
 C'est le principe de la séparation commande-requête (CQRS) : le modèle normalisé reçoit les écritures, et des modèles de lecture, chacun taillé pour un écran, sont alimentés par les événements.
 
-- **La copie est en retard** de quelques secondes : c'est la cohérence à terme, objet d'un prochain chapitre.
+- **La copie est en retard** de quelques secondes : c'est la cohérence à terme, objet d'un chapitre à venir de la partie III.
 - **Les écritures ne paient presque rien** : seulement l'insertion de l'événement dans la table outbox.
 - **La projection se reconstruit** en rejouant les événements depuis le début, ou en la recalculant depuis la source.
 - **Le consommateur doit être idempotent**, puisque la livraison est « au moins une fois » ([chapitre II.1](../../../echanges/idempotence/)).

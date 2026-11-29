@@ -32,6 +32,7 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 - **II.2** [Le pattern outbox](docs/echanges/outbox/) : prévenir les autres services sans perdre d'événement, relais, ordre et déduplication, démontré en Go.
 - **II.3** [Synchrone ou asynchrone](docs/echanges/sync-async/) : appel ou message, commande ou événement, qui dépend de qui, et ce que coûte chaque choix, simulé en Go.
 - **II.4** [Faire évoluer une API](docs/echanges/evolution-api/) : ce qui casse un client, élargir puis restreindre, versionner, déprécier et retirer.
+- **II.5** [Les erreurs d'API](docs/echanges/erreurs-api/) : codes HTTP, format `problem+json`, erreurs métier ou techniques, journal et corrélation, gRPC.
 
 ### Annexes
 

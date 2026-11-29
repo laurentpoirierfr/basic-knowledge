@@ -11,7 +11,7 @@ Une application ne se contente pas de tables. Il faut chercher des produits par 
 
 ![PostgreSQL au centre de huit usages : relationnel, document, plein texte et file de tâches fournis avec la base ; géospatial, vecteurs et tâches planifiées par extension ; séries temporelles dans les deux cas](usages.svg)
 
-L'avantage n'est pas seulement d'avoir un outil de moins. **Tout ce qui est dans PostgreSQL partage ses transactions.** Une commande et la tâche qui enverra son e-mail de confirmation sont validées ensemble, ou pas du tout. Avec une file de messages séparée, il faut un mécanisme de plus pour garantir cela : c'est le pattern outbox, objet d'un prochain chapitre.
+L'avantage n'est pas seulement d'avoir un outil de moins. **Tout ce qui est dans PostgreSQL partage ses transactions.** Une commande et la tâche qui enverra son e-mail de confirmation sont validées ensemble, ou pas du tout. Avec une file de messages séparée, il faut un mécanisme de plus pour garantir cela : c'est le pattern outbox du [chapitre II.2](../../../echanges/outbox/).
 
 Les usages natifs ci-dessous sont démontrés par [`demo.sh`](demo.sh) et [`demo.sql`](demo.sql) sur PostgreSQL 18. La sortie complète est dans [`resultats.txt`](resultats.txt).
 

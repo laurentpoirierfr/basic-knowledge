@@ -114,4 +114,4 @@ INSERT INTO message_traite (message_id) VALUES ($1) ON CONFLICT DO NOTHING;
 -- 0 ligne insérée : déjà traité, on accuse réception sans rien refaire
 ```
 
-Livraison au moins une fois, plus déduplication dans la même transaction que l'effet : le résultat se comporte comme une livraison **exactement une fois**. C'est le principe sur lequel repose le pattern outbox, objet d'un prochain chapitre.
+Livraison au moins une fois, plus déduplication dans la même transaction que l'effet : le résultat se comporte comme une livraison **exactement une fois**. C'est le principe sur lequel repose le pattern outbox du [chapitre II.2](../../outbox/).

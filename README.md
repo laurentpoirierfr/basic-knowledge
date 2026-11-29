@@ -63,6 +63,7 @@ Chaque démonstration se relance avec son script `demo.sh` (Docker ou Podman req
 - `exemples/sync-async` : 10 000 paiements simulés, synchrone ou asynchrone (`go run .`, sans conteneur) ;
 - `exemples/evolution-api` : réponses modifiées lues par un client tolérant et un client strict (`go run .`) ;
 - `exemples/nommage` : conventions de nommage, expressions régulières et conversions testées (`go test ./...`), contrôle SQL (`controle.sql`) ;
+- `exemples/erreurs-api` : erreurs métier et techniques traduites en `problem+json` (`go run .`) ;
 - `exemples/argent/demo.sh` : montants en centimes, arrondis, TVA et répartition, programme Go sans conteneur ;
 - `content/docs/annexes/postgresql/polyvalence/demo.sh` : usages de PostgreSQL ;
 - `content/docs/echanges/idempotence/cle/demo.sh` : clé d'idempotence ;

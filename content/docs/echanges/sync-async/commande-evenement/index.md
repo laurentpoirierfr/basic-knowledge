@@ -48,7 +48,7 @@ Un message nommé comme un événement mais traité comme une commande (« `Comm
 Deux écoles s'opposent, et un même système mélange souvent les deux :
 
 - **l'événement léger** ne contient que l'essentiel : `{"commande": "c42"}`. L'abonné rappelle la boutique pour obtenir le détail. Simple, mais il recrée un appel synchrone, et un couplage.
-- **l'événement complet** contient ce dont les abonnés ont besoin : les lignes, l'adresse, les montants. L'abonné est autonome, mais le format de l'événement devient un contrat à faire évoluer avec soin (chapitre à venir sur l'évolution des API).
+- **l'événement complet** contient ce dont les abonnés ont besoin : les lignes, l'adresse, les montants. L'abonné est autonome, mais le format de l'événement devient un contrat à faire évoluer avec soin ([chapitre II.4](../../evolution-api/)).
 
 Dans tous les cas, l'événement porte un **identifiant unique**, qui sert aux abonnés à dédupliquer ([chapitre II.1](../../idempotence/cle/)), et la **date** à laquelle le fait s'est produit.
 
