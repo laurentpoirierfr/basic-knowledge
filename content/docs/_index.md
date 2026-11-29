@@ -16,6 +16,7 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 - **I.4** [Verrouillage optimiste ou pessimiste](donnees/verrouillage/)
 - **I.5** [Normalisation et dénormalisation](donnees/normalisation/)
 - **I.6** [Supprimer ou historiser](donnees/historisation/)
+- **I.7** [Le temps et l'argent](donnees/temps-argent/)
 
 **[Partie II — Échanges entre systèmes](echanges/)**
 

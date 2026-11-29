@@ -18,7 +18,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie I — Données et cohérence
 
-- [ ] **Le temps et l'argent** : `timestamptz`, fuseaux, date métier ; montants et arrondis
 - [ ] **Comment marche un index** : index composite, ordre des colonnes, index couvrant
 
 ### Partie II — Échanges entre systèmes
@@ -96,4 +95,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] I.6.2 Supprimer, logiquement ou physiquement : vue, index partiel, RGPD, anonymisation
   - [x] I.6.3 Historiser : table d'historique, état à une date, que choisir
   - [x] Démonstration PostgreSQL 18
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Le temps et l'argent** (chapitre I.7, `content/docs/donnees/temps-argent/`)
+  - [x] I.7.1 Un instant ou une date : `timestamptz`, `timestamp`, `date`
+  - [x] I.7.2 Fuseaux et dates métier : minuit, heure d'été, intervalles
+  - [x] I.7.3 L'argent : `numeric` ou centimes, arrondis, répartition
+  - [x] Démonstrations : PostgreSQL 18 (temps), Go (argent, `exemples/argent`)
   - [x] Relecture, puis fusion dans `develop`

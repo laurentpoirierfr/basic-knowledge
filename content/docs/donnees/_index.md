@@ -14,3 +14,4 @@ Comment modéliser les données, les identifier, et les garder justes quand plus
 - **I.4** [Verrouillage optimiste ou pessimiste](verrouillage/) : éviter qu'une modification en écrase une autre entre deux requêtes.
 - **I.5** [Normalisation et dénormalisation](normalisation/) : ranger chaque fait à un seul endroit, puis ajouter des copies mesurées.
 - **I.6** [Supprimer ou historiser](historisation/) : tracer qui et quand, supprimer sans perdre la trace, effacer quand il le faut.
+- **I.7** [Le temps et l'argent](temps-argent/) : un instant n'est pas une date, un jour n'est pas 24 heures, un montant n'est pas un `float`.

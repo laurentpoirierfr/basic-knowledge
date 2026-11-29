@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="860" height="250" role="img" aria-labelledby="titre">
+  <title id="titre">Répartir une remise de 10 € sur trois lignes : la division naïve donne 3 × 3,33 € et perd un centime ; la méthode des plus grands restes donne 3,34 € + 3,33 € + 3,33 €</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .part{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .plus{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .trou{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2;stroke-dasharray:4 3}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .part{fill:#0c4a6e;stroke:#7dd3fc}.plus{fill:#14532d;stroke:#4ade80}.trou{fill:#7c2d12;stroke:#fb923c}
+    }
+  </style>
+  <text x="20" y="30" class="b">Division naïve : 1 000 centimes ÷ 3</text>
+  <rect x="20" y="42" width="180" height="40" rx="3" class="part"/>
+  <text x="110" y="67" text-anchor="middle" class="m">3,33 €</text>
+  <rect x="204" y="42" width="180" height="40" rx="3" class="part"/>
+  <text x="294" y="67" text-anchor="middle" class="m">3,33 €</text>
+  <rect x="388" y="42" width="180" height="40" rx="3" class="part"/>
+  <text x="478" y="67" text-anchor="middle" class="m">3,33 €</text>
+  <rect x="572" y="42" width="44" height="40" rx="3" class="trou"/>
+  <text x="594" y="67" text-anchor="middle" class="m">0,01</text>
+  <text x="628" y="67" class="s">= 9,99 € : un centime perdu</text>
+  <text x="20" y="120" class="b">Plus grands restes : chacun 333, puis le centime restant au plus grand reste</text>
+  <rect x="20" y="132" width="184" height="40" rx="3" class="plus"/>
+  <text x="112" y="157" text-anchor="middle" class="m">3,34 €</text>
+  <rect x="208" y="132" width="180" height="40" rx="3" class="part"/>
+  <text x="298" y="157" text-anchor="middle" class="m">3,33 €</text>
+  <rect x="392" y="132" width="180" height="40" rx="3" class="part"/>
+  <text x="482" y="157" text-anchor="middle" class="m">3,33 €</text>
+  <text x="584" y="157" class="s">= 10,00 €</text>
+  <text x="20" y="214" class="s">Le centime oublié se retrouve sur la facture : remise affichée 10,00 €, somme des lignes 9,99 €.</text>
+  <text x="20" y="232" class="s">(Le centime est grossi pour être visible.)</text>
+</svg>
