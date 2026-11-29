@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 500" width="860" height="500" role="img" aria-labelledby="titre">
+  <title id="titre">Du diagramme de classes de la boutique à l'arbre des ressources REST : chaque classe devient une collection, la composition une sous-ressource, l'agrégation un lien, l'opération annuler une ressource</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.3}
+    .lien{fill:none;stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 3}
+    .ink{fill:#374151}
+    .hol{fill:#fff;stroke:#374151;stroke-width:1.3}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box,.hol{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.ok{fill:#14532d;stroke:#4ade80}
+      .di{fill:#78350f;stroke:#fbbf24}.ln{stroke:#9ca3af}.lien{stroke:#4b5563}.ink{fill:#9ca3af}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <text x="20" y="24" class="b">Modèle UML</text>
+  <text x="420" y="24" class="b">Ressources REST</text>
+  <rect x="20" y="40" width="160" height="68" class="box"/>
+  <text x="100.0" y="58" text-anchor="middle" class="b">Client</text>
+  <line x1="20" y1="66" x2="180" y2="66" class="ln"/>
+  <text x="28" y="82" class="m">email</text>
+  <text x="28" y="100" class="m">nomComplet</text>
+  <rect x="220" y="40" width="170" height="86" class="box"/>
+  <text x="305.0" y="58" text-anchor="middle" class="b">Commande</text>
+  <line x1="220" y1="66" x2="390" y2="66" class="ln"/>
+  <text x="228" y="82" class="m">passeeLe</text>
+  <text x="228" y="100" class="m">statut</text>
+  <text x="228" y="118" class="m">annuler()</text>
+  <rect x="220" y="190" width="170" height="68" class="box"/>
+  <text x="305.0" y="208" text-anchor="middle" class="b">LigneDeCommande</text>
+  <line x1="220" y1="216" x2="390" y2="216" class="ln"/>
+  <text x="228" y="232" class="m">numero</text>
+  <text x="228" y="250" class="m">prixUnitaire</text>
+  <rect x="20" y="190" width="160" height="50" class="box"/>
+  <text x="100.0" y="208" text-anchor="middle" class="b">PointRelais</text>
+  <line x1="20" y1="216" x2="180" y2="216" class="ln"/>
+  <text x="28" y="232" class="m">codePostal</text>
+  <rect x="20" y="320" width="160" height="68" class="box"/>
+  <text x="100.0" y="338" text-anchor="middle" class="b">Produit</text>
+  <line x1="20" y1="346" x2="180" y2="346" class="ln"/>
+  <text x="28" y="362" class="m">libelle</text>
+  <text x="28" y="380" class="m">prixCentimes</text>
+  <rect x="220" y="320" width="170" height="50" class="box"/>
+  <text x="305.0" y="338" text-anchor="middle" class="b">Categorie</text>
+  <line x1="220" y1="346" x2="390" y2="346" class="ln"/>
+  <text x="228" y="362" class="m">nom</text>
+  <line x1="180" y1="70" x2="220" y2="70" class="ln"/>
+  <polygon points="300,120 307,131 300,142 293,131" class="ink"/>
+  <line x1="300" y1="142" x2="300" y2="190" class="ln"/>
+  <path d="M260,256 V290 H100 V318" class="ln" marker-end="url(#f)"/>
+  <polygon points="220,345 209,352 198,345 209,338" class="hol"/>
+  <line x1="198" y1="345" x2="180" y2="345" class="ln"/>
+      <line x1="100" y1="106" x2="100" y2="188" class="lien"/>
+  <text x="106" y="160" class="s">préfère</text>
+  <rect x="420" y="40" width="420" height="40" rx="3" class="box"/>
+  <text x="430" y="57" class="m">/clients/{clientId}</text>
+  <text x="430" y="73" class="s">Client</text>
+  <rect x="420" y="90" width="420" height="40" rx="3" class="box"/>
+  <text x="430" y="107" class="m">/clients/{clientId}/commandes</text>
+  <text x="430" y="123" class="s">association : une vue filtrée</text>
+  <rect x="420" y="140" width="420" height="40" rx="3" class="acc"/>
+  <text x="430" y="157" class="m">/commandes/{commandeId}</text>
+  <text x="430" y="173" class="s">Commande</text>
+  <rect x="420" y="190" width="420" height="40" rx="3" class="acc"/>
+  <text x="430" y="207" class="m">/commandes/{commandeId}/lignes/{numero}</text>
+  <text x="430" y="223" class="s">composition : sous-ressource</text>
+  <rect x="420" y="240" width="420" height="40" rx="3" class="di"/>
+  <text x="430" y="257" class="m">/commandes/{commandeId}/annulation</text>
+  <text x="430" y="273" class="s">opération annuler() : POST</text>
+  <rect x="420" y="290" width="420" height="40" rx="3" class="ok"/>
+  <text x="430" y="307" class="m">/produits/{produitId}</text>
+  <text x="430" y="323" class="s">Produit : URL canonique</text>
+  <rect x="420" y="340" width="420" height="40" rx="3" class="ok"/>
+  <text x="430" y="357" class="m">/categories/{categorieId}/produits/{produitId}</text>
+  <text x="430" y="373" class="s">agrégation : le lien, pas le produit</text>
+  <rect x="420" y="390" width="420" height="40" rx="3" class="box"/>
+  <text x="430" y="407" class="m">/points-relais/{pointRelaisId}</text>
+  <text x="430" y="423" class="s">nom composé : kebab-case au pluriel</text>
+  <text x="20" y="462" class="s">Classe → collection au pluriel, en kebab-case ; identifiant → paramètre de chemin en camelCase ; composition → sous-ressource ;</text>
+  <text x="20" y="480" class="s">agrégation et association → lien vers l'URL canonique ; opération → ressource nommée par un nom, créée par POST.</text>
+</svg>

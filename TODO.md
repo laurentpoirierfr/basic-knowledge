@@ -127,3 +127,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] II.4.3 Déprécier et retirer : Deprecation, Sunset, mesure, tests de contrat
   - [x] Démonstration Go (`exemples/evolution-api`)
   - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Conventions de nommage** (annexe B, `content/docs/annexes/nommage/`)
+  - [x] B.1 Bases de données : tables, colonnes, clés, index, contraintes, migrations
+  - [x] B.2 API REST : du modèle UML aux ressources, URL, paramètres, champs, schémas UML → API
+  - [x] B.3 Formats et messages : JSON, XML, en-têtes, Protobuf, GraphQL, événements, sujets
+  - [x] B.4 Code et outillage : Go, environnement, Kubernetes, images, métriques, git
+  - [x] B.5 Vérifier et convertir : expressions régulières et conversions Go testées, requête SQL
+  - [x] Relecture, puis fusion dans `develop`

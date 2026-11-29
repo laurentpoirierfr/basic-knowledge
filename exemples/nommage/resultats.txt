@@ -1,0 +1,47 @@
+--- PASS: TestMots (0.00s)
+--- PASS: TestConversions (0.00s)
+--- PASS: TestConversionsConformes (0.00s)
+--- PASS: TestConventions (0.00s)
+--- PASS: TestConventionInconnue (0.00s)
+--- PASS: ExampleVersSnake (0.00s)
+--- PASS: ExampleVerifier (0.00s)
+ok  	github.com/laurentpoirierfr/basic-knowledge/exemples/nommage	0.003s
+
+env.variable           DATABASE_URL                 ^(?:[A-Z][A-Z0-9]*(_[A-Z0-9]+)*)$
+evenement.type         CommandePayee                ^(?:[A-Z][a-z0-9]+([A-Z][a-z0-9]+)*)$
+git.branche            feature/evolution-api        ^(?:(feature|bugfix)/[a-z][a-z0-9]*(-[a-z0-9]+)*|(release|hotfix)/v\d+\.\d+\.\d+)$
+git.commit             feat(commande): ajoute la devise ^(?:(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9-]+\))?!?: \S.*)$
+git.tag                v0.12.0                      ^(?:v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?)$
+go.erreur              ErrRuptureDeStock            ^(?:Err[A-Z][A-Za-z0-9]*)$
+go.exporte             CommandeID                   ^(?:[A-Z][A-Za-z0-9]*)$
+go.fichier             ligne_commande_test.go       ^(?:[a-z][a-z0-9]*(_[a-z0-9]+)*\.go)$
+go.paquet              catalogue                    ^(?:[a-z][a-z0-9]*)$
+graphql.champ          prixUnitaire                 ^(?:[a-z][a-z0-9]*([A-Z][a-z0-9]+)*)$
+graphql.type           LigneDeCommande              ^(?:[A-Z][a-z0-9]+([A-Z][a-z0-9]+)*)$
+graphql.valeur_enum    EN_ATTENTE                   ^(?:[A-Z][A-Z0-9]*(_[A-Z0-9]+)*)$
+http.chemin            /commandes/{commandeId}/lignes ^(?:(/([a-z][a-z0-9]*(-[a-z0-9]+)*|\{[a-z][a-z0-9]*([A-Z][a-z0-9]+)*\}))+)$
+http.entete            Idempotency-Key              ^(?:[A-Z][a-z0-9]*(-[A-Z][a-z0-9]*)*)$
+http.parametre         dateDebut                    ^(?:[a-z][a-z0-9]*([A-Z][a-z0-9]+)*)$
+image.depot            laurentpoirierfr/boutique-api ^(?:[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*)$
+image.tag              v1.4.0                       ^(?:[A-Za-z0-9_][A-Za-z0-9_.-]{0,127})$
+json.champ             montantCentimes              ^(?:[a-z][a-z0-9]*([A-Z][a-z0-9]+)*)$
+json.champ_snake       montant_centimes             ^(?:[a-z][a-z0-9]*(_[a-z0-9]+)*)$
+k8s.nom                boutique-api                 ^(?:[a-z0-9]([-a-z0-9]*[a-z0-9])?)$
+message.sujet          boutique.commande.payee      ^(?:[a-z][a-z0-9]*(-[a-z0-9]+)*(\.[a-z][a-z0-9]*(-[a-z0-9]+)*)+)$
+prometheus.metrique    boutique_commandes_payees_total ^(?:[a-z][a-z0-9]*(_[a-z0-9]+)*_(total|seconds|bytes|ratio|info))$
+proto.champ            montant_centimes             ^(?:[a-z][a-z0-9]*(_[a-z0-9]+)*)$
+proto.message          CommandePayee                ^(?:[A-Z][a-z0-9]+([A-Z][a-z0-9]+)*)$
+proto.paquet           boutique.commande.v1         ^(?:[a-z][a-z0-9]*(\.[a-z][a-z0-9]*)*\.v\d+)$
+proto.valeur_enum      STATUT_COMMANDE_PAYEE        ^(?:[A-Z][A-Z0-9]*(_[A-Z0-9]+)*)$
+s3.bucket              boutique-factures-prod       ^(?:[a-z0-9][a-z0-9.-]{1,61}[a-z0-9])$
+semver                 1.4.0-rc.1                   ^(?:(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?)$
+sql.cle_etrangere      commande_id                  ^(?:[a-z][a-z0-9]*(_[a-z0-9]+)*_id)$
+sql.colonne            prix_unitaire                ^(?:[a-z][a-z0-9]*(_[a-z0-9]+)*)$
+sql.contrainte_index   commande_client_id_fkey      ^(?:[a-z][a-z0-9]*(_[a-z0-9]+)*_(pkey|fkey|key|idx|check|excl|not_null))$
+sql.migration          000004_ajouter_ean.up.sql    ^(?:\d{6,}_[a-z][a-z0-9]*(_[a-z0-9]+)*\.(up|down)\.sql)$
+sql.table              ligne_commande               ^(?:[a-z][a-z0-9]*(_[a-z0-9]+)*)$
+xml.attribut           devise                       ^(?:[a-z][a-z0-9]*([A-Z][a-z0-9]+)*)$
+xml.element            LigneCommande                ^(?:[A-Z][a-z0-9]+([A-Z][a-z0-9]+)*)$
+
+✓ sql.colonne : "prix_unitaire"
+✗ sql.colonne : "prixUnitaire" ne respecte pas « colonne : snake_case » (exemple : prix_unitaire)
