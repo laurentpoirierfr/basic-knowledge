@@ -64,6 +64,7 @@ Chaque démonstration se relance avec son script `demo.sh` (Docker ou Podman req
 - `exemples/evolution-api` : réponses modifiées lues par un client tolérant et un client strict (`go run .`) ;
 - `exemples/nommage` : conventions de nommage, expressions régulières et conversions testées (`go test ./...`), contrôle SQL (`controle.sql`) ;
 - `exemples/erreurs-api` : erreurs métier et techniques traduites en `problem+json` (`go run .`) ;
+- `exemples/hexagonale/demo.sh` : ports et adaptateurs, tests du domaine, test d'architecture, mémoire et PostgreSQL ;
 - `exemples/saga/demo.sh` : validation à deux phases bloquée, saga orchestrée, compensations, reprise après panne ;
 - `exemples/coherence/demo.sh` : réplication PostgreSQL 18 avec retard, lire ses propres écritures, jeton LSN ;
 - `exemples/argent/demo.sh` : montants en centimes, arrondis, TVA et répartition, programme Go sans conteneur ;

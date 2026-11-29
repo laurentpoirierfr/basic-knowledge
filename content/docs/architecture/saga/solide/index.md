@@ -9,14 +9,19 @@ Une saga dure plus longtemps qu'une transaction, traverse le réseau, et peut ê
 
 ## 1. Enregistrer l'état de la saga
 
-L'orchestrateur enregistre, après chaque pas, l'étape en cours et le statut de la saga :
+L'orchestrateur enregistre, après chaque pas, l'étape en cours et le statut de la saga. Extrait de [`exemples/saga/schema.sql`](https://github.com/laurentpoirierfr/basic-knowledge/blob/main/exemples/saga/schema.sql), chargé par `//go:embed` :
 
 ```sql
 CREATE TABLE saga.saga (
-  id text PRIMARY KEY, client text NOT NULL, produit text NOT NULL, quantite int NOT NULL,
-  montant_centimes int NOT NULL, carte text NOT NULL, adresse text NOT NULL,
-  etape int NOT NULL,   -- prochaine étape à faire, ou à compenser
-  statut text NOT NULL  -- EN_COURS, COMPENSATION, TERMINEE, ANNULEE
+  id                text PRIMARY KEY,
+  client            text NOT NULL,
+  produit           text NOT NULL,
+  quantite          int  NOT NULL,
+  montant_centimes  int  NOT NULL,
+  carte             text NOT NULL,
+  adresse           text NOT NULL,
+  etape             int  NOT NULL,   -- prochaine étape à faire, ou à compenser
+  statut            text NOT NULL    -- EN_COURS, COMPENSATION, TERMINEE, ANNULEE
 );
 ```
 

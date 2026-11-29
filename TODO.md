@@ -24,7 +24,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie III — Architecture
 
-- [ ] **Architecture hexagonale** : ports et adaptateurs
 - [ ] **Découper un système** : couplage, cohésion, contextes délimités, monolithe modulaire
 - [ ] **Mettre en cache** : stratégies, invalidation
 - [ ] **Authentification et autorisation** : OAuth2, OpenID Connect, pièges des JWT
@@ -152,4 +151,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] III.2.2 La saga : transactions locales, compensations, orchestration ou chorégraphie
   - [x] III.2.3 Une saga solide : état persisté, reprise, idempotence, isolation
   - [x] Démonstration Go et PostgreSQL (`exemples/saga`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Architecture hexagonale** (chapitre III.3, `content/docs/architecture/hexagonale/`)
+  - [x] III.3.1 Le problème : le handler qui fait tout
+  - [x] III.3.2 Ports et adaptateurs : domaine, ports, adaptateurs, sens des dépendances
+  - [x] III.3.3 Ce que ça apporte, ce que ça coûte : tests, paquets Go, quand ne pas l'utiliser
+  - [x] Démonstration Go (`exemples/hexagonale`) : tests du domaine, test d'architecture, mémoire et PostgreSQL
   - [x] Relecture, puis fusion dans `develop`
