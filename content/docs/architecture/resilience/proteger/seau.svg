@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 248" width="860" height="248" role="img" aria-labelledby="titre">
+  <title id="titre">Le seau à jetons : 100 jetons ajoutés par seconde, 10 au plus dans le seau ; une requête prend un jeton, ou reçoit un refus 429 si le seau est vide</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <path d="M330,40 L330,170 Q330,180 340,180 L520,180 Q530,180 530,170 L530,40" class="ln"/>
+  <rect x="350" y="146" width="26" height="26" rx="4" class="acc"/>
+  <rect x="384" y="146" width="26" height="26" rx="4" class="acc"/>
+  <rect x="418" y="146" width="26" height="26" rx="4" class="acc"/>
+  <rect x="452" y="146" width="26" height="26" rx="4" class="acc"/>
+  <rect x="486" y="146" width="26" height="26" rx="4" class="acc"/>
+  <rect x="350" y="116" width="26" height="26" rx="4" class="acc"/>
+  <rect x="384" y="116" width="26" height="26" rx="4" class="acc"/>
+  <rect x="418" y="116" width="26" height="26" rx="4" class="acc"/>
+  <rect x="452" y="116" width="26" height="26" rx="4" class="acc"/>
+  <rect x="486" y="116" width="26" height="26" rx="4" class="acc"/>
+  <text x="430" y="104" text-anchor="middle" class="s">10 jetons au plus : la rafale</text>
+  <text x="430" y="24" text-anchor="middle" class="s">100 jetons ajoutés par seconde</text><line x1="430" y1="30" x2="430" y2="60" class="ln" marker-end="url(#f)"/>
+  <rect x="20" y="100" width="200" height="56" rx="4" class="box"/><text x="120" y="123" text-anchor="middle" class="b">Requête</text><text x="120" y="141" text-anchor="middle" class="s">prend un jeton</text>
+  <line x1="220" y1="128" x2="328" y2="150" class="ln" marker-end="url(#f)"/>
+  <rect x="620" y="70" width="220" height="44" rx="4" class="ok"/><text x="730" y="97" text-anchor="middle">un jeton : traitée</text>
+  <rect x="620" y="136" width="220" height="44" rx="4" class="ko"/><text x="730" y="157" text-anchor="middle">seau vide : 429</text><text x="730" y="173" text-anchor="middle" class="s">Retry-After: 1</text>
+  <line x1="530" y1="120" x2="618" y2="92" class="ln" marker-end="url(#f)"/><line x1="530" y1="150" x2="618" y2="158" class="ln" marker-end="url(#f)"/>
+  <text x="20" y="216" class="s">Le seau absorbe une rafale courte, puis impose le débit moyen. Avec 300 requêtes en une seconde, 109 passent : les 10 de la rafale,</text>
+  <text x="20" y="234" class="s">et environ 100 au rythme des jetons ajoutés. Les autres reçoivent aussitôt un refus, au lieu d'attendre et d'encombrer le service.</text>
+</svg>

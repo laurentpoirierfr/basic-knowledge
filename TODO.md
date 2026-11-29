@@ -18,12 +18,16 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie I — Données et cohérence
 
+- [ ] **Migrations de schéma sans interruption** (I.9) : ajouter, renommer, supprimer une colonne et créer un index sur une table vivante ; expand/contract côté base, verrous de PostgreSQL, CREATE INDEX CONCURRENTLY
 
 ### Partie II — Échanges entre systèmes
 
+- [ ] **Files de messages en pratique** (II.6) : ordre et partitions, consommateurs concurrents, messages morts, rejeu ; NATS JetStream ou Redpanda
+- [ ] **Pagination et recherche dans une API** (II.7) : par décalage ou par curseur, tri stable, filtres, et leurs effets sur les index
 
 ### Partie III — Architecture
 
+- [ ] **Tester un système** (III.9) : pyramide des tests, tests de contrat entre services, conteneurs jetables
 
 ## Fait
 
@@ -183,4 +187,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] III.7.2 OpenTelemetry : instrumenter en Go, propager le contexte, relier les journaux
   - [x] III.7.3 Le collecteur : récepteurs, traitements, exportateurs ; masquer, filtrer
   - [x] Démonstration Go et collecteur OpenTelemetry 0.166.0 (`exemples/observer`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Résilience** (chapitre III.8, `content/docs/architecture/resilience/`)
+  - [x] III.8.1 Les pannes partielles : service lent, délais d'attente, contexte
+  - [x] III.8.2 Réessayer sans aggraver : attente exponentielle et gigue, tempête de tentatives, coupe-circuit
+  - [x] III.8.3 Protéger un service : limitation de débit, cloisons, délestage, dégradation
+  - [x] Démonstration Go (`exemples/resilience`)
   - [x] Relecture, puis fusion dans `develop`
