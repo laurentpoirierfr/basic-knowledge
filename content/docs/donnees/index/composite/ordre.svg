@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" width="860" height="330" role="img" aria-labelledby="titre">
+  <title id="titre">Les dix dernières commandes du client 4242 : avec l'index (client_id, passee_le), elles sont rangées ensemble à la fin d'un bloc ; avec (passee_le, client_id), elles sont dispersées dans tout l'index</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:11.5px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .chemin{fill:#e0f2fe;stroke:#0369a1;stroke-width:2}
+    .tas{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#9ca3af;stroke-width:1.2}
+    .lc{fill:none;stroke:#0369a1;stroke-width:2.2}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.chemin{fill:#0c4a6e;stroke:#7dd3fc}
+      .tas{fill:#78350f;stroke:#fbbf24}.ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}
+      .ln{stroke:#4b5563}.lc{stroke:#7dd3fc}
+    }
+  </style>
+  <text x="20" y="30" class="b">Index (client_id, passee_le) : trié par client, puis par date</text>
+  <rect x="20" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="43" y="65" text-anchor="middle" class="m">4241</text>
+  <rect x="69" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="92" y="65" text-anchor="middle" class="m">4241</text>
+  <rect x="118" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="141" y="65" text-anchor="middle" class="m">4241</text>
+  <rect x="167" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="190" y="65" text-anchor="middle" class="m">4242</text>
+  <rect x="216" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="239" y="65" text-anchor="middle" class="m">4242</text>
+  <rect x="265" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="288" y="65" text-anchor="middle" class="m">4242</text>
+  <rect x="314" y="40" width="46" height="40" rx="2" class="ok"/>
+  <text x="337" y="65" text-anchor="middle" class="m">4242</text>
+  <rect x="363" y="40" width="46" height="40" rx="2" class="ok"/>
+  <text x="386" y="65" text-anchor="middle" class="m">4242</text>
+  <rect x="412" y="40" width="46" height="40" rx="2" class="ok"/>
+  <text x="435" y="65" text-anchor="middle" class="m">4242</text>
+  <rect x="461" y="40" width="46" height="40" rx="2" class="ok"/>
+  <text x="484" y="65" text-anchor="middle" class="m">4242</text>
+  <rect x="510" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="533" y="65" text-anchor="middle" class="m">4243</text>
+  <rect x="559" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="582" y="65" text-anchor="middle" class="m">4243</text>
+  <rect x="608" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="631" y="65" text-anchor="middle" class="m">4243</text>
+  <rect x="657" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="680" y="65" text-anchor="middle" class="m">4243</text>
+  <rect x="706" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="729" y="65" text-anchor="middle" class="m">4243</text>
+  <rect x="755" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="778" y="65" text-anchor="middle" class="m">4243</text>
+  <rect x="804" y="40" width="46" height="40" rx="2" class="box"/>
+  <text x="20" y="100" class="s">Les commandes du client 4242 sont contiguës, de la plus ancienne à la plus récente : on descend jusqu&#x27;à la dernière,</text>
+  <text x="20" y="116" class="s">et on lit les dix précédentes. 13 pages lues.</text>
+  <text x="20" y="180" class="b">Index (passee_le, client_id) : trié par date, puis par client</text>
+  <rect x="20" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="69" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="118" y="190" width="46" height="40" rx="2" class="ko"/>
+  <text x="141" y="215" text-anchor="middle" class="m">4242</text>
+  <rect x="167" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="216" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="265" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="314" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="363" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="412" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="461" y="190" width="46" height="40" rx="2" class="ko"/>
+  <text x="484" y="215" text-anchor="middle" class="m">4242</text>
+  <rect x="510" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="559" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="608" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="657" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="706" y="190" width="46" height="40" rx="2" class="box"/>
+  <rect x="755" y="190" width="46" height="40" rx="2" class="ko"/>
+  <text x="778" y="215" text-anchor="middle" class="m">4242</text>
+  <rect x="804" y="190" width="46" height="40" rx="2" class="box"/>
+  <text x="20" y="250" class="s">Les commandes de 4242 sont dispersées parmi celles de tous les clients, à chaque date : on parcourt l&#x27;index depuis</text>
+  <text x="20" y="266" class="s">la date la plus récente jusqu&#x27;à en trouver dix. 4 267 pages lues.</text>
+</svg>

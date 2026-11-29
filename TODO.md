@@ -18,7 +18,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie I — Données et cohérence
 
-- [ ] **Comment marche un index** : index composite, ordre des colonnes, index couvrant
 
 ### Partie II — Échanges entre systèmes
 
@@ -102,4 +101,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] I.7.2 Fuseaux et dates métier : minuit, heure d'été, intervalles
   - [x] I.7.3 L'argent : `numeric` ou centimes, arrondis, répartition
   - [x] Démonstrations : PostgreSQL 18 (temps), Go (argent, `exemples/argent`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Comment marche un index** (chapitre I.8, `content/docs/donnees/index/`)
+  - [x] I.8.1 Ce qu'est un index : B-tree, chemin d'une recherche, types de parcours
+  - [x] I.8.2 Index composite : ordre des colonnes, égalité puis intervalle, skip scan
+  - [x] I.8.3 Couvrant, partiel, d'expression ; pourquoi un index n'est pas utilisé ; coût
+  - [x] Banc d'essai PostgreSQL 18 (2 millions de commandes)
   - [x] Relecture, puis fusion dans `develop`
