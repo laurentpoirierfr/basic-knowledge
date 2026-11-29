@@ -1,0 +1,24 @@
+=== 1. Un service de paiement qui répond en 1 s
+sans délai d'attente      : 20 commandes, durée moyenne environ 1.0 s, 0 abandonnées
+délai d'attente de 100 ms : 20 commandes, durée moyenne environ 0.1 s, 20 abandonnées
+
+=== 2. Réessayer sur un service qui échoue 30 % du temps (1 000 commandes)
+1 tentative(s) au plus :  71.0 % de commandes réussies, 1000 appels au service (1.00 par commande)
+2 tentative(s) au plus :  92.5 % de commandes réussies, 1288 appels au service (1.29 par commande)
+3 tentative(s) au plus :  98.0 % de commandes réussies, 1370 appels au service (1.37 par commande)
+4 tentative(s) au plus :  99.6 % de commandes réussies, 1392 appels au service (1.39 par commande)
+
+=== 3. La tempête : boutique → commande → paiement → banque en panne
+chaque couche réessaie 3 fois     : 1 commande → 27 appels à la banque en panne
+seule la boutique réessaie 3 fois : 1 commande →  3 appels à la banque en panne
+
+=== 4. Coupe-circuit : panne du paiement de 500 à 1 500 ms (seuil 5 échecs, pause 500 ms)
+sans coupe-circuit : 200 appels au paiement, 100 délais d'attente de 100 ms,   0 refus immédiats
+   t =  540 ms : 5 échecs de suite : ouvert pour 500 ms
+   t = 1040 ms : appel d'essai en échec : ouvert pour 500 ms de plus
+   t = 1540 ms : appel d'essai réussi : fermé
+avec coupe-circuit : 102 appels au paiement,   6 délais d'attente de 100 ms,  98 refus immédiats
+
+=== 5. Limitation de débit : seau à jetons de 100 par seconde, rafale de 10
+300 requêtes en 1 s : 109 acceptées, 191 refusées par 429 Too Many Requests
+premier refus : la requête n° 15 (la rafale de 10, plus les jetons regagnés pendant ce temps)

@@ -15,3 +15,4 @@ Comment répartir un système en plusieurs morceaux, bases, copies et services, 
 - **III.5** [Mettre en cache](cache/) : où cacher, comment remplir, et invalider sans se tromper.
 - **III.6** [Authentification et autorisation](authentification/) : OAuth 2 et OpenID Connect, les pièges des JWT, et vérifier le propriétaire de chaque objet.
 - **III.7** [Observer un système](observer/) : traces, journaux et métriques avec OpenTelemetry, reliés par le contexte de trace, et le collecteur.
+- **III.8** [Résilience](resilience/) : délais d'attente, nouvelles tentatives sans tempête, coupe-circuit, limitation de débit.

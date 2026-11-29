@@ -13,6 +13,7 @@ use (
 	./exemples/nommage
 	./exemples/observer
 	./exemples/outbox
+	./exemples/resilience
 	./exemples/saga
 	./exemples/sync-async
 	./exemples/verrouillage
