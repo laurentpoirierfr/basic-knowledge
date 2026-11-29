@@ -45,7 +45,7 @@ Le client interroge l'adresse, ou reçoit une notification à la fin. Le travail
 ## Ce que l'asynchrone impose
 
 - **Montrer l'état intermédiaire à l'utilisateur.** « Votre commande est confirmée, vous recevrez un e-mail sous quelques minutes », plutôt que de laisser croire que tout est fait. L'écran de suivi affiche « paiement accepté », puis « en préparation ».
-- **Accepter la cohérence à terme.** Pendant quelques secondes, ou quelques minutes après une panne, la comptabilité ne voit pas encore la vente. C'est l'objet d'un chapitre de la partie III.
+- **Accepter la cohérence à terme.** Pendant quelques secondes, ou quelques minutes après une panne, la comptabilité ne voit pas encore la vente. C'est l'objet du [chapitre III.1](../../../architecture/coherence/).
 - **Rendre les consommateurs idempotents**, puisque la livraison est « au moins une fois » ([chapitre II.2](../../outbox/consommateur/)).
 - **Surveiller les retards**, pas seulement les erreurs : la longueur des files, l'âge du plus vieux message non traité. Dans la simulation, une panne de dix minutes de l'entrepôt laisse 1 827 colis en attente, préparés jusqu'à 10 min 30 s plus tard : c'est acceptable, à condition de le savoir.
 - **Tracer un parcours de bout en bout** : une commande traverse plusieurs services, à des moments différents. Un identifiant de corrélation, propagé dans chaque message, permet de reconstituer son histoire.

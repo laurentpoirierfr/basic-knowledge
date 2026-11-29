@@ -1,0 +1,11 @@
+---
+title: "III. Architecture"
+bookCollapseSection: true
+weight: 3
+---
+
+# Partie III — Architecture
+
+Comment répartir un système en plusieurs morceaux, bases, copies et services, sans perdre de vue ce que chacun garantit et ce qu'il coûte.
+
+- **III.1** [Cohérence forte ou cohérence à terme](coherence/) : ce que l'on accepte de lire en retard, et comment le rendre supportable.

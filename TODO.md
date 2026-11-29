@@ -4,7 +4,7 @@ Ce livre centralise les connaissances de base de la conception de systèmes IT :
 modélisation, patterns, stockage, exposition d'API.
 
 Le livre est organisé en parties : `content/docs/donnees/` (I), `content/docs/echanges/` (II),
-`content/docs/architecture/` (III, à créer avec son premier chapitre) et `content/docs/annexes/`.
+`content/docs/architecture/` (III) et `content/docs/annexes/`.
 Numérotation par partie, stable : chapitres I.1, I.2…, II.1…, pages I.3.2 (page 2 du chapitre I.3),
 annexes A, B… Un nouveau chapitre prend le numéro suivant dans sa partie ; aucun autre ne change.
 
@@ -24,7 +24,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie III — Architecture
 
-- [ ] **Cohérence forte ou cohérence à terme** : ce qu'on accepte de voir en retard
 - [ ] **Saga plutôt que transaction distribuée** : compenser au lieu d'annuler
 - [ ] **Architecture hexagonale** : ports et adaptateurs
 - [ ] **Découper un système** : couplage, cohésion, contextes délimités, monolithe modulaire
@@ -140,4 +139,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] II.5.2 problem+json (RFC 9457) : type, titre, détail, erreurs par champ, fuites
   - [x] II.5.3 Erreur métier ou technique : modèle Go, traduction unique, journal, gRPC
   - [x] Démonstration Go (`exemples/erreurs-api`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Cohérence forte ou cohérence à terme** (chapitre III.1, `content/docs/architecture/coherence/`) : crée la partie III
+  - [x] III.1.1 Ce que « cohérent » veut dire : base unique, copies, retard, CAP et PACELC
+  - [x] III.1.2 Ce que l'utilisateur voit : lire ses écritures, lectures monotones, remèdes
+  - [x] III.1.3 Que choisir : fort ou à terme selon le besoin, afficher, mesurer
+  - [x] Démonstration : réplication PostgreSQL 18 avec retard, programme Go (`exemples/coherence`)
   - [x] Relecture, puis fusion dans `develop`

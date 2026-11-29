@@ -1,0 +1,21 @@
+Primaire et réplica PostgreSQL 18 ; le réplica applique le journal avec 2 s de retard.
+
+=== 1. Ana paie, puis la page « Mes commandes » lit sur le réplica
+juste après le paiement : commande c1 ABSENTE sur le réplica
+elle apparaît après environ 2.0 s
+
+=== 2. Un répartiteur alterne entre le primaire et le réplica
+lecture 1 sur le primaire : commande c2 visible
+lecture 2 sur le réplica  : commande c2 ABSENTE
+lecture 3 sur le primaire : commande c2 visible
+lecture 4 sur le réplica  : commande c2 ABSENTE
+
+=== 3. Remède : relire sur le primaire après une écriture
+juste après le paiement : commande c3 visible sur le primaire
+
+=== 4. Remède : attendre sur le réplica la position de l'écriture (LSN)
+le paiement renvoie le jeton LSN 0/3036BC8
+le réplica atteint ce LSN après environ 2.0 s : commande c4 visible
+
+=== 5. Mesurer le retard depuis le primaire
+pg_stat_replication : état streaming, retard d'application 00:00:02
