@@ -1,0 +1,23 @@
+=== 1. Un JWT se lit sans clé : il est signé, pas chiffré
+en-tête  : {"alg":"ES256","typ":"JWT"}
+contenu  : {"scope":"commandes:lire","iss":"https://auth.boutique.example","sub":"ana","aud":["api-commandes"],"exp":1795957200,"iat":1795953300}
+signature : 64 octets (ECDSA P-256), différente à chaque émission
+
+=== 2. Six jetons, deux vérificateurs
+jeton présenté                         | vérificateur naïf      | vérificateur correct
+jeton valide d'Ana                     | accepté, sub = ana     | accepté, sub = ana
+contenu modifié : sub = bob            | refusé                 | refusé : signature invalide
+alg none, sans signature, sub = bob    | ACCEPTÉ, sub = bob     | refusé : algorithme non autorisé
+alg HS256 signé avec la clé publique   | ACCEPTÉ, sub = bob     | refusé : algorithme non autorisé
+jeton d'Ana expiré depuis 1 h          | ACCEPTÉ, sub = ana     | refusé : jeton expiré
+jeton d'Ana pour l'api-paiement        | ACCEPTÉ, sub = ana     | refusé : audience incorrecte
+
+=== 3. Ana, authentifiée, demande la commande c2 de Bob
+API qui vérifie seulement le jeton     : 200 {"id":"c2","client":"bob","totalCentimes":12900}
+API qui vérifie aussi le propriétaire  : 404 commande introuvable
+la même API, pour sa commande c1       : 200 {"id":"c1","client":"ana","totalCentimes":4990}
+
+=== 4. Sécurité au niveau des lignes (RLS) de PostgreSQL
+SELECT id FROM commande, sans WHERE, pour ana : c1, c3
+la même requête, pour bob                    : c2
+la même requête, sans client déclaré         : aucune ligne

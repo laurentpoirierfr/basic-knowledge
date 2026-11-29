@@ -64,6 +64,7 @@ Chaque démonstration se relance avec son script `demo.sh` (Docker ou Podman req
 - `exemples/evolution-api` : réponses modifiées lues par un client tolérant et un client strict (`go run .`) ;
 - `exemples/nommage` : conventions de nommage, expressions régulières et conversions testées (`go test ./...`), contrôle SQL (`controle.sql`) ;
 - `exemples/erreurs-api` : erreurs métier et techniques traduites en `problem+json` (`go run .`) ;
+- `exemples/authentification/demo.sh` : JWT lisibles, vérificateur naïf ou correct, autorisation au niveau de l'objet, sécurité au niveau des lignes ;
 - `exemples/cache/demo.sh` : taux de succès d'un cache LRU, donnée périmée, course lecteur-écrivain, ruée et singleflight ;
 - `exemples/decouper/demo.sh` : coût d'un appel réseau, disponibilité composée, frontières de module par rôles PostgreSQL ;
 - `exemples/hexagonale/demo.sh` : ports et adaptateurs, tests du domaine, test d'architecture, mémoire et PostgreSQL ;
