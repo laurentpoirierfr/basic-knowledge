@@ -24,6 +24,7 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 - **II.1** [Idempotence et rejeux](echanges/idempotence/)
 - **II.2** [Le pattern outbox](echanges/outbox/)
 - **II.3** [Synchrone ou asynchrone](echanges/sync-async/)
+- **II.4** [Faire évoluer une API](echanges/evolution-api/)
 
 **[Annexes](annexes/)**
 

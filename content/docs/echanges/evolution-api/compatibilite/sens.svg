@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 270" width="860" height="270" role="img" aria-labelledby="titre">
+  <title id="titre">Rétrocompatibilité : un serveur en version 2 sert encore les clients écrits pour la version 1. Compatibilité ascendante : un lecteur de version 1 lit encore ce que produit la version 2</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .v1{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .v2{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .axe{stroke:#9ca3af;stroke-width:1.5}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.v1{fill:#0c4a6e;stroke:#7dd3fc}.v2{fill:#14532d;stroke:#4ade80}
+      .di{fill:#78350f;stroke:#fbbf24}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.axe{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <text x="20" y="26" class="b">Rétrocompatibilité (backward compatibility)</text>
+  <rect x="20" y="44" width="170" height="50" rx="4" class="v1"/><text x="105" y="66" text-anchor="middle" class="b">Client v1</text><text x="105" y="84" text-anchor="middle" class="s">l'application mobile</text>
+  <rect x="250" y="44" width="170" height="50" rx="4" class="v2"/><text x="335" y="66" text-anchor="middle" class="b">API v2</text><text x="335" y="84" text-anchor="middle" class="s">déployée ce matin</text>
+  <line x1="190" y1="69" x2="248" y2="69" class="ln" marker-end="url(#f)"/>
+  <text x="20" y="122" class="s">La nouvelle version accepte les requêtes et</text>
+  <text x="20" y="140" class="s">satisfait les attentes des anciens clients, qu'on</text>
+  <text x="20" y="158" class="s">ne peut pas mettre à jour en même temps.</text>
+  <line x1="440" y1="10" x2="440" y2="200" class="axe" stroke-dasharray="4 4"/>
+  <text x="460" y="26" class="b">Compatibilité ascendante (forward compatibility)</text>
+  <rect x="460" y="44" width="170" height="50" rx="4" class="v2"/><text x="545" y="66" text-anchor="middle" class="b">Boutique v2</text><text x="545" y="84" text-anchor="middle" class="s">publie CommandePayee</text>
+  <rect x="690" y="44" width="150" height="50" rx="4" class="v1"/><text x="765" y="66" text-anchor="middle" class="b">Entrepôt v1</text><text x="765" y="84" text-anchor="middle" class="s">pas encore mis à jour</text>
+  <line x1="630" y1="69" x2="688" y2="69" class="ln" marker-end="url(#f)"/>
+  <text x="460" y="122" class="s">Un ancien lecteur comprend encore ce que produit</text>
+  <text x="460" y="140" class="s">une version plus récente : il ignore ce qu'il ne</text>
+  <text x="460" y="158" class="s">connaît pas (le lecteur tolérant).</text>
+  <text x="20" y="236" class="s">Une API publique a besoin de la première ; des événements lus par des services déployés à des moments différents,</text>
+  <text x="20" y="254" class="s">des deux : les producteurs et les consommateurs ne changent jamais tous en même temps.</text>
+</svg>

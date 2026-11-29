@@ -21,7 +21,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie II — Échanges entre systèmes
 
-- [ ] **Faire évoluer une API sans casser ses clients** : compatibilité, versionnement, dépréciation
 - [ ] **Les erreurs d'API** : codes HTTP, `problem+json`, erreur métier ou technique
 
 ### Partie III — Architecture
@@ -120,4 +119,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] II.3.2 Commande ou événement : intention ou fait, qui dépend de qui
   - [x] II.3.3 Que choisir : synchrone, asynchrone, 202 Accepted
   - [x] Simulation Go (`exemples/sync-async`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Faire évoluer une API sans casser ses clients** (chapitre II.4, `content/docs/echanges/evolution-api/`)
+  - [x] II.4.1 Ce qui casse un client : compatible ou non, ascendante ou descendante, lecteur tolérant
+  - [x] II.4.2 Changer sans casser : expand / contract, versions HTTP, Protobuf, événements
+  - [x] II.4.3 Déprécier et retirer : Deprecation, Sunset, mesure, tests de contrat
+  - [x] Démonstration Go (`exemples/evolution-api`)
   - [x] Relecture, puis fusion dans `develop`

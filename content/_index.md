@@ -31,6 +31,7 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 - **II.1** [Idempotence et rejeux](docs/echanges/idempotence/) : rejouer un paiement sans débiter deux fois, clé d'idempotence, déduplication et stratégie de rejeu.
 - **II.2** [Le pattern outbox](docs/echanges/outbox/) : prévenir les autres services sans perdre d'événement, relais, ordre et déduplication, démontré en Go.
 - **II.3** [Synchrone ou asynchrone](docs/echanges/sync-async/) : appel ou message, commande ou événement, qui dépend de qui, et ce que coûte chaque choix, simulé en Go.
+- **II.4** [Faire évoluer une API](docs/echanges/evolution-api/) : ce qui casse un client, élargir puis restreindre, versionner, déprécier et retirer.
 
 ### Annexes
 

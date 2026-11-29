@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="titre">
+  <title id="titre">Élargir puis restreindre : remplacer le champ montant par montant_centimes en quatre étapes, sans jamais casser un client</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .v1{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .v2{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .axe{stroke:#9ca3af;stroke-width:1.5}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.v1{fill:#0c4a6e;stroke:#7dd3fc}.v2{fill:#14532d;stroke:#4ade80}
+      .di{fill:#78350f;stroke:#fbbf24}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.axe{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <rect x="20" y="40" width="180" height="104" rx="5" class="v2"/>
+  <text x="32" y="64" class="b">1. Élargir</text>
+  <text x="32" y="88" class="s">le serveur écrit</text>
+  <text x="32" y="108" class="m">montant</text>
+  <text x="32" y="126" class="m">et montant_centimes</text>
+  <line x1="200" y1="92" x2="228" y2="92" class="ln" marker-end="url(#f)"/>
+  <rect x="233" y="40" width="180" height="104" rx="5" class="v2"/>
+  <text x="245" y="64" class="b">2. Migrer</text>
+  <text x="245" y="88" class="s">les clients lisent</text>
+  <text x="245" y="108" class="m">montant_centimes</text>
+  <line x1="413" y1="92" x2="441" y2="92" class="ln" marker-end="url(#f)"/>
+  <rect x="446" y="40" width="180" height="104" rx="5" class="di"/>
+  <text x="458" y="64" class="b">3. Déprécier</text>
+  <text x="458" y="88" class="s">montant est annoncé</text>
+  <text x="458" y="108" class="m">Deprecation, Sunset</text>
+  <line x1="626" y1="92" x2="654" y2="92" class="ln" marker-end="url(#f)"/>
+  <rect x="659" y="40" width="180" height="104" rx="5" class="v1"/>
+  <text x="671" y="64" class="b">4. Restreindre</text>
+  <text x="671" y="88" class="s">le serveur n'écrit plus</text>
+  <text x="671" y="108" class="m">que montant_centimes</text>
+  <line x1="20" y1="170" x2="840" y2="170" class="axe"/>
+  <text x="20" y="190" class="s">déploiement du serveur</text>
+  <text x="240" y="190" class="s">des semaines ou des mois : tant qu'un client lit montant</text>
+  <text x="680" y="190" class="s">après la date annoncée</text>
+  <rect x="20" y="210" width="820" height="62" rx="4" class="box"/>
+  <text x="32" y="232" class="s">À chaque étape, tous les clients fonctionnent : les anciens lisent montant, les nouveaux montant_centimes.</text>
+  <text x="32" y="252" class="s">On ne passe à l'étape 4 que lorsque la mesure montre que plus personne ne lit montant.</text>
+  <text x="20" y="292" class="s">Le même procédé vaut pour une colonne de base de données : ajouter, écrire les deux, migrer les lectures, supprimer.</text>
+</svg>
