@@ -24,9 +24,9 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie III — Architecture
 
-- [ ] **Découper un système** : couplage, cohésion, contextes délimités, monolithe modulaire
 - [ ] **Mettre en cache** : stratégies, invalidation
 - [ ] **Authentification et autorisation** : OAuth2, OpenID Connect, pièges des JWT
+- [ ] **Observer un système** : la télémétrie avec OpenTelemetry, traces, journaux et métriques reliés par le contexte de trace ; le collecteur OpenTelemetry (récepteurs, traitements, exportateurs) entre les services et les outils
 
 ## Fait
 
@@ -158,4 +158,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] III.3.2 Ports et adaptateurs : domaine, ports, adaptateurs, sens des dépendances
   - [x] III.3.3 Ce que ça apporte, ce que ça coûte : tests, paquets Go, quand ne pas l'utiliser
   - [x] Démonstration Go (`exemples/hexagonale`) : tests du domaine, test d'architecture, mémoire et PostgreSQL
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Découper un système** (chapitre III.4, `content/docs/architecture/decouper/`)
+  - [x] III.4.1 Monolithe, modules, services : le coût d'une frontière réseau
+  - [x] III.4.2 Où couper : métier, contextes délimités, un propriétaire par donnée
+  - [x] III.4.3 Couper sans tout casser : frontières vérifiées, API de module, étrangleur
+  - [x] Démonstration Go et PostgreSQL (`exemples/decouper`)
   - [x] Relecture, puis fusion dans `develop`

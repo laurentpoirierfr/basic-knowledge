@@ -32,6 +32,7 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 - **III.1** [Cohérence forte ou à terme](architecture/coherence/)
 - **III.2** [Saga plutôt que transaction distribuée](architecture/saga/)
 - **III.3** [Architecture hexagonale](architecture/hexagonale/)
+- **III.4** [Découper un système](architecture/decouper/)
 
 **[Annexes](annexes/)**
 

@@ -39,6 +39,7 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 - **III.1** [Cohérence forte ou cohérence à terme](docs/architecture/coherence/) : les copies et leur retard, lire ses propres écritures, le théorème CAP sans légende, démontré sur une réplication PostgreSQL.
 - **III.2** [Saga plutôt que transaction distribuée](docs/architecture/saga/) : la validation à deux phases et ce qu'elle bloque, compenser au lieu d'annuler, une saga qui résiste aux pannes, démontrée par un orchestrateur Go.
 - **III.3** [Architecture hexagonale](docs/architecture/hexagonale/) : le handler qui fait tout, ports et adaptateurs, des règles testées sans base ni HTTP, un test d'architecture, le même scénario sur la mémoire et sur PostgreSQL.
+- **III.4** [Découper un système](docs/architecture/decouper/) : ce que coûte une frontière réseau, les contextes délimités, un propriétaire par donnée, des frontières de module que PostgreSQL fait respecter.
 
 ### Annexes
 

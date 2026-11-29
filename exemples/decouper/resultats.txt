@@ -1,0 +1,27 @@
+=== 1. Appeler le module catalogue : en mémoire ou par HTTP
+appel en mémoire (même programme)           : environ 13 ns
+appel HTTP (même machine, connexion gardée) : environ 77 µs, soit environ 5900 fois plus
+et ce, sans réseau réel, sans TLS, sans base, sans panne
+
+=== 2. Chaque service appelé ajoute ses pannes (chacun disponible à 99 %)
+1 service(s) appelé(s) : 99.01 % de commandes réussies (calcul : 99.00 %),   992 perdues sur 100000
+3 service(s) appelé(s) : 96.93 % de commandes réussies (calcul : 97.03 %),  3070 perdues sur 100000
+5 service(s) appelé(s) : 95.05 % de commandes réussies (calcul : 95.10 %),  4950 perdues sur 100000
+8 service(s) appelé(s) : 92.29 % de commandes réussies (calcul : 92.27 %),  7713 perdues sur 100000
+
+=== 3. Des frontières de module que PostgreSQL fait respecter
+le module commande lit ses propres tables :
+  SELECT count(*) FROM commande.ligne
+  → 1
+il lit directement la table du stock :
+  SELECT disponible FROM stock.article WHERE produit = 'casque'
+  → REFUS 42501 : permission denied for table article
+il joint ses lignes à la table du stock :
+  SELECT sum(a.disponible) FROM commande.ligne l JOIN stock.article a USING (produit)
+  → REFUS 42501 : permission denied for table article
+il modifie le stock :
+  UPDATE stock.article SET disponible = 0 RETURNING produit
+  → REFUS 42501 : permission denied for table article
+il passe par l'API publique du module stock :
+  SELECT stock.disponible('casque')
+  → 7
