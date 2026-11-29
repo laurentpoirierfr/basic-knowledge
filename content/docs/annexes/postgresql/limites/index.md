@@ -27,7 +27,7 @@ PostgreSQL est un excellent choix par défaut, pas une réponse universelle. Le 
 | Cache de latence | Des réponses en moins d'une milliseconde, des données jetables | Redis, Valkey |
 | Écritures massives distribuées | Plus d'écritures qu'un seul serveur n'en absorbe, sur plusieurs régions | Citus, CockroachDB, Cassandra |
 
-Ces outils ne remplacent pas PostgreSQL : ils s'ajoutent à lui. La donnée de référence reste dans PostgreSQL, et l'outil spécialisé en reçoit une copie, synchronisée par des événements. Cette synchronisation a un coût : un système de plus à exploiter, et une copie qui peut être en retard. C'est le sujet des chapitres sur l'outbox et la cohérence à terme.
+Ces outils ne remplacent pas PostgreSQL : ils s'ajoutent à lui. La donnée de référence reste dans PostgreSQL, et l'outil spécialisé en reçoit une copie, synchronisée par des événements. Cette synchronisation a un coût : un système de plus à exploiter, et une copie qui peut être en retard. C'est le sujet des chapitres sur l'outbox ([II.2](../../../echanges/outbox/)) et la cohérence à terme ([III.1](../../../architecture/coherence/)).
 
 ## La règle de l'équipe
 

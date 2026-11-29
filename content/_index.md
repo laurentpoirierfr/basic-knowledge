@@ -34,6 +34,10 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 - **II.4** [Faire évoluer une API](docs/echanges/evolution-api/) : ce qui casse un client, élargir puis restreindre, versionner, déprécier et retirer.
 - **II.5** [Les erreurs d'API](docs/echanges/erreurs-api/) : codes HTTP, format `problem+json`, erreurs métier ou techniques, journal et corrélation, gRPC.
 
+### Partie III — Architecture
+
+- **III.1** [Cohérence forte ou cohérence à terme](docs/architecture/coherence/) : les copies et leur retard, lire ses propres écritures, le théorème CAP sans légende, démontré sur une réplication PostgreSQL.
+
 ### Annexes
 
 - **A** [PostgreSQL, l'outil de ce livre](docs/annexes/postgresql/) : relationnel et document dans la même base, recherche, files de tâches, extensions, et ses limites.

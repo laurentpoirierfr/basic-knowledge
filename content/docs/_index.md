@@ -27,6 +27,10 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 - **II.4** [Faire évoluer une API](echanges/evolution-api/)
 - **II.5** [Les erreurs d'API](echanges/erreurs-api/)
 
+**[Partie III — Architecture](architecture/)**
+
+- **III.1** [Cohérence forte ou à terme](architecture/coherence/)
+
 **[Annexes](annexes/)**
 
 - **A** [PostgreSQL, l'outil de ce livre](annexes/postgresql/)
