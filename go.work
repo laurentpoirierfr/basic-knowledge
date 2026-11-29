@@ -11,6 +11,7 @@ use (
 	./exemples/hexagonale
 	./exemples/jsonb
 	./exemples/nommage
+	./exemples/observer
 	./exemples/outbox
 	./exemples/saga
 	./exemples/sync-async

@@ -1,0 +1,31 @@
+=== 1. Une commande, une trace : c01
+POST /commandes                [boutique, serveur]
+  lire le panier               [boutique, interne]
+  appel POST /paiements        [boutique, client]
+    POST /paiements            [paiement, serveur]
+      débiter la carte         [paiement, interne]
+5 étendues, 2 services, un seul trace_id
+
+=== 2. La propagation du contexte entre les services
+en-tête reçu par paiement : traceparent: 00-<trace_id, 32 hex>-<span_id du parent, 16 hex>-01
+son trace_id est celui de la trace c01 : oui
+
+=== 3. Les journaux de la commande c01, retrouvés par son trace_id
+[boutique] INFO commande reçue  commande.id=c01
+[paiement] INFO carte débitée   commande.id=c01
+
+=== 4. Partir des erreurs : les traces en échec et leurs journaux
+c05 : [boutique] paiement refusé · [paiement] carte refusée
+c10 : [boutique] paiement refusé · [paiement] carte refusée
+c15 : [boutique] paiement refusé · [paiement] carte refusée
+c20 : [boutique] paiement refusé · [paiement] carte refusée
+
+=== 5. Les métriques
+boutique.commandes : payee 16, refusee 4
+http.server.request.duration, boutique : requêtes par code, 200 : 3, 201 : 16, 402 : 4
+http.server.request.duration, paiement : requêtes par code, 201 : 16, 402 : 4
+
+=== 6. Ce que le collecteur a fait
+sondes /sante : 3 envoyées, 0 traces gardées (filter/sante)
+client.email  : envoyé dans 20 étendues et 20 journaux, présent après le collecteur : 0 fois (attributes/masquer)
+traces gardées : 20 commandes, dont 4 en échec
