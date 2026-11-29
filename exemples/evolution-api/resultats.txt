@@ -1,0 +1,37 @@
+
+=== 0. réponse de la version 1 (référence)
+réponse         : {"id":"c42","statut":"PAYEE","montant_centimes":3990,"livraison":"Lyon"}
+client tolérant : 3990 centimes, payée, livraison « Lyon »
+client strict   : 3990 centimes, payée, livraison « Lyon »
+
+=== 1. ajouter un champ (compatible)
+réponse         : {"id":"c42","statut":"PAYEE","montant_centimes":3990,"livraison":"Lyon","devise":"EUR"}
+client tolérant : 3990 centimes, payée, livraison « Lyon »
+client strict   : ERREUR : unknown field "devise"
+
+=== 2. retirer un champ (incompatible, silencieux)
+réponse         : {"id":"c42","statut":"PAYEE","montant_centimes":3990}
+client tolérant : 3990 centimes, payée, livraison «  »
+client strict   : 3990 centimes, payée, livraison «  »
+
+=== 3. renommer un champ (incompatible, silencieux)
+réponse         : {"id":"c42","statut":"PAYEE","montant":3990,"livraison":"Lyon"}
+client tolérant : 0 centimes, payée, livraison « Lyon »
+client strict   : ERREUR : unknown field "montant"
+
+=== 4. changer le type d'un champ (incompatible)
+réponse         : {"id":"c42","statut":"PAYEE","montant_centimes":"39.90","livraison":"Lyon"}
+client tolérant : ERREUR : cannot unmarshal string into Go struct field Commande.montant_centimes of type int
+client strict   : ERREUR : cannot unmarshal string into Go struct field Commande.montant_centimes of type int
+
+=== 5. ajouter une valeur à une énumération (incompatible pour qui énumère)
+réponse         : {"id":"c42","statut":"REMBOURSEE","montant_centimes":3990,"livraison":"Lyon"}
+client tolérant : 3990 centimes, « REMBOURSEE » : statut inconnu, livraison « Lyon »
+client strict   : 3990 centimes, « REMBOURSEE » : statut inconnu, livraison « Lyon »
+
+=== 6. changer le sens d'un champ (incompatible, invisible)
+réponse         : {"id":"c42","statut":"PAYEE","montant_centimes":39,"livraison":"Lyon"}
+client tolérant : 39 centimes, payée, livraison « Lyon »
+client strict   : 39 centimes, payée, livraison « Lyon »
+
+(6 : le serveur envoie désormais des euros entiers, 39 pour 39,00 €, au lieu de centimes.)
