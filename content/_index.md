@@ -44,6 +44,7 @@ se lisent dans l'ordre, de la plus simple à la plus avancée.
 - **III.6** [Authentification et autorisation](docs/architecture/authentification/) : 401 et 403, sessions ou jetons, OAuth 2 et OpenID Connect avec PKCE, six jetons face à deux vérificateurs, l'autorisation au niveau de l'objet et la sécurité au niveau des lignes de PostgreSQL.
 - **III.7** [Observer un système](docs/architecture/observer/) : les trois signaux, OpenTelemetry en Go, la propagation du contexte de trace, et un vrai collecteur qui filtre et masque.
 - **III.8** [Résilience](docs/architecture/resilience/) : un service lent est pire qu'un service arrêté ; délais d'attente, attente exponentielle avec gigue, tempête de tentatives, coupe-circuit, seau à jetons, cloisons, démontrés en Go.
+- **III.9** [Tester un système](docs/architecture/tests/) : tests pilotés par table, le faux qui ment et la suite commune, PostgreSQL en conteneur jetable avec testcontainers, tests de contrat entre la boutique et le paiement.
 
 ### Annexes
 

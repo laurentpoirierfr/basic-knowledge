@@ -27,7 +27,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie III — Architecture
 
-- [ ] **Tester un système** (III.9) : pyramide des tests, tests de contrat entre services, conteneurs jetables
 
 ## Fait
 
@@ -194,4 +193,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] III.8.2 Réessayer sans aggraver : attente exponentielle et gigue, tempête de tentatives, coupe-circuit
   - [x] III.8.3 Protéger un service : limitation de débit, cloisons, délestage, dégradation
   - [x] Démonstration Go (`exemples/resilience`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Tester un système** (chapitre III.9, `content/docs/architecture/tests/`)
+  - [x] III.9.1 Que tester, à quel prix : pyramide, tests pilotés par table
+  - [x] III.9.2 Une vraie base dans les tests : testcontainers, faux naïf, suite commune
+  - [x] III.9.3 Tests de contrat entre services : consommateur, fournisseur, champ renommé
+  - [x] Démonstration Go, testcontainers et PostgreSQL (`exemples/tests`)
   - [x] Relecture, puis fusion dans `develop`

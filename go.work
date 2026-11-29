@@ -16,5 +16,6 @@ use (
 	./exemples/resilience
 	./exemples/saga
 	./exemples/sync-async
+	./exemples/tests
 	./exemples/verrouillage
 )

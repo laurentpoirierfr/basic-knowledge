@@ -1,0 +1,30 @@
+{
+  "consommateur": "boutique",
+  "fournisseur": "paiement",
+  "interactions": [
+    {
+      "description": "un paiement accepté",
+      "requete": {
+        "methode": "POST",
+        "chemin": "/paiements",
+        "corps": {"commande": "c1", "montantCentimes": 4990, "carte": "valide"}
+      },
+      "reponse": {
+        "statut": 201,
+        "corps": {"id": "<texte>", "statut": "ACCEPTE", "montantCentimes": 4990}
+      }
+    },
+    {
+      "description": "une carte refusée",
+      "requete": {
+        "methode": "POST",
+        "chemin": "/paiements",
+        "corps": {"commande": "c2", "montantCentimes": 4990, "carte": "refusée"}
+      },
+      "reponse": {
+        "statut": 402,
+        "corps": {"statut": "REFUSE"}
+      }
+    }
+  ]
+}
