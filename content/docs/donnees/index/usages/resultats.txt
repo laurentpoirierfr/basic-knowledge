@@ -1,0 +1,65 @@
+EXPLAIN de « mes commandes » avec l'index (client_id, passee_le) :
+                                          QUERY PLAN                                          
+----------------------------------------------------------------------------------------------
+ Limit (actual rows=10.00 loops=1)
+   Buffers: shared hit=13
+   ->  Index Scan Backward using commande_client_date on commande (actual rows=10.00 loops=1)
+         Index Cond: (client_id = 4242)
+         Index Searches: 1
+         Buffers: shared hit=13
+
+Hauteur des index (niveaux sous la racine, puis pages) :
+        index         | niveaux_sous_la_racine | pages 
+----------------------+------------------------+-------
+ commande_client_date |                      2 |  7703
+
+
+Répartition des statuts :
+   statut   | commandes 
+------------+-----------
+ LIVREE     |   1800213
+ EXPEDIEE   |    140016
+ ANNULEE    |     39806
+ EN_ATTENTE |     19965
+
+
+Plans, pages lues et durée (meilleure de 5) :
+                     variante                     |                    plan                     | pages | recherches | durée (ms) 
+--------------------------------------------------+---------------------------------------------+-------+------------+------------
+ 1. sans index sur client_id                      | Seq Scan                                    | 22728 |            |      81.52
+ 2. index (client_id)                             | Bitmap Heap Scan                            |    22 |            |       0.02
+ 3. index (passee_le, client_id)                  | Index Scan (commande_date_client)           |  4267 | 1          |      19.19
+ 4. index (client_id, passee_le)                  | Index Scan (commande_client_date)           |    13 | 1          |       0.01
+ 5. skip scan : (statut, passee_le) sans statut   | Index Only Scan (commande_statut_date)      |    27 | 5          |       1.53
+ 6. index couvrant INCLUDE (montant)              | Index Only Scan (commande_client_date_incl) |     4 | 1          |       0.01
+ 7. file d'attente, sans index                    | Seq Scan                                    | 22728 |            |     103.57
+ 8. file d'attente, index (statut)                | Index Scan (commande_statut)                | 13295 | 1          |       6.84
+ 9. montant des LIVREE (90 %), index (statut)     | Seq Scan                                    | 22728 |            |     342.50
+ 10. file d'attente, index partiel                | Index Scan (commande_en_attente)            |    22 | 1          |       0.02
+ 11. lower(email) = …, index sur email            | Seq Scan                                    | 22728 |            |     671.15
+ 12. lower(email) = …, index sur lower(email)     | Bitmap Heap Scan                            |     4 |            |       0.01
+ 13. passee_le::date = …, fonction sur la colonne | Seq Scan                                    | 22728 |            |     257.85
+ 14. passee_le dans [28/11, 29/11[, intervalle    | Index Only Scan (commande_date)             |    11 | 1          |       0.29
+
+
+Taille des index :
+           index           | taille 
+---------------------------+--------
+ commande_email_lower      | 86 MB
+ commande_email            | 86 MB
+ commande_client_date_incl | 77 MB
+ commande_date             | 43 MB
+ commande_pkey             | 43 MB
+ commande_statut           | 13 MB
+ commande_en_attente       | 456 kB
+
+
+Insertion de 100 000 commandes :
+ index_sur_la_table | durée (ms) 
+--------------------+------------
+                  7 |       2211
+
+ index_sur_la_table | durée (ms) 
+--------------------+------------
+                  1 |        270
+

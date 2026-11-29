@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400" role="img" aria-labelledby="titre">
+  <title id="titre">Recherche du client 4242 dans un index B-tree : de la racine à une feuille en trois pages, puis vers les lignes de la table</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:11.5px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .chemin{fill:#e0f2fe;stroke:#0369a1;stroke-width:2}
+    .tas{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#9ca3af;stroke-width:1.2}
+    .lc{fill:none;stroke:#0369a1;stroke-width:2.2}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.chemin{fill:#0c4a6e;stroke:#7dd3fc}
+      .tas{fill:#78350f;stroke:#fbbf24}.ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}
+      .ln{stroke:#4b5563}.lc{stroke:#7dd3fc}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="lc"/></marker></defs>
+  <text x="20" y="24" class="b">Index (client_id) : WHERE client_id = 4242</text>
+  <rect x="330" y="40" width="200" height="34" rx="3" class="chemin"/><text x="430" y="62" text-anchor="middle" class="m">racine : &lt; 50000 | ≥ 50000</text>
+  <rect x="130" y="110" width="200" height="34" rx="3" class="chemin"/><text x="230" y="132" text-anchor="middle" class="m">&lt; 25000 | ≥ 25000</text>
+  <rect x="530" y="110" width="200" height="34" rx="3" class="box"/><text x="630" y="132" text-anchor="middle" class="m">&lt; 75000 | ≥ 75000</text>
+  <line x1="400" y1="74" x2="250" y2="108" class="lc" marker-end="url(#f)"/>
+  <line x1="460" y1="74" x2="610" y2="108" class="ln"/>
+  <rect x="20" y="180" width="150" height="34" rx="3" class="box"/><text x="95" y="202" text-anchor="middle" class="m">1 … 3999</text>
+  <rect x="190" y="180" width="150" height="34" rx="3" class="chemin"/><text x="265" y="202" text-anchor="middle" class="m">4000 … 4299</text>
+  <rect x="360" y="180" width="150" height="34" rx="3" class="box"/><text x="435" y="202" text-anchor="middle" class="m">4300 … 8999</text>
+  <rect x="530" y="180" width="150" height="34" rx="3" class="box"/><text x="605" y="202" text-anchor="middle" class="m">…</text>
+  <rect x="700" y="180" width="150" height="34" rx="3" class="box"/><text x="775" y="202" text-anchor="middle" class="m">… 100000</text>
+  <line x1="200" y1="144" x2="250" y2="178" class="lc" marker-end="url(#f)"/>
+  <line x1="180" y1="144" x2="95" y2="178" class="ln"/>
+  <line x1="300" y1="144" x2="435" y2="178" class="ln"/>
+  <line x1="630" y1="144" x2="605" y2="178" class="ln"/>
+  <line x1="690" y1="144" x2="775" y2="178" class="ln"/>
+  <line x1="170" y1="197" x2="190" y2="197" class="ln"/>
+  <line x1="340" y1="197" x2="360" y2="197" class="ln"/>
+  <line x1="510" y1="197" x2="530" y2="197" class="ln"/>
+  <line x1="680" y1="197" x2="700" y2="197" class="ln"/>
+  <text x="845" y="232" text-anchor="end" class="s">les feuilles sont triées et chaînées entre elles</text>
+  <rect x="190" y="246" width="150" height="40" rx="3" class="chemin"/>
+  <text x="200" y="262" class="m">4242 → (812, 7)</text><text x="200" y="279" class="m">4242 → (19504, 2)</text>
+  <text x="20" y="324" class="b">Table (le tas)</text>
+  <rect x="140" y="306" width="60" height="30" rx="2" class="box"/>
+  <rect x="210" y="306" width="60" height="30" rx="2" class="box"/>
+  <rect x="280" y="306" width="60" height="30" rx="2" class="tas"/>
+  <rect x="350" y="306" width="60" height="30" rx="2" class="box"/>
+  <rect x="420" y="306" width="60" height="30" rx="2" class="box"/>
+  <rect x="490" y="306" width="60" height="30" rx="2" class="box"/>
+  <rect x="560" y="306" width="60" height="30" rx="2" class="box"/>
+  <rect x="630" y="306" width="60" height="30" rx="2" class="tas"/>
+  <rect x="700" y="306" width="60" height="30" rx="2" class="box"/>
+  <rect x="770" y="306" width="60" height="30" rx="2" class="box"/>
+  <text x="310" y="326" text-anchor="middle" class="m">812</text><text x="660" y="326" text-anchor="middle" class="m">19504</text>
+  <line x1="250" y1="286" x2="305" y2="304" class="lc" marker-end="url(#f)"/>
+  <line x1="300" y1="286" x2="652" y2="304" class="lc" marker-end="url(#f)"/>
+  <text x="20" y="366" class="s">Trois pages d'index suffisent pour trouver 4242 parmi 2 millions de lignes ; chaque entrée pointe vers la page et la position</text>
+  <text x="20" y="384" class="s">de la ligne dans la table. Lire ces lignes coûte une page de plus par ligne, sauf si l'index contient déjà les colonnes demandées.</text>
+</svg>
