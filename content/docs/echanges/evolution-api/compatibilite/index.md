@@ -67,7 +67,7 @@ Changer le type de `montant_centimes` (une chaîne `"39.90"` au lieu d'un entier
 | Rendre obligatoire un champ facultatif | non |
 | Ajouter une valeur à une énumération | à prévoir : non pour un client qui les énumère toutes |
 | Changer le sens, l'unité ou le format d'un champ | non, et rien ne le signale |
-| Changer un code de réponse ou d'erreur | non : les clients branchent dessus (chapitre II.5, à venir) |
+| Changer un code de réponse ou d'erreur | non : les clients branchent dessus ([chapitre II.5](../../erreurs-api/codes-http/)) |
 
 Le dernier groupe est le plus dangereux. Le type ne change pas, le nom non plus : seul le **sens** change, et ni le client ni les tests de format ne peuvent le voir. Un nouveau sens mérite un nouveau nom : `montant_euros` à côté de `montant_centimes`, jamais à sa place.
 

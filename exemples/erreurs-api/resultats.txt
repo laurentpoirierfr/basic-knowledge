@@ -1,0 +1,103 @@
+
+=== 1. Succès
+GET /commandes/c42 → 200 OK
+Content-Type: application/json
+{
+  "id": "c42",
+  "statut": "PAYEE"
+}
+
+
+=== 2. Requête invalide : deux champs en erreur
+POST /commandes → 422 Unprocessable Entity
+Content-Type: application/problem+json
+{
+  "type": "https://api.boutique.example/problemes/requete-invalide",
+  "title": "La requête est invalide",
+  "status": 422,
+  "instance": "/commandes",
+  "erreurs": [
+    {
+      "pointeur": "/quantite",
+      "detail": "doit être au moins 1"
+    },
+    {
+      "pointeur": "/produitId",
+      "detail": "obligatoire"
+    }
+  ],
+  "correlationId": "req-02"
+}
+
+
+=== 3. Ressource introuvable
+GET /commandes/c99 → 404 Not Found
+Content-Type: application/problem+json
+{
+  "type": "https://api.boutique.example/problemes/commande-introuvable",
+  "title": "Commande introuvable",
+  "status": 404,
+  "detail": "Aucune commande c99 pour ce compte.",
+  "instance": "/commandes/c99",
+  "correlationId": "req-03"
+}
+
+
+=== 4. Règle métier : rupture de stock
+POST /commandes → 409 Conflict
+Content-Type: application/problem+json
+{
+  "type": "https://api.boutique.example/problemes/rupture-de-stock",
+  "title": "Rupture de stock",
+  "status": 409,
+  "detail": "Le produit p3 n'est plus disponible en quantité suffisante.",
+  "instance": "/commandes",
+  "correlationId": "req-04"
+}
+
+
+=== 5. Conflit de version (chapitre I.4)
+PUT /commandes/c42 → 412 Precondition Failed
+Content-Type: application/problem+json
+{
+  "type": "https://api.boutique.example/problemes/version-perimee",
+  "title": "Version périmée",
+  "status": 412,
+  "detail": "la commande a été modifiée depuis votre lecture",
+  "instance": "/commandes/c42",
+  "correlationId": "req-05"
+}
+
+
+=== 6. Erreur technique passagère : la base ne répond pas
+GET /commandes/c-base → 503 Service Unavailable
+Content-Type: application/problem+json
+Retry-After: 5
+{
+  "type": "https://api.boutique.example/problemes/indisponible",
+  "title": "Service momentanément indisponible",
+  "status": 503,
+  "instance": "/commandes/c-base",
+  "correlationId": "req-06"
+}
+
+
+=== 7. Bogue : une panique dans le gestionnaire
+GET /commandes/c-bogue → 500 Internal Server Error
+Content-Type: application/problem+json
+{
+  "type": "about:blank",
+  "title": "Erreur interne",
+  "status": 500,
+  "instance": "/commandes/c-bogue",
+  "correlationId": "req-07"
+}
+
+
+=== Journal du serveur
+level=INFO msg="requête en erreur" statut=422 type=https://api.boutique.example/problemes/requete-invalide erreur="requête invalide" correlation=req-02
+level=INFO msg="requête en erreur" statut=404 type=https://api.boutique.example/problemes/commande-introuvable erreur="lecture de c99 : commande introuvable" correlation=req-03
+level=INFO msg="requête en erreur" statut=409 type=https://api.boutique.example/problemes/rupture-de-stock erreur="réservation de 5 × p3 : rupture de stock" correlation=req-04
+level=INFO msg="requête en erreur" statut=412 type=https://api.boutique.example/problemes/version-perimee erreur="la commande a été modifiée depuis votre lecture" correlation=req-05
+level=ERROR msg="requête en erreur" statut=503 type=https://api.boutique.example/problemes/indisponible erreur="service indisponible : dial tcp 10.0.3.7:5432: connection refused" correlation=req-06
+level=ERROR msg="requête en erreur" statut=500 type=about:blank erreur="panique : runtime error: index out of range [3] with length 0" correlation=req-07

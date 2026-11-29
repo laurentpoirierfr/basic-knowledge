@@ -24,4 +24,4 @@ Ce chapitre suit cette requête rejouée, du problème à sa solution, et démon
 2. [Rendre une opération idempotente](cle/) : l'idempotence naturelle, la clé d'idempotence, la déduplication des messages, avec une démonstration sur PostgreSQL.
 3. [Rejouer sans aggraver](rejeu/) : quoi rejouer, à quel rythme, et pourquoi il faut de la gigue.
 
-Le chapitre suivant de cette série traitera du pattern outbox, qui s'appuie sur la déduplication vue ici.
+Le [chapitre II.2](../outbox/) traite du pattern outbox, qui s'appuie sur la déduplication vue ici.

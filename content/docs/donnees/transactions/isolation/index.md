@@ -129,7 +129,7 @@ Rejouer une transaction n'est sans danger que si tout ce qu'elle fait est rejoua
 | Lire une ligne, décider dans le code, puis l'écrire | `SELECT … FOR UPDATE`, transaction courte |
 | Une règle sur plusieurs lignes, impossible en contrainte | `SERIALIZABLE` et rejeu |
 | Un rapport ou un export cohérent | `REPEATABLE READ READ ONLY` : un seul instantané pour toutes les lectures |
-| Des modifications concurrentes rares, des transactions longues | Verrouillage optimiste avec une colonne `version` (chapitre à venir) |
+| Des modifications concurrentes rares, des transactions longues | Verrouillage optimiste avec une colonne `version` ([chapitre I.4](../../verrouillage/optimiste/)) |
 
 ## Ce qu'il faut retenir du chapitre
 

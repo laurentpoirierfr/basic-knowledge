@@ -79,6 +79,6 @@ func PayerCommande(ctx context.Context, db *sql.DB, cmd Commande) error {
 
 Une transaction ouverte garde ses verrous et une connexion du pool. Trois erreurs reviennent souvent.
 
-- **Appeler un service externe dans la transaction.** Si l'appel à la banque prend dix secondes, les lignes de stock restent verrouillées dix secondes. Et si la transaction échoue après que la banque a débité, la base annule mais la banque, elle, n'annule rien. Ce problème a ses propres solutions : l'idempotence et le pattern outbox, aux chapitres suivants.
+- **Appeler un service externe dans la transaction.** Si l'appel à la banque prend dix secondes, les lignes de stock restent verrouillées dix secondes. Et si la transaction échoue après que la banque a débité, la base annule mais la banque, elle, n'annule rien. Ce problème a ses propres solutions : l'idempotence et le pattern outbox, aux [chapitres II.1](../../../echanges/idempotence/) et [II.2](../../../echanges/outbox/).
 - **Attendre l'utilisateur dans la transaction.** Une transaction ne doit jamais rester ouverte pendant qu'un humain réfléchit. PostgreSQL signale ces sessions par l'état `idle in transaction`.
 - **Lire hors transaction, puis écrire dedans.** La décision repose alors sur une lecture qui n'est protégée par rien. C'est l'origine de la mise à jour perdue, [page suivante](../anomalies/).
