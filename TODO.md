@@ -24,7 +24,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie III — Architecture
 
-- [ ] **Mettre en cache** : stratégies, invalidation
 - [ ] **Authentification et autorisation** : OAuth2, OpenID Connect, pièges des JWT
 - [ ] **Observer un système** : la télémétrie avec OpenTelemetry, traces, journaux et métriques reliés par le contexte de trace ; le collecteur OpenTelemetry (récepteurs, traitements, exportateurs) entre les services et les outils
 
@@ -165,4 +164,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] III.4.2 Où couper : métier, contextes délimités, un propriétaire par donnée
   - [x] III.4.3 Couper sans tout casser : frontières vérifiées, API de module, étrangleur
   - [x] Démonstration Go et PostgreSQL (`exemples/decouper`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Mettre en cache** (chapitre III.5, `content/docs/architecture/cache/`)
+  - [x] III.5.1 Pourquoi et où : étages de cache, taux de succès, capacité
+  - [x] III.5.2 Les stratégies : cache-aside, lecture et écriture au travers, durée de vie, HTTP
+  - [x] III.5.3 Invalider sans se tromper : périmé, course lecteur-écrivain, ruée
+  - [x] Démonstration Go et PostgreSQL (`exemples/cache`)
   - [x] Relecture, puis fusion dans `develop`

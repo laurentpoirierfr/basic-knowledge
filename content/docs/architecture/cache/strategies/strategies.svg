@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 208" width="860" height="208" role="img" aria-labelledby="titre">
+  <title id="titre">Deux stratégies : cache-aside, où l'application lit le cache, puis la base en cas d'absence, et remplit le cache ; écriture au travers, où chaque écriture en base est aussi écrite dans le cache</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <text x="20" y="24" class="b">Cache-aside (lecture paresseuse)</text>
+  <rect x="20" y="40" width="130" height="36" rx="4" class="acc"/><text x="85.0" y="63" text-anchor="middle">Application</text>
+  <rect x="280" y="40" width="110" height="36" rx="4" class="di"/><text x="335.0" y="63" text-anchor="middle">Cache</text>
+  <rect x="280" y="110" width="110" height="36" rx="4" class="box"/><text x="335.0" y="133" text-anchor="middle">Base</text>
+  <line x1="150" y1="52" x2="278" y2="52" class="ln" marker-end="url(#f)"/><text x="214" y="46" text-anchor="middle" class="s">1. lire</text>
+  <path d="M85,76 L85,128 L278,128" class="ln" marker-end="url(#f)"/><text x="180" y="122" text-anchor="middle" class="s">2. absent : lire la base</text>
+  <path d="M110,76 L110,92 L320,92 L320,78" class="ln ref" marker-end="url(#f)"/><text x="215" y="86" text-anchor="middle" class="s">3. remplir</text>
+  <text x="20" y="176" class="s">L'application gère le cache.</text><text x="20" y="194" class="s">Le cas par défaut.</text>
+  <text x="450" y="24" class="b">Écriture au travers (write-through)</text>
+  <rect x="450" y="40" width="130" height="36" rx="4" class="acc"/><text x="515.0" y="63" text-anchor="middle">Application</text>
+  <rect x="710" y="40" width="110" height="36" rx="4" class="di"/><text x="765.0" y="63" text-anchor="middle">Cache</text>
+  <rect x="710" y="110" width="110" height="36" rx="4" class="box"/><text x="765.0" y="133" text-anchor="middle">Base</text>
+  <path d="M515,76 L515,128 L708,128" class="ln" marker-end="url(#f)"/><text x="610" y="122" text-anchor="middle" class="s">1. écrire la base</text>
+  <line x1="580" y1="58" x2="708" y2="58" class="ln" marker-end="url(#f)"/><text x="644" y="52" text-anchor="middle" class="s">2. écrire le cache</text>
+  <text x="450" y="176" class="s">Le cache reçoit chaque nouvelle version, avec son numéro :</text><text x="450" y="194" class="s">le remède à la course de la page III.5.3.</text>
+</svg>

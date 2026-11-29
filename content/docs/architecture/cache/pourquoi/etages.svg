@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 228" width="860" height="228" role="img" aria-labelledby="titre">
+  <title id="titre">Les étages de cache, du navigateur à PostgreSQL : navigateur, CDN, mémoire du programme, cache partagé, base ; plus on est près de l'utilisateur, plus c'est rapide et difficile à invalider</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <rect x="20" y="30" width="148" height="80" rx="5" class="di"/>
+  <text x="94" y="54" text-anchor="middle" class="b">Navigateur</text>
+  <text x="94" y="74" text-anchor="middle" class="s">Cache-Control, ETag</text>
+  <text x="94" y="94" text-anchor="middle" class="s">par utilisateur</text>
+  <line x1="168" y1="70" x2="186" y2="70" class="ln" marker-end="url(#f)"/>
+  <rect x="188" y="30" width="148" height="80" rx="5" class="di"/>
+  <text x="262" y="54" text-anchor="middle" class="b">CDN, proxy</text>
+  <text x="262" y="74" text-anchor="middle" class="s">Cache-Control public</text>
+  <text x="262" y="94" text-anchor="middle" class="s">partagé, près du client</text>
+  <line x1="336" y1="70" x2="354" y2="70" class="ln" marker-end="url(#f)"/>
+  <rect x="356" y="30" width="148" height="80" rx="5" class="di"/>
+  <text x="430" y="54" text-anchor="middle" class="b">En mémoire</text>
+  <text x="430" y="74" text-anchor="middle" class="s">dans le programme</text>
+  <text x="430" y="94" text-anchor="middle" class="s">par instance, en ns</text>
+  <line x1="504" y1="70" x2="522" y2="70" class="ln" marker-end="url(#f)"/>
+  <rect x="524" y="30" width="148" height="80" rx="5" class="di"/>
+  <text x="598" y="54" text-anchor="middle" class="b">Cache partagé</text>
+  <text x="598" y="74" text-anchor="middle" class="s">Redis, Valkey</text>
+  <text x="598" y="94" text-anchor="middle" class="s">partagé, ~0,1 ms</text>
+  <line x1="672" y1="70" x2="690" y2="70" class="ln" marker-end="url(#f)"/>
+  <rect x="692" y="30" width="148" height="80" rx="5" class="acc"/>
+  <text x="766" y="54" text-anchor="middle" class="b">PostgreSQL</text>
+  <text x="766" y="74" text-anchor="middle" class="s">shared_buffers</text>
+  <text x="766" y="94" text-anchor="middle" class="s">la source de vérité</text>
+  <line x1="20" y1="140" x2="838" y2="140" class="ln" marker-end="url(#f)"/>
+  <text x="20" y="162" class="s">plus près de l'utilisateur : plus rapide, plus difficile à invalider</text>
+  <text x="838" y="162" text-anchor="end" class="s">plus près de la source : plus frais</text>
+  <text x="20" y="196" class="s">Une lecture servie par un étage ne descend pas plus bas. Chaque étage ajoute une copie, donc un retard possible (chapitre III.1) :</text>
+  <text x="20" y="214" class="s">une fiche produit peut être fraîche en base, périmée dans Redis, et encore plus ancienne dans le navigateur.</text>
+</svg>

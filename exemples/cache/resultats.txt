@@ -1,0 +1,31 @@
+=== 1. Taux de succès selon la capacité du cache (LRU)
+20000 lectures de fiches produit, 1 000 produits, loi de Zipf (graine fixe)
+capacité du cache | succès | requêtes à la base | durée
+                0 |   0.0 % |              20000 | environ 1.5s
+               10 |  30.3 % |              13938 | environ 1s
+              100 |  67.1 % |               6573 | environ 460ms
+             1000 |  95.2 % |                950 | environ 70ms
+
+=== 2. Une donnée périmée (durée de vie : 1 min)
+12:00:00 première lecture                    : 49,90 € (base)
+12:00:10 le prix passe à 44,90 € en base, sans toucher au cache
+12:00:20 lecture, le cache n'a pas expiré    : 49,90 € (cache)
+12:01:01 lecture, l'entrée a expiré (1 min)  : 44,90 € (base)
+12:01:05 le prix passe à 39,90 €, et l'écrivain supprime l'entrée
+12:01:06 lecture                             : 39,90 € (base)
+
+=== 3. La course entre un lecteur et un écrivain
+Sans version : l'écrivain supprime l'entrée
+  lecteur A : absent du cache, lit la base : 39,90 €, version 3
+  écrivain  : prix à 34,90 €, version 4, supprime l'entrée
+  lecteur A : écrit ce qu'il a lu dans le cache
+  lecture suivante : 39,90 € (cache), version 3 : PÉRIMÉ jusqu'à l'expiration, dans 1 h
+Avec version : l'écrivain met la nouvelle version en cache
+  lecteur A : absent du cache, lit la base : 34,90 €, version 4
+  écrivain  : prix à 29,90 €, version 5, l'écrit dans le cache
+  lecteur A : tente d'écrire la version 4 : REFUSÉE, le cache a plus récent
+  lecture suivante : 29,90 € (cache), version 5
+
+=== 4. La ruée sur une entrée absente (requête de 50 ms)
+sans protection   : 100 lectures simultanées d'une entrée absente → 100 requêtes à la base
+avec singleflight : 100 lectures simultanées d'une entrée absente → 1 requête à la base
