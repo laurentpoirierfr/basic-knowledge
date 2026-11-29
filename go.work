@@ -8,6 +8,7 @@ use (
 	./exemples/decouper
 	./exemples/erreurs-api
 	./exemples/evolution-api
+	./exemples/files-messages
 	./exemples/hexagonale
 	./exemples/jsonb
 	./exemples/migrations

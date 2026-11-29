@@ -27,6 +27,7 @@ Bienvenue dans **Basic Knowledge**. Le livre est organisé en parties ; chaque c
 - **II.3** [Synchrone ou asynchrone](echanges/sync-async/)
 - **II.4** [Faire évoluer une API](echanges/evolution-api/)
 - **II.5** [Les erreurs d'API](echanges/erreurs-api/)
+- **II.6** [Files de messages en pratique](echanges/files-messages/)
 
 **[Partie III — Architecture](architecture/)**
 

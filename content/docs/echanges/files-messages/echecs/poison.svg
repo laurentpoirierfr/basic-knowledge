@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 238" width="860" height="238" role="img" aria-labelledby="titre">
+  <title id="titre">Un routeur Watermill : Retry réessaie trois fois le gestionnaire, puis PoisonQueue envoie le message illisible dans expeditions.morts ; les cinq autres sont expédiés</title>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:13px;fill:#1f2937}
+    .b{font-weight:600}
+    .m{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;font-size:12px}
+    .s{font-size:12px;fill:#4b5563}
+    .box{fill:#fff;stroke:#374151;stroke-width:1.2}
+    .acc{fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2}
+    .di{fill:#fef3c7;stroke:#b45309;stroke-width:1.2}
+    .ok{fill:#dcfce7;stroke:#15803d;stroke-width:1.2}
+    .ko{fill:#fde2d3;stroke:#c2410c;stroke-width:1.2}
+    .ln{fill:none;stroke:#374151;stroke-width:1.4}
+    .ref{stroke-dasharray:6 4}
+    .vie{stroke:#9ca3af;stroke-width:1;stroke-dasharray:4 4}
+    @media (prefers-color-scheme: dark){
+      text{fill:#e5e7eb}.s{fill:#9ca3af}
+      .box{fill:#1f2937;stroke:#9ca3af}.acc{fill:#0c4a6e;stroke:#7dd3fc}.di{fill:#78350f;stroke:#fbbf24}
+      .ok{fill:#14532d;stroke:#4ade80}.ko{fill:#7c2d12;stroke:#fb923c}.ln{stroke:#9ca3af}.vie{stroke:#4b5563}
+    }
+  </style>
+  <defs><marker id="f" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10" class="ln"/></marker></defs>
+  <rect x="20" y="70" width="150" height="56" rx="5" class="box"/><text x="95" y="94" text-anchor="middle" class="b">expeditions</text><text x="95" y="112" text-anchor="middle" class="s">c1 c2 c3 c4 c5 c6</text>
+  <rect x="220" y="30" width="420" height="140" rx="8" class="acc"/><text x="430" y="52" text-anchor="middle" class="b">Routeur Watermill</text>
+  <rect x="240" y="66" width="380" height="88" rx="5" class="di"/><text x="256" y="86" class="m">PoisonQueue</text>
+  <rect x="260" y="94" width="340" height="50" rx="5" class="box"/><text x="276" y="114" class="m">Retry (3 essais)</text>
+  <rect x="430" y="102" width="156" height="34" rx="4" class="ok"/><text x="508" y="124" text-anchor="middle" class="m">expedier()</text>
+  <line x1="170" y1="98" x2="238" y2="98" class="ln" marker-end="url(#f)"/>
+  <rect x="700" y="40" width="140" height="44" rx="5" class="ok"/><text x="770" y="67" text-anchor="middle">5 expédiés</text>
+  <rect x="700" y="116" width="140" height="56" rx="5" class="ko"/><text x="770" y="138" text-anchor="middle" class="b">expeditions.morts</text><text x="770" y="156" text-anchor="middle" class="s">c3 + raison</text>
+  <line x1="640" y1="80" x2="698" y2="62" class="ln" marker-end="url(#f)"/><line x1="640" y1="130" x2="698" y2="144" class="ln" marker-end="url(#f)"/>
+  <text x="20" y="206" class="s">Retry rejoue l'appel du gestionnaire ; s'il échoue encore, PoisonQueue publie le message dans une file à part, avec la raison de</text>
+  <text x="20" y="224" class="s">l'échec, et valide sa position : la partition avance. Sans PoisonQueue, le message est rejeté puis relivré sans fin, et bloque les suivants.</text>
+</svg>

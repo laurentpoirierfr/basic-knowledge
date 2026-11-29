@@ -21,7 +21,6 @@ qui les utilise, avec un style clair et un style sombre.
 
 ### Partie II — Échanges entre systèmes
 
-- [ ] **Files de messages en pratique** (II.6) : ordre et partitions, consommateurs concurrents, messages morts, rejeu ; NATS JetStream ou Redpanda
 - [ ] **Pagination et recherche dans une API** (II.7) : par décalage ou par curseur, tri stable, filtres, et leurs effets sur les index
 
 ### Partie III — Architecture
@@ -206,4 +205,11 @@ qui les utilise, avec un style clair et un style sombre.
   - [x] I.9.2 Les verrous d'une migration : file d'attente, lock_timeout, CONCURRENTLY, NOT VALID
   - [x] I.9.3 Étendre puis contracter : trois versions de l'application, rattrapage par lots
   - [x] Démonstration Go, golang-migrate et PostgreSQL 18 (`exemples/migrations`)
+  - [x] Relecture, puis fusion dans `develop`
+
+- [x] **Files de messages en pratique** (chapitre II.6, `content/docs/echanges/files-messages/`) : avec Redpanda, choisi par l'auteur
+  - [x] II.6.1 Le journal partitionné : partitions, clé et ordre, groupes de consommateurs
+  - [x] II.6.2 Consommer sans perdre ni doubler : position validée après traitement, déduplication
+  - [x] II.6.3 Les messages qui échouent : message empoisonné, messages morts, relecture
+  - [x] Démonstration Go, franz-go, Watermill et Redpanda (`exemples/files-messages`)
   - [x] Relecture, puis fusion dans `develop`
