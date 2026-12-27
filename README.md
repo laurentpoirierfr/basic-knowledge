@@ -95,6 +95,13 @@ hugo mod tidy
 
 Chaque push sur `main` déclenche le workflow `.github/workflows/pages.yml`, qui construit le site et le publie sur GitHub Pages.
 
+## Soutenir
+
+Ce livre est gratuit. S'il vous a été utile, vous pouvez offrir un café à
+l'auteur : <https://buymeacoffee.com/laurentpoirierfr>.
+
+<a href="https://buymeacoffee.com/laurentpoirierfr"><img src="static/soutenir/bmc_qr.png" alt="QR code vers buymeacoffee.com/laurentpoirierfr" width="160"></a>
+
 ## Licence
 
 © 2026 Laurent Poirier. Le livre (textes, schémas, site, PDF) est sous
